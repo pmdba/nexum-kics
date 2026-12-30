@@ -1,0 +1,13 @@
+{
+  "id": "defd3257-500d-450d-acdd-cd7823cccb12",
+  "queryName": "OCI NIP Deny Default Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review explicitly declared OCI network-security-group allow rules and unresolved rule sets against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/oracle/terraform-provider-oci/blob/v10.1.0/website/docs/r/core_network_security_group_security_rule.html.markdown",
+  "platform": "Terraform",
+  "descriptionID": "b1b96022",
+  "cloudProvider": "oci",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

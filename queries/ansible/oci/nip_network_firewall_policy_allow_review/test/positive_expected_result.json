@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "OCI Ansible NIP Network Firewall Policy Allow Rule Review",
+    "severity": "INFO",
+    "line": 9,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "OCI Ansible NIP Network Firewall Policy Allow Rule Review",
+    "severity": "INFO",
+    "line": 17,
+    "fileName": "positive.yaml"
+  }
+]

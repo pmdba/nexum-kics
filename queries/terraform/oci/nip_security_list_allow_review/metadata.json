@@ -1,0 +1,13 @@
+{
+  "id": "535fb5a7-30d1-49bc-9946-a43881895f7d",
+  "queryName": "OCI NIP Security List Allow Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review explicitly declared OCI security-list ingress and egress allow rules against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/oracle/terraform-provider-oci/blob/v10.1.0/website/docs/r/core_security_list.html.markdown",
+  "platform": "Terraform",
+  "descriptionID": "fc6c59ef",
+  "cloudProvider": "oci",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

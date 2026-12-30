@@ -1,0 +1,9 @@
+---
+- name: Azure dynamic rule list
+  hosts: localhost
+  tasks:
+    - name: Dynamic security rules
+      azure_rm_securitygroup:
+        name: dynamic-rules
+        resource_group: example
+        rules: "{{ security_rules }}"

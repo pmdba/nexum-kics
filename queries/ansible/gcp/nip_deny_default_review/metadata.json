@@ -1,0 +1,13 @@
+{
+  "id": "9c864b57-6079-440f-ac5f-9bd831b70221",
+  "queryName": "Google Cloud NIP Deny Default Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review declared google.cloud firewall allow rules, unresolved rules, and documented defaults against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/ansible-collections/google.cloud/blob/v1.16.0/plugins/modules/gcp_compute_firewall.py",
+  "platform": "Ansible",
+  "descriptionID": "df6ee96a",
+  "cloudProvider": "gcp",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

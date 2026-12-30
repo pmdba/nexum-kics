@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Scan both full custom KICS query trees and validate their JSON reports."""
+
+import argparse
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+IMAGE = (
+    "checkmarx/kics@sha256:"
+    "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
+)
+NIP_QUERY_IDS = {
+    "Terraform": {
+        "1da21873-21c7-40c8-8456-cde917425338",
+        "a26c6294-4041-49a9-8c7d-2a779de17aec",
+        "b81608cb-e442-4968-9a67-1d05bb0be632",
+        "ba0b0cae-fd62-44a7-be0d-eebd2b7bba10",
+        "2f4efc25-3e7b-4afc-85a3-01536f5c2754",
+        "1ab7db9c-a324-4bca-999b-efec5f3ce103",
+        "defd3257-500d-450d-acdd-cd7823cccb12",
+        "535fb5a7-30d1-49bc-9946-a43881895f7d",
+        "fad3a57a-3cdf-4568-9a84-cef1ee2f3feb",
+        "c641571b-9cb2-4686-b3d2-9d72d0e86b66",
+        "1c155001-eb9b-4633-81bc-6bd410b4cad2",
+        "e806f054-0f68-4ad8-83e8-a3b4f20f04d9",
+        "fbfd5bb0-77b7-42c1-961e-939288eeffdd",
+        "692acdc7-1c35-4ba6-8371-9bd5f7c93990",
+        "495c33a7-6a13-4330-b55d-2b4576cc4a5b",
+    },
+    "Ansible": {
+        "21a6ad54-3e49-4e90-8ca7-83dd3194e4ce",
+        "323e5c69-8642-4667-88ff-9a02a93f04fd",
+        "1f988df6-c892-44ec-996d-a519145f1a7c",
+        "347527cc-0251-4c5b-b021-c20379534525",
+        "9c864b57-6079-440f-ac5f-9bd831b70221",
+        "107798cc-fd9e-44f0-bf9a-3b03c5105e85",
+        "ecfd65af-7424-4d3f-8d72-66ccd78f9ade",
+        "d9fb41fd-c6ca-41ad-bfc7-692159e3abef",
+        "45552ebc-60e8-485e-802d-554b673bb959",
+        "a9ef1552-7f11-4cfb-8290-75a7e00507da",
+        "fc2b0d1e-4dcf-48ae-8609-3c83c0834668",
+        "76935d89-b20b-4109-a44f-bf5eef183d60",
+    },
+}
+
+
+def scan(platform, output_dir):
+    output = output_dir / platform.lower()
+    output.mkdir(parents=True, exist_ok=True)
+    command = [
+        "docker", "run", "--rm", "--network", "none",
+        "-e", "DISABLE_CRASH_REPORT=0",
+        "-v", f"{ROOT / 'queries'}:/queries:ro",
+        "-v", f"{output}:/output",
+        IMAGE, "scan",
+        "-p", f"/queries/{platform.lower()}",
+        "-q", "/queries",
+        "-t", platform,
+        "-o", "/output",
+        "--report-formats", "json",
+        "--disable-secrets",
+        "--ignore-on-exit", "results",
+        "--no-progress",
+        "--ci",
+    ]
+    completed = subprocess.run(command, capture_output=True, text=True)
+    report_path = output / "results.json"
+    if not report_path.is_file():
+        raise RuntimeError(
+            f"{platform} KICS did not produce its report "
+            f"(exit {completed.returncode}):\n{completed.stdout}\n{completed.stderr}"
+        )
+    report = json.loads(report_path.read_text())
+    if completed.returncode:
+        raise RuntimeError(
+            f"{platform} KICS failed (exit {completed.returncode}):\n"
+            f"{completed.stdout}\n{completed.stderr}\nReport: {report}"
+        )
+
+    assert report["kics_version"] == "v2.2.3", report["kics_version"]
+    assert report["queries_total"] > 0, report
+    assert report["queries_failed_to_execute"] == 0, report
+    assert report["files_failed_to_scan"] == 0, report
+    assert report["files_parsed"] > 0, report
+    assert report["total_counter"] == sum(
+        len(query["files"]) for query in report["queries"]
+    ), report
+    query_ids = [query["query_id"] for query in report["queries"]]
+    assert len(query_ids) == len(set(query_ids)), query_ids
+    assert NIP_QUERY_IDS[platform].issubset(query_ids), (
+        platform,
+        NIP_QUERY_IDS[platform] - set(query_ids),
+    )
+    print(
+        f"{platform}: {report['files_parsed']} files, "
+        f"{report['queries_total']} custom queries, "
+        f"{report['total_counter']} informational findings; "
+        f"report={report_path}"
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help="Keep JSON reports in this directory (used by CI artifact upload).",
+    )
+    args = parser.parse_args()
+    if args.output_dir:
+        output_dir = args.output_dir.resolve()
+        output_dir.mkdir(parents=True, exist_ok=True)
+        for platform in ("Terraform", "Ansible"):
+            scan(platform, output_dir)
+    else:
+        with tempfile.TemporaryDirectory(prefix="kics-custom-tree-") as temp:
+            for platform in ("Terraform", "Ansible"):
+                scan(platform, Path(temp))
+
+
+if __name__ == "__main__":
+    main()

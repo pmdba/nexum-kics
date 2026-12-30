@@ -3,7 +3,7 @@
   "queryName": "AWS Network Firewall Stateless Default Action Review",
   "severity": "INFO",
   "category": "Observability",
-  "descriptionText": "Review stateless default actions that pass traffic without stateful inspection or cannot be resolved. Other IDPS controls may apply; this is not a compliance determination.",
+  "descriptionText": "Review AWS Network Firewall stateless default actions that pass traffic without stateful inspection or cannot be resolved. This signal can support NIP V-251368 review but does not establish enclave applicability, effective traffic, or a control violation.",
   "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/networkfirewall_firewall_policy#firewall_policy-block",
   "platform": "Terraform",
   "descriptionID": "b13a09b9",

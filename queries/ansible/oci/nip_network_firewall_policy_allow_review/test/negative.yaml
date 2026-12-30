@@ -1,0 +1,21 @@
+---
+- name: OCI network firewall policy negative cases
+  hosts: localhost
+  tasks:
+    - name: Drop and inspect actions are not allow-rule observations
+      oracle.oci.oci_network_firewall_policy:
+        security_rules:
+          - name: drop
+            action: DROP
+            condition: {}
+          - name: inspect
+            action: INSPECT
+            inspection: INTRUSION_PREVENTION
+            condition: {}
+    - name: Removed policy is not reviewed
+      oci_network_firewall_policy:
+        security_rules:
+          - name: allow
+            action: ALLOW
+            condition: {}
+        state: absent

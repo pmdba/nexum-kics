@@ -1,0 +1,18 @@
+---
+- name: Multiple Azure groups
+  hosts: localhost
+  tasks:
+    - name: First allow group
+      azure_rm_securitygroup:
+        name: first
+        resource_group: example
+        rules:
+          - name: allow-first
+            access: Allow
+    - name: Second allow group
+      azure_rm_securitygroup:
+        name: second
+        resource_group: example
+        default_rules:
+          - name: allow-second
+            access: Allow

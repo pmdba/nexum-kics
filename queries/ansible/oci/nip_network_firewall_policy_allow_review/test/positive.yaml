@@ -1,0 +1,20 @@
+---
+- name: OCI network firewall policy review
+  hosts: localhost
+  tasks:
+    - name: Allow policy traffic
+      oracle.oci.oci_network_firewall_policy:
+        display_name: policy
+        security_rules:
+          - name: allow-web
+            action: ALLOW
+            condition:
+              sources: [trusted]
+    - name: Allow second rule with short module name
+      oci_network_firewall_policy:
+        display_name: policy
+        security_rules:
+          - name: allow-api
+            action: ALLOW
+            condition:
+              destinations: [service]

@@ -1,0 +1,13 @@
+---
+- name: AWS unknown rule review
+  hosts: localhost
+  tasks:
+    - name: Null egress list
+      amazon.aws.ec2_security_group:
+        name: null-egress
+        rules_egress: null
+    - name: Unknown ingress list
+      amazon.aws.ec2_security_group:
+        name: templated-ingress
+        rules: "{{ ingress_rules }}"
+        rules_egress: []

@@ -1,0 +1,8 @@
+---
+- name: Google Cloud dynamic rules
+  hosts: localhost
+  tasks:
+    - name: Dynamic allow list
+      gcp_compute_firewall:
+        name: dynamic-allow
+        allowed: "{{ firewall_rules }}"

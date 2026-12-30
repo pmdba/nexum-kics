@@ -1,0 +1,14 @@
+---
+- name: Multiple Google Cloud firewalls
+  hosts: localhost
+  tasks:
+    - name: First allow
+      gcp_compute_firewall:
+        name: first
+        allowed:
+          - ip_protocol: tcp
+    - name: Second allow
+      gcp_compute_firewall:
+        name: second
+        allowed:
+          - ip_protocol: udp

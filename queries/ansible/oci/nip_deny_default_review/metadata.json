@@ -1,0 +1,13 @@
+{
+  "id": "107798cc-fd9e-44f0-bf9a-3b03c5105e85",
+  "queryName": "OCI NIP Deny Default Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review declared oracle.oci network-security-group add/update rules and unresolved rule sets against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/oracle/oci-ansible-collection/blob/v5.6.0/plugins/modules/oci_network_security_group_security_rule_actions.py",
+  "platform": "Ansible",
+  "descriptionID": "f85794d6",
+  "cloudProvider": "oci",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

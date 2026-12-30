@@ -1,0 +1,8 @@
+---
+- name: AWS dynamic configuration
+  hosts: localhost
+  tasks:
+    - name: Dynamic security group rules
+      amazon.aws.ec2_security_group:
+        name: dynamic-group
+        rules: "{{ group_rules }}"

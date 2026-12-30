@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Check completeness and provenance of the provisional NIP control register."""
+
+import csv
+import json
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_csv(path):
+    with path.open(newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def main():
+    manifest = json.loads((ROOT / "docs/source-manifest.json").read_text())
+    source = manifest["network_policy"]
+    assert source["version"] == "V10R7"
+    assert source["release_date"] == "Release: 7 Benchmark Date: 24 Oct 2024"
+    assert source["control_count"] == 67
+    assert source["xccdf_status_date"] == "2024-08-02"
+    assert source["source_catalog_url"] == "https://www.cyber.mil/stigs/downloads"
+    assert source["source_archive_url"] == (
+        "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/"
+        "U_Network_Infrastructure_Policy_V10R7_STIG.zip"
+    )
+    assert source["source_xccdf_filename"] == (
+        "U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml"
+    )
+    assert source["source_xccdf_commit"] == (
+        "2cc594781a66d762afd599fc031adc770feadad0"
+    )
+    assert source["source_xccdf_commit_date"] == "2026-04-28"
+    assert source["source_xccdf_blob_sha"] == "0a539dcdf3da306f59ea1b68c070d59a9417af5f"
+    assert "Unverified" in source["current_official_release_status"]
+    assert "Not obtained" in source["official_archive_status"]
+
+    inventory = [
+        row for row in read_csv(ROOT / "docs/control-inventory.csv")
+        if row["guide"] == source["guide"]
+    ]
+    mapping = read_csv(ROOT / "docs/network-policy-mapping.csv")
+    assert len(inventory) == len(mapping) == source["control_count"]
+    assert len({row["control_id"] for row in inventory}) == source["control_count"]
+    assert len({row["rule_id"] for row in inventory}) == source["control_count"]
+    assert all(
+        row["source_archive_url"] == source["source_archive_url"]
+        for row in inventory
+    )
+    assert all(
+        row["source_xccdf_mirror"] == source["source_xccdf_mirror"]
+        for row in inventory
+    )
+
+    index = {row["control_id"]: row for row in inventory}
+    for row in mapping:
+        source_row = index[row["control_id"]]
+        assert row["rule_id"] == source_row["rule_id"]
+        assert row["rule_version"] == source_row["rule_version"]
+        assert row["full_requirement_title"] == source_row["title"]
+        assert row["source_location"].endswith(f"Rule[@id='{row['rule_id']}']")
+        assert row["classification"] == source_row["classification"]
+        assert row["classification"] in {"partially checkable", "manual/runtime"}
+        assert row["source_status"].startswith("Provisional:")
+        for field in (
+            "terraform_mapping_status",
+            "terraform_resource_property",
+            "terraform_provider_version_and_source",
+            "terraform_expected_behavior",
+            "terraform_documented_defaults",
+            "terraform_missing_null_unknown_expression",
+            "terraform_predicate_and_fixtures",
+            "ansible_mapping_status",
+            "ansible_module_property",
+            "ansible_collection_version_and_source",
+            "ansible_expected_behavior",
+            "ansible_documented_defaults",
+            "ansible_missing_null_unknown_expression",
+            "ansible_predicate_and_fixtures",
+            "unobservable_evidence",
+        ):
+            assert row[field], (row["control_id"], field)
+
+    counts = Counter(row["classification"] for row in mapping)
+    assert counts == {"partially checkable": 47, "manual/runtime": 20}, counts
+    by_control = {row["control_id"]: row for row in mapping}
+    for control_id in ("V-251358", "V-251368"):
+        assert by_control[control_id]["terraform_mapping_status"].startswith(
+            "IMPLEMENTED PARTIAL:"
+        )
+        assert by_control[control_id]["ansible_mapping_status"].startswith(
+            "IMPLEMENTED PARTIAL:"
+        )
+    assert "e806f054-0f68-4ad8-83e8-a3b4f20f04d9" in (
+        by_control["V-251358"]["terraform_predicate_and_fixtures"]
+    )
+    assert "ecfd65af-7424-4d3f-8d72-66ccd78f9ade" in (
+        by_control["V-251368"]["ansible_predicate_and_fixtures"]
+    )
+    assert "c641571b-9cb2-4686-b3d2-9d72d0e86b66" in (
+        by_control["V-251368"]["terraform_predicate_and_fixtures"]
+    )
+    assert "1ab7db9c-a324-4bca-999b-efec5f3ce103" in (
+        by_control["V-251368"]["terraform_predicate_and_fixtures"]
+    )
+    assert "347527cc-0251-4c5b-b021-c20379534525" in (
+        by_control["V-251368"]["ansible_predicate_and_fixtures"]
+    )
+    print("Network Infrastructure Policy STIG: 67 provisional controls, 47 partial, 20 manual/runtime")
+
+
+if __name__ == "__main__":
+    main()

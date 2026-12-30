@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "AWS NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 9,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "AWS NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 14,
+    "fileName": "positive.yaml"
+  }
+]

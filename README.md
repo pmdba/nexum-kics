@@ -3,9 +3,21 @@
 Planning documents: [control inventory](docs/control-inventory.md),
 [machine-readable control inventory](docs/control-inventory.csv),
 [source manifest](docs/source-manifest.json), and
-[implementation plan](docs/implementation-plan.md). The Cloud SRG query
+[implementation plan](docs/implementation-plan.md). The Network Infrastructure
+Policy STIG source assessment and per-control mapping register are
+[here](docs/network-infrastructure-policy-coverage.md) and
+[here](docs/network-policy-mapping.csv). The Cloud SRG query
 mappings, versions, tests and limitations are documented in
 [Cloud query coverage](docs/cloud-query-coverage.md).
+
+Validate the provisional Network Infrastructure Policy inventory with
+`python3 tests/test_network_policy_inventory.py`.
+Run complete Terraform and Ansible custom-query-tree scans with
+`python3 tests/test_custom_query_tree.py`; pass `--output-dir reports` to retain
+JSON reports for publication.
+
+Run the Network Infrastructure Policy STIG V-251368 fixtures with
+`python3 tests/test_nip_deny_default_review.py`.
 
 Run their isolated KICS fixture tests with `python3 tests/test_firewall_logging.py`,
 `python3 tests/test_gcp_cloud_ids_alert_scope.py`,

@@ -1,0 +1,13 @@
+{
+  "id": "347527cc-0251-4c5b-b021-c20379534525",
+  "queryName": "Azure Ansible NIP Firewall Policy Allow Collection Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review Azure Firewall Policy filter collections configured to Allow in Ansible tasks against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/ansible-collections/azure/blob/v4.4.0/plugins/modules/azure_rm_firewallpolicyrulecollectiongroup.py",
+  "platform": "Ansible",
+  "descriptionID": "a51ef436",
+  "cloudProvider": "azure",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

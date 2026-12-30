@@ -1,0 +1,24 @@
+---
+- name: Azure firewall policy review
+  hosts: localhost
+  tasks:
+    - name: Allow network collection
+      azure.azcollection.azure_rm_firewallpolicyrulecollectiongroup:
+        name: rules
+        firewall_policy_id: /subscriptions/example
+        rule_collections:
+          - name: allow-web
+            rule_collection_type: filter
+            action: allow
+            priority: 100
+            rules: []
+    - name: Allow application collection
+      azure_rm_firewallpolicyrulecollectiongroup:
+        name: app-rules
+        firewall_policy_id: /subscriptions/example
+        rule_collections:
+          - name: allow-app
+            rule_collection_type: filter
+            action: allow
+            priority: 200
+            rules: []

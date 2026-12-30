@@ -1,0 +1,18 @@
+---
+- name: Multiple OCI groups
+  hosts: localhost
+  tasks:
+    - name: First group
+      oci_network_security_group_security_rule_actions:
+        action: add
+        network_security_group_id: first
+        security_rules:
+          - direction: INGRESS
+            protocol: "6"
+    - name: Second group
+      oci_network_security_group_security_rule_actions:
+        action: update
+        network_security_group_id: second
+        security_rules:
+          - direction: EGRESS
+            protocol: "17"

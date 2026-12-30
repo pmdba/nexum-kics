@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "AWS Ansible NIP Network ACL Allow Rule Review",
+    "severity": "INFO",
+    "line": 8,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "AWS Ansible NIP Network ACL Allow Rule Review",
+    "severity": "INFO",
+    "line": 10,
+    "fileName": "positive.yaml"
+  }
+]

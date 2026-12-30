@@ -1,5 +1,34 @@
 # Implementation plan
 
+## Network Infrastructure Policy STIG assessment
+
+The Network Infrastructure Policy STIG V10R7 inventory has been reconciled
+against all 67 rules in the pinned public XCCDF mirror. The official archive
+could not be obtained, so the inventory remains provisional. Source details,
+per-control classifications, Terraform/Ansible representation gaps,
+parser/tooling evidence, and exact resumption steps are in the
+[coverage assessment](network-infrastructure-policy-coverage.md) and
+[67-control mapping register](network-policy-mapping.csv).
+
+V-251358 reuses four Terraform and four Ansible cross-cloud Internet-route
+review queries; these identify declared routes only and do not establish a
+perimeter bypass. V-251368 now has 12 query variants across Terraform and
+Ansible for AWS, Azure, Google Cloud, and OCI security groups, network ACLs,
+firewall rules, NSGs, and OCI security lists. Each is informational and does
+not infer enclave applicability, deny-by-default behavior, or effective
+traffic. The mapping retains a separate row for each of the 67 controls.
+Twenty controls are manual/runtime; the remaining partial controls and
+additional cloud representations are not fully assessed.
+
+The pinned KICS `v2.2.3` AMD64 image and Terraform/Ansible parser shapes were
+verified. The V-251368 fixture suite and full custom query-tree tests verify
+isolated and full-tree runs, including result counters, query IDs, findings,
+search keys, file/line attribution, and execution/parse errors.
+`.github/workflows/kics-review.yml` runs the inventory check and isolated
+fixture suites, performs complete Terraform/Ansible custom-tree scans, and
+publishes JSON reports as workflow artifacts. Official archive reconciliation
+and comprehensive representation enumeration remain incomplete.
+
 The [inventory](control-inventory.md) enumerates 854 controls from public copies of
 the named Manual XCCDF files, but the official Cyber Exchange archive downloads
 could not be fetched in this environment. Reconcile every release and every
@@ -26,6 +55,40 @@ provider/collection versions, exact properties, behavior and limitations.
 None of these queries establishes a control violation or infers network topology.
 The control IDs, source checks and individual blockers are in the
 [Cloud gate table](control-inventory.md#cloud-guide-implementation-gate).
+
+## Network Infrastructure Policy query batch
+
+The per-control mapping remains provisional because the official STIG zip and
+current Cyber Exchange catalog were not obtainable. Two configuration surfaces
+were promoted after versioned source and KICS parser verification:
+
+* V-251358 reuses four Terraform and four Ansible default-Internet-route
+  queries. They identify declared external route targets for review, not
+  perimeter bypass.
+* V-251368 has 17 purpose-specific query variants for AWS security groups and
+  standalone NACL rules, Azure NSG and Firewall Policy rules, Google VPC and
+  Network Firewall Policy rules, and OCI NSG/security-list rules across
+  Terraform and Ansible, including OCI Network Firewall Policy child-rule
+  actions in both representations. Two existing AWS Network Firewall
+  stateless-action queries are reused with NIP-specific messages (19 query
+  IDs total).
+
+The OCI Network Firewall Policy rule representation was added after validating
+the versioned provider and collection schemas and the pinned KICS parser
+payloads. Its isolated fixtures cover explicit ALLOW, other/unselected
+actions, missing/null/templated action, dynamic rules, module aliases, and
+unrelated tasks. The isolated suite passed for all 17 purpose-specific
+V-251368 variants (103 expected informational findings), both reused AWS
+Network Firewall suites passed, and the full custom-tree scans passed: 287
+Terraform files / 32 queries / 433 findings and 145 Ansible files / 20
+queries / 319 findings, with zero query-execution or file-scan failures.
+
+Known representation gaps include AWS inline NACL rules, unassessed Google
+and AWS Ansible Network Firewall modules, and candidates for the remaining
+partially checkable controls. Official archive reconciliation and full
+representation enumeration remain incomplete. See the [NIP coverage
+assessment](network-infrastructure-policy-coverage.md) and
+[mapping register](network-policy-mapping.csv).
 
 ### Remaining controls and blockers
 

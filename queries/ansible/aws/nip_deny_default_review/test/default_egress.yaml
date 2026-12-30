@@ -1,0 +1,7 @@
+---
+- name: AWS documented default review
+  hosts: localhost
+  tasks:
+    - name: Omitted outbound rules
+      amazon.aws.ec2_security_group:
+        name: default-egress-review

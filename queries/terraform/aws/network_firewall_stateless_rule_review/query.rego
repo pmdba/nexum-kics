@@ -35,7 +35,7 @@ CxPolicy[result] {
 		"searchLine": common_lib.build_search_line(["resource", "aws_networkfirewall_rule_group", name], []),
 		"issueType": "IncorrectValue",
 		"keyExpectedValue": "Review stateless rule actions and stateful inspection",
-		"keyActualValue": sprintf("Stateless rule configuration=%s; group type=%s. Other IDPS controls may apply.", [configuration_status(group), group_type_status(group)]),
+		"keyActualValue": sprintf("Stateless rule configuration=%s; group type=%s. Review for NIP V-251368; applicability and effective traffic remain unknown.", [configuration_status(group), group_type_status(group)]),
 	}
 }
 
@@ -75,7 +75,7 @@ rule_result(doc, name, group, index, item, status) = result {
 		"searchLine": common_lib.build_search_line(path, []),
 		"issueType": "IncorrectValue",
 		"keyExpectedValue": "Review stateless rule actions and stateful inspection",
-		"keyActualValue": sprintf("Matching rule action=%s; priority=%v. Other IDPS controls may apply.", [status, object.get(item, "priority", "not declared")]),
+		"keyActualValue": sprintf("Matching rule action=%s; priority=%v. Review for NIP V-251368; applicability and effective traffic remain unknown.", [status, object.get(item, "priority", "not declared")]),
 	}
 }
 

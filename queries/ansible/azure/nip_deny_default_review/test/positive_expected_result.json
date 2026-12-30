@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "Azure NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 10,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Azure NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 17,
+    "fileName": "positive.yaml"
+  }
+]

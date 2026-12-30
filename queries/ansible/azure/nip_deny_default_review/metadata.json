@@ -1,0 +1,13 @@
+{
+  "id": "1f988df6-c892-44ec-996d-a519145f1a7c",
+  "queryName": "Azure NIP Deny Default Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review declared azure.azcollection security-group rules and documented allow defaults against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/ansible-collections/azure/blob/v4.4.0/plugins/modules/azure_rm_securitygroup.py",
+  "platform": "Ansible",
+  "descriptionID": "d5d0ffcb",
+  "cloudProvider": "azure",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

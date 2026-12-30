@@ -1,0 +1,10 @@
+---
+- name: AWS unresolved ACL
+  hosts: localhost
+  tasks:
+    - name: Unknown action
+      amazon.aws.ec2_vpc_nacl:
+        ingress:
+          - [100, tcp, "{{ acl_action }}", 10.0.0.0/8]
+        egress:
+          - [110, tcp]

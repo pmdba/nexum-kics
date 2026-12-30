@@ -1,0 +1,13 @@
+{
+  "id": "2f4efc25-3e7b-4afc-85a3-01536f5c2754",
+  "queryName": "Google Cloud NIP Deny Default Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review explicitly declared Google Cloud firewall allow rules and unresolved rule sets against the Network Infrastructure Policy STIG deny-by-default requirement. Provider-documented default behavior and disabled state are retained; this signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/compute_firewall.html.markdown",
+  "platform": "Terraform",
+  "descriptionID": "0b54619c",
+  "cloudProvider": "gcp",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

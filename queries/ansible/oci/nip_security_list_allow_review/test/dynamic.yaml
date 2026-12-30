@@ -1,0 +1,9 @@
+---
+- name: OCI dynamic security-list review
+  hosts: localhost
+  vars:
+    security_rules: "{{ lookup('vars', 'rules') }}"
+  tasks:
+    - name: Configure dynamic rules
+      oracle.oci.oci_network_security_list:
+        ingress_security_rules: "{{ security_rules }}"

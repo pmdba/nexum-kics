@@ -1,0 +1,13 @@
+{
+  "id": "ecfd65af-7424-4d3f-8d72-66ccd78f9ade",
+  "queryName": "OCI Ansible NIP Security List Allow Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review explicitly declared OCI security-list ingress and egress allow rules in Ansible tasks against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/oracle/oci-ansible-collection/blob/v5.6.0/plugins/modules/oci_network_security_list.py",
+  "platform": "Ansible",
+  "descriptionID": "5df98f1c",
+  "cloudProvider": "oci",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

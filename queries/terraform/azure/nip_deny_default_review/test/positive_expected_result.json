@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "Azure NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Azure NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 15,
+    "fileName": "positive.tf"
+  }
+]

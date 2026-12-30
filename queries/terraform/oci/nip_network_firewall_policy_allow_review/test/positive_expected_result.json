@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "OCI NIP Network Firewall Policy Allow Rule Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "OCI NIP Network Firewall Policy Allow Rule Review",
+    "severity": "INFO",
+    "line": 10,
+    "fileName": "positive.tf"
+  }
+]

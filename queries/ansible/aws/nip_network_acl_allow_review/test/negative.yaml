@@ -1,0 +1,10 @@
+---
+- name: AWS unrelated task
+  hosts: localhost
+  tasks:
+    - name: Deny rules and removed ACL are not allow reviews
+      ec2_vpc_nacl:
+        vpc_id: vpc-example
+        ingress:
+          - [100, tcp, deny, 10.0.0.0/8, null, null, 22, 22]
+        state: absent

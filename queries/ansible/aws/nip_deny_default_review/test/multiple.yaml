@@ -1,0 +1,16 @@
+---
+- name: Multiple AWS groups
+  hosts: localhost
+  tasks:
+    - name: First group
+      amazon.aws.ec2_security_group:
+        name: first-group
+        rules:
+          - proto: tcp
+        rules_egress: []
+    - name: Second group
+      amazon.aws.ec2_security_group:
+        name: second-group
+        rules: []
+        egress_rules:
+          - proto: udp

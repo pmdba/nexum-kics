@@ -3,9 +3,9 @@
 Assessment date: 2026-12-30.
 
 The machine-readable inventory is [`control-inventory.csv`](control-inventory.csv).
-It contains 854 enumerated controls from all six XCCDF documents: 694 classified
-as partially checkable and 160 as manual/runtime. The CSV does not contain
-statistically checkable entries: no Terraform resource/provider or Ansible
+It contains 854 enumerated controls from all six XCCDF documents: 681 classified
+as partially checkable and 173 as manual/runtime. The CSV does not contain
+statically checkable entries: no Terraform resource/provider or Ansible
 module/property was verified from the source text for a complete static
 finding.
 
@@ -18,6 +18,15 @@ byte-for-byte verification of the official zip archives and the official
 archive downloads remain unverified. No row should be promoted to complete
 coverage until the named archive has been downloaded and its XCCDF reconciled.
 
+For the Network Infrastructure Policy STIG specifically, the enumerated copy
+is pinned to `CyberSecDef/Cyber.Trackr.Live` commit
+`2cc594781a66d762afd599fc031adc770feadad0` (XCCDF blob
+`0a539dcdf3da306f59ea1b68c070d59a9417af5f`), retrieved 2026-12-30. Its
+67 rule IDs, versions, severities, and full requirement titles were matched
+against the inventory. It remains provisional until reconciled against the
+official archive. See the [Network Infrastructure Policy coverage assessment](network-infrastructure-policy-coverage.md)
+and [per-control mapping register](network-policy-mapping.csv).
+
 The repository does not include the downloaded XML or zip. The source manifest
 records each candidate official archive, source filename and mirror used:
 [`source-manifest.json`](source-manifest.json).
@@ -27,7 +36,7 @@ records each candidate official archive, source filename and mirror used:
 | Guide | Version/release | Enumerated controls | Official source target | XCCDF used for enumeration |
 |---|---|---:|---|---|
 | Cloud Computing Mission Owner Network Security Requirements Guide | V1R2, Benchmark date 2024-12-20 | 9 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml) |
-| Network Infrastructure Policy STIG | V10R7, Benchmark date 2024-10-24 | 67 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Network_Infrastructure_Policy_V10R7_STIG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml) |
+| Network Infrastructure Policy STIG | V10R7, Benchmark date 2024-10-24 | 67 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Network_Infrastructure_Policy_V10R7_STIG.zip) | [Pinned XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/2cc594781a66d762afd599fc031adc770feadad0/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml) |
 | Network Device Management Security Requirements Guide | V5R5, Benchmark date 2026-07-01 | 99 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_NDM_SRG_V5R5_Manual-xccdf.xml) |
 | Red Hat Enterprise Linux 9 STIG | V2R10, Benchmark date 2026-09-30 | 445 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) | [XCCDF mirror](https://github.com/zcook44/checkmate/blob/main/benchmarks/U_RHEL_9_STIG_V2R10_Manual-xccdf.xml) |
 | Kubernetes STIG | V2R6, Benchmark date 2026-04-01 | 92 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Kubernetes_STIG_V2R6_Manual-xccdf.xml) |
@@ -47,9 +56,11 @@ title. The classification is intentionally conservative:
 
 * **Statically checkable**: not assigned in this inventory.
 * **Partially checkable**: source text contains an implementation or
-  configuration observable, but no exact provider/module/property, supported
-  version, missing/unknown behavior, runtime state or approved exception is
-  established.
+  configuration observable, but the complete requirement still depends on
+  missing applicability, runtime state, scope, or approval evidence. Some
+  exact IaC representations are verified and mapped for NIP V-251358 and
+  V-251368; remaining controls and candidate representations are not assumed
+  verified.
 * **Manual/runtime**: policy, organizational, topology, vendor, deployed-state
   or operational evidence is required.
 * **Out of scope**: not assigned because no repository scope for physical
@@ -58,6 +69,15 @@ title. The classification is intentionally conservative:
 An IaC finding or a clean scan is not a compliance determination. The CSV
 preserves the full control title but does not claim that title is fully
 observable in static code.
+
+The NIP mapping register now records verified, informational Terraform and
+Ansible observations for V-251358 (declared Internet/Internet-gateway default
+routes) and V-251368 (declared cloud security-rule allow entries) across AWS,
+Azure, Google Cloud, and OCI. These do not assert enclave applicability,
+perimeter bypass, deny-by-default status, or compliance. See the dedicated
+[coverage assessment](network-infrastructure-policy-coverage.md) for query
+IDs, provider/collection versions, exact properties, limitations, and the
+unmapped control and representation gaps.
 
 ## Verified example entries
 

@@ -1,0 +1,13 @@
+{
+  "id": "ba0b0cae-fd62-44a7-be0d-eebd2b7bba10",
+  "queryName": "Azure NIP Firewall Policy Allow Collection Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review Azure Firewall Policy filter collections configured to Allow against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/firewall_policy_rule_collection_group.html.markdown",
+  "platform": "Terraform",
+  "descriptionID": "35198b42",
+  "cloudProvider": "azure",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,15 @@
+---
+- name: OCI network firewall policy unknown cases
+  hosts: localhost
+  tasks:
+    - name: Unknown action
+      oracle.oci.oci_network_firewall_policy:
+        security_rules:
+          - name: unknown
+            action: "{{ desired_action }}"
+            condition: {}
+    - name: Missing action
+      oci_network_firewall_policy:
+        security_rules:
+          - name: missing
+            condition: {}

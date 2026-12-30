@@ -1,0 +1,13 @@
+{
+  "id": "d9fb41fd-c6ca-41ad-bfc7-692159e3abef",
+  "queryName": "OCI Ansible NIP Network Firewall Policy Allow Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review OCI Network Firewall Policy security rules configured to ALLOW in Ansible tasks against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish policy scope, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/oracle/oci-ansible-collection/blob/v5.6.0/plugins/modules/oci_network_firewall_policy.py",
+  "platform": "Ansible",
+  "descriptionID": "88848943",
+  "cloudProvider": "oci",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,15 @@
+---
+- name: OCI policy review
+  hosts: localhost
+  tasks:
+    - name: Add ingress and egress rules
+      oracle.oci.oci_network_security_group_security_rule_actions:
+        action: add
+        network_security_group_id: ocid1.networksecuritygroup.example
+        security_rules:
+          - direction: INGRESS
+            protocol: "6"
+            source: 10.0.0.0/8
+          - direction: EGRESS
+            protocol: all
+            destination: 0.0.0.0/0

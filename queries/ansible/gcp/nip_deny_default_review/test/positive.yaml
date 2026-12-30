@@ -1,0 +1,11 @@
+---
+- name: Google Cloud policy review
+  hosts: localhost
+  tasks:
+    - name: Explicit allow
+      google.cloud.gcp_compute_firewall:
+        name: review-firewall
+        allowed:
+          - ip_protocol: tcp
+            ports:
+              - "443"
