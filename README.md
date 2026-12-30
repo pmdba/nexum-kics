@@ -1,25 +1,21 @@
 # nexum-kics
 
-## Copilot prompt
+## Copilot prompts
 
-Use the following prompt in a Copilot session with this repository open. It
-combines inventory, implementation, testing, and integration into one
-continuous task: reviewable batches are checkpoints, not reasons to wait for
-another prompt. A partial mapping or a clean scan is not a compliance
-assessment.
+With this repository open, submit the shared instructions and **one** guide
+prompt together. Repeat for each guide you want to implement; each guide
+prompt includes inventory, implementation, testing, and integration without
+requiring follow-up prompts for individual batches. Reviewable batches are
+checkpoints, not reasons to pause for approval. A partial mapping or a clean
+scan is not a compliance assessment.
+
+### Shared instructions
 
 ```text
-Work in this repository. Inventory and implement all source-backed,
-statically observable portions of the following guides as custom KICS Rego
-queries for Terraform and Ansible, wherever a supported representation can
-be verified:
-
-- Cloud Computing Mission Owner Network Security Requirements Guide
-- Network Infrastructure Policy STIG
-- Network Device Management Security Requirements Guide
-- Red Hat Enterprise Linux 9 STIG
-- Kubernetes STIG
-- Database Security Requirements Guide
+Work in this repository on the guide specified in the accompanying prompt.
+Inventory and implement all source-backed, statically observable portions as
+custom KICS Rego queries for Terraform and Ansible, wherever a supported
+representation can be verified.
 
 Use https://www.cyber.mil/stigs/downloads as the primary source for official
 STIG/SRG archives. Record exact archive URLs, guide versions/releases, dates,
@@ -42,10 +38,10 @@ image before designing artifacts. Do not build a custom image or assume
 Terraform and Ansible inputs have the same shape. Verify the image identity
 and executable version before relying on tests.
 
-Create or update a source-backed inventory and implementation plan in the
-repository before implementation. Enumerate every control in each obtainable
-guide, keeping distinct controls and requirements separate even where a query
-overlaps. Record each full requirement, source location, classification
+Create or update a source-backed inventory and implementation plan for the
+specified guide in the repository before implementation. Enumerate every
+control in the guide, keeping distinct controls and requirements separate
+even where a query overlaps. Record each full requirement, source location, classification
 (statically checkable, partially checkable, manual/runtime, or out of scope),
 and rationale. For each potential static portion identify applicable IaC
 representations, exact provider resource or Ansible module and property,
@@ -59,10 +55,6 @@ that already have a partial mapping.
 
 Systematically discover applicable representations for each control rather
 than assuming a single product or using only examples from prior batches.
-For cloud controls examine AWS, OCI, Azure and Google Cloud and both Terraform
-and Ansible where supported. For other guides determine applicable device
-modules, RHEL 9 targeting evidence, Kubernetes resource shapes, and database
-engines and service/module versions from the actual source and schemas.
 Verify current stable provider and collection versions against their
 authoritative versioned schemas and record retrieval dates. Do not infer
 provider behavior, resource defaults, OS/engine identity, deployment scope,
@@ -72,9 +64,9 @@ state, human/organizational evidence, operational behavior and control
 approval. Do not deploy or execute the infrastructure under review.
 
 After inventorying, implement every verified, defensible static portion in
-reviewable batches, continuing automatically through the remaining guides and
-candidate representations. Check for existing equivalent queries and reuse
-them only when their semantics actually match; preserve a separate mapping
+reviewable batches, continuing automatically through all controls and
+candidate representations for this guide. Check for existing equivalent
+queries and reuse them only when their semantics actually match; preserve a separate mapping
 for every source control. Use stable, unique query and description IDs, and
 check collisions against repository and bundled KICS metadata. A review
 signal may identify a declared setting or relationship without asserting a
@@ -123,8 +115,84 @@ Ask for input only when a consequential scope or behavior decision cannot be
 resolved from source and repository context. Do not commit or push unless
 explicitly requested.
 
-Finish with a concise per-guide summary of implemented and partial coverage,
-remaining candidates and blockers, source verification status, and tests
+Finish with a concise summary for this guide of implemented and partial
+coverage, remaining candidates and blockers, source verification status, and tests
 passed, failed or unavailable. State clearly what remains manual or runtime
-and whether enumeration or representation coverage is incomplete.
+and whether enumeration or representation coverage is incomplete. If execution
+must stop before completion, record exactly what remains in the repository so
+a later session can resume without repeating completed investigation.
+```
+
+### Cloud Computing Mission Owner Network SRG
+
+```text
+Apply the shared instructions to the Cloud Computing Mission Owner Network
+Security Requirements Guide. Examine AWS, OCI, Azure and Google Cloud
+Terraform resources and Ansible modules wherever supported. Verify exact
+provider/collection schemas and defaults; do not infer provider behavior,
+enterprise resources, network topology, traffic roles or CAP/VDSS traversal.
+Separate CRL/OCSP source declarations from approval and runtime validation.
+Prioritize unmapped controls, then assess further representations of mapped
+controls. Continue through all verified candidates in this guide in
+reviewable batches without waiting for another prompt.
+```
+
+### Network Infrastructure Policy STIG
+
+```text
+Apply the shared instructions to the Network Infrastructure Policy STIG.
+Separate policy and administrative requirements requiring human evidence
+from settings actually represented in supported Terraform resources or
+Ansible modules. Do not equate an individual configuration setting with
+approval or implementation of an organizational policy. Continue through
+all verified candidates in this guide in reviewable batches without waiting
+for another prompt.
+```
+
+### Network Device Management SRG
+
+```text
+Apply the shared instructions to the Network Device Management Security
+Requirements Guide. Identify specific supported network-device modules and
+their documented options and versions before writing checks; do not assume
+generic Ansible tasks configure a particular device. Distinguish declared
+configuration from operational verification and account for unparsed
+commands or templates. Continue through all verified candidates in this
+guide in reviewable batches without waiting for another prompt.
+```
+
+### Red Hat Enterprise Linux 9 STIG
+
+```text
+Apply the shared instructions to the Red Hat Enterprise Linux 9 STIG.
+Establish when a supported Terraform resource or Ansible configuration
+actually targets RHEL 9; avoid applying OS-specific checks to arbitrary
+hosts or assuming host identity from a name. Distinguish declarative
+configuration from commands, templated content and runtime state that KICS
+cannot reliably evaluate. Continue through all verified candidates in this
+guide in reviewable batches without waiting for another prompt.
+```
+
+### Kubernetes STIG
+
+```text
+Apply the shared instructions to the Kubernetes STIG as represented in
+supported Terraform resources and Ansible modules. Verify specific resource
+shapes, versions and KICS parser behavior; do not assume embedded or
+templated manifests are parsed like standalone Kubernetes manifests.
+Include workload or cluster scope only when both the cited control and
+resource support it. Continue through all verified candidates in this guide
+in reviewable batches without waiting for another prompt.
+```
+
+### Database SRG
+
+```text
+Apply the shared instructions to the Database Security Requirements Guide.
+Identify applicable database engines, provider resources, Ansible modules,
+properties and versions explicitly; do not generalize an engine-specific
+setting to every database. Separate service configuration observable in IaC
+from database-internal settings, operational behavior and evidence requiring
+database access. Continue through all verified candidates in this guide in
+reviewable batches without waiting for another prompt.
 ```
