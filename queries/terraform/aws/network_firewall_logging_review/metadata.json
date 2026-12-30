@@ -1,0 +1,13 @@
+{
+  "id": "084f38a8-9257-40b6-9618-1565a44f60b4",
+  "queryName": "AWS Network Firewall Log Types Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review AWS Network Firewall logging configurations with absent or unresolved ALERT or FLOW log types. Other monitoring may exist; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/networkfirewall_logging_configuration#log_destination_config-block",
+  "platform": "Terraform",
+  "descriptionID": "98126f05",
+  "cloudProvider": "aws",
+  "cwe": "778",
+  "riskScore": "0.0"
+}

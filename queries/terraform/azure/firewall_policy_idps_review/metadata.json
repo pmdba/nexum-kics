@@ -1,0 +1,13 @@
+{
+  "id": "2b81fcb8-c59a-4ebd-a350-82e5fb5c5aa4",
+  "queryName": "Azure Firewall Policy Intrusion Detection Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review Azure Firewall Policy intrusion detection settings when the configured mode does not specify Deny or cannot be determined. Parent policies and other IDPS controls may apply; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/firewall_policy#intrusion_detection",
+  "platform": "Terraform",
+  "descriptionID": "ee749c68",
+  "cloudProvider": "azure",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

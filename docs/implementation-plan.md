@@ -9,9 +9,16 @@ compliance claim from an IaC finding or from a clean scan.
 ## Cloud guide batch status
 
 Batch 1 adds two informational Google Cloud firewall logging review queries.
+Batch 2 adds an Azure Terraform Firewall Policy IDPS mode review query.
+Batch 3 adds an AWS Terraform Network Firewall log-type review query.
+Batch 4 adds OCI Terraform and Ansible flow-log enabled-state review queries.
+Batch 5 adds an Azure Terraform IDPS exception review query.
+Batch 6 adds AWS Terraform and Ansible stateless default-action review queries.
+Batch 7 adds an AWS Terraform stateless matching-rule action review query.
+Batch 8 adds an AWS Terraform outbound server-certificate revocation review query.
 The [coverage document](cloud-query-coverage.md) identifies source controls,
 provider/collection versions, exact properties, behavior and limitations.
-Neither query establishes a control violation or infers network topology.
+None of these queries establishes a control violation or infers network topology.
 The control IDs, source checks and individual blockers are in the
 [Cloud gate table](control-inventory.md#cloud-guide-implementation-gate).
 
@@ -24,13 +31,13 @@ priority):
 |---|---|---|
 | High | V-259863 | Boundary-connection resource, Impact Level applicability, and traffic rules are provider/topology-specific. |
 | High | V-259864 | CAP/VDSS route and internet-facing applicability cannot be established from a known resource schema. |
-| High | V-259867 | IDPS product, protected scope, placement, SLA/architecture, and CSSP encrypted connection are unspecified. |
-| High | V-259870 | No provider/module representation; declared revocation configuration cannot establish effective credential/session behavior. |
+| High | V-259867 | Azure mode and exceptions and AWS stateless actions are partially observed; effective IDPS, inheritance, match criteria, protected scope, placement, SLA/architecture, and CSSP connection remain unverified. Other providers need mappings. |
+| High | V-259870 | AWS outbound server-certificate actions and ALB client-certificate expiry are partially observed; applicability to user/machine sessions, revocation checking and effective certificate-path behavior remain unknown. |
 | High | V-259871 | Approved OCSP/CRL values, PKI integration, and applicability are not supplied as IaC inputs or module properties. |
 | Medium | V-259865 | An address can be declared, but scanner qualification, operating scans, reporting, and CSSP communication remain unobservable; resource mapping is unknown. |
 | Medium | V-259866 | No provider model identifies management versus data planes or proves their effective separation. |
-| Medium | V-259868 | GCP rule logging can be reviewed, but inbound coverage and continuous detection remain unproven. |
-| Medium | V-259869 | GCP rule logging can be reviewed, but outbound coverage and continuous detection remain unproven. |
+| Medium | V-259868 | GCP rule logging, AWS Network Firewall log types and OCI flow-log state can be reviewed, but inbound coverage and continuous detection remain unproven. |
+| Medium | V-259869 | GCP rule logging, AWS Network Firewall log types and OCI flow-log state can be reviewed, but outbound coverage and continuous detection remain unproven. |
 
 Before a future implementation batch, review must establish each exact provider,
 resource type/property and version or Ansible FQCN/module and collection
@@ -51,8 +58,30 @@ source-backed IaC predicate, keep the query mapping empty.
   command verifies counts, file/line attribution, status messages, query
   loading and scan errors; see
   [coverage](cloud-query-coverage.md) for its scope and limitations.
-* AWS, Azure and OCI query fixtures: **not run**; there are no queries for
-  those providers yet.
+* Azure Terraform IDPS mode fixtures: **passed** with
+  `python3 tests/test_azure_idps.py`: 11 files / 9 expected review findings.
+  The Azure Ansible module does not expose the corresponding property.
+* Azure Terraform IDPS exception fixtures: **passed** with
+  `python3 tests/test_azure_idps_exceptions.py`: 15 files / 13 review findings.
+* AWS Terraform Network Firewall logging fixtures: **passed** with
+  `python3 tests/test_aws_network_firewall_logging.py`: 15 files / 14 review
+  findings. The examined AWS Ansible module does not expose those settings.
+* AWS stateless default-action fixtures: **passed** with
+  `python3 tests/test_aws_stateless_defaults.py`: 16 Terraform files / 13
+  review findings and 16 Ansible files / 12 review findings.
+* AWS stateless matching-rule fixtures: **passed** with
+  `python3 tests/test_aws_stateless_rules.py`: 20 Terraform files / 20 review
+  findings. The examined Ansible module supports only stateful groups.
+* AWS server-certificate revocation fixtures: **passed** with
+  `python3 tests/test_aws_tls_revocation.py`: 20 Terraform files / 17 review
+  findings. No dedicated equivalent in the examined Ansible collection was found.
+* AWS ALB client-certificate expiry fixtures: **passed** with
+  `python3 tests/test_aws_alb_client_certificate_expiry.py`: 18 Terraform
+  files / 13 review findings. The examined Ansible module does not expose
+  mutual authentication.
+* OCI flow-log fixtures: **passed** with `python3 tests/test_oci_flow_logs.py`:
+  10 Terraform files / 7 review findings and 12 Ansible files / 9 review
+  findings. Unknown source services are an explicitly documented gap.
 
 ## Release and upstream evidence
 
@@ -131,8 +160,8 @@ metadata includes `id`, `queryName`, `severity`, `category`,
 from the tagged guidelines and document any severity judgment. Avoid claiming
 an entire control is enforced in metadata.
 
-The first GCP queries use this layout. Their custom discovery and fixtures are
-exercised with the pinned image by `tests/test_firewall_logging.py`.
+The GCP, Azure, AWS and OCI queries use this layout. Their custom discovery and fixtures
+are exercised with the pinned image by the test scripts above.
 
 ## Candidate A1 — Ansible kube-proxy file mode
 
@@ -224,7 +253,7 @@ expected number of queries actually loads. A clean report does not mean a
 control passed.
 
 Use the standard pinned container with read-only mounts for query and input
-directories and a writable output directory. Once queries exist, a proposed
+directories and a writable output directory. A generic
 isolated scan shape is:
 
 ```sh
@@ -238,8 +267,7 @@ docker run --rm --network none -e DISABLE_CRASH_REPORT=0 \
 ```
 
 Run Terraform separately with `-t Terraform`. Substitute real fixture/output
-paths and verify discovery and result shape; this example cannot run against
-the current empty query tree. `--ignore-on-exit results` prevents findings
+paths and verify discovery and result shape. `--ignore-on-exit results` prevents findings
 from failing a scan while retaining engine errors, but the fixture assertion
 must still fail on incorrect findings. For independent scanner evaluation,
 keep Checkov, KICS and ansible-lint reports separate; the scan gate concerns

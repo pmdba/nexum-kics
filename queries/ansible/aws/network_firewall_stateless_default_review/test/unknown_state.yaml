@@ -1,0 +1,7 @@
+---
+- name: Unresolved state
+  community.aws.networkfirewall_policy:
+    name: example
+    state: "{{ desired_state }}"
+    stateless_default_actions: ["aws:drop"]
+    stateless_fragment_default_actions: ["aws:forward_to_sfe"]

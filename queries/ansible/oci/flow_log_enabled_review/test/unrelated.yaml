@@ -1,0 +1,16 @@
+---
+- name: Other service
+  oracle.oci.oci_logging_log:
+    log_group_id: example
+    display_name: other
+    log_type: SERVICE
+    is_enabled: false
+    configuration:
+      source:
+        source_type: OCISERVICE
+        service: objectstorage
+        category: write
+        resource: example
+- name: Other module
+  ansible.builtin.debug:
+    msg: example

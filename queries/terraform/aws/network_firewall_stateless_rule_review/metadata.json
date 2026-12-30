@@ -1,0 +1,13 @@
+{
+  "id": "1c155001-eb9b-4633-81bc-6bd410b4cad2",
+  "queryName": "AWS Network Firewall Stateless Rule Action Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review stateless rules that pass matching traffic without stateful inspection, and unresolved stateless rule actions or configuration. Other IDPS controls may apply; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/networkfirewall_rule_group#rule_definition-block",
+  "platform": "Terraform",
+  "descriptionID": "8eb8b7be",
+  "cloudProvider": "aws",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

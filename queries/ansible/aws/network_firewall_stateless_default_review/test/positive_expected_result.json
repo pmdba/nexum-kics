@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "AWS Network Firewall Stateless Default Action Review",
+    "severity": "INFO",
+    "line": 3,
+    "fileName": "positive.yaml"
+  }
+]

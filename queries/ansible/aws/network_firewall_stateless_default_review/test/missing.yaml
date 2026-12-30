@@ -1,0 +1,5 @@
+---
+- name: Missing actions
+  community.aws.networkfirewall_policy:
+    name: example
+    stateless_fragment_default_actions: ["aws:drop"]

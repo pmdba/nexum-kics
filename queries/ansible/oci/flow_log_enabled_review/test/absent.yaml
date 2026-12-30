@@ -1,0 +1,13 @@
+---
+- name: Remove flow log
+  oracle.oci.oci_logging_log:
+    log_group_id: example
+    log_id: example
+    state: absent
+    is_enabled: false
+    configuration:
+      source:
+        source_type: OCISERVICE
+        service: flowlogs
+        category: all
+        resource: example-subnet

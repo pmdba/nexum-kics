@@ -1,0 +1,20 @@
+---
+- name: Two unnamed flow log tasks
+  hosts: all
+  tasks:
+    - oracle.oci.oci_logging_log:
+        log_group_id: example
+        is_enabled: false
+        configuration:
+          source:
+            service: flowlogs
+            category: all
+            resource: first
+    - oracle.oci.oci_logging_log:
+        log_group_id: example
+        is_enabled: false
+        configuration:
+          source:
+            service: flowlogs
+            category: vcn
+            resource: second

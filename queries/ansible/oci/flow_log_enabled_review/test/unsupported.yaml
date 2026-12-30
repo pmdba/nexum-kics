@@ -1,0 +1,13 @@
+---
+- name: Unsupported enabled value
+  oracle.oci.oci_logging_log:
+    log_group_id: example
+    display_name: unsupported
+    log_type: SERVICE
+    is_enabled: missing
+    configuration:
+      source:
+        source_type: OCISERVICE
+        service: flowlogs
+        category: all
+        resource: example-subnet

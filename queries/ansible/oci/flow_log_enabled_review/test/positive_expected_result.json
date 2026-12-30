@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "OCI Flow Log Enabled Review",
+    "severity": "INFO",
+    "line": 3,
+    "fileName": "positive.yaml"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "9331dcdb-1610-4470-8d9d-4acf2b388871",
+  "queryName": "AWS ALB Client Certificate Expiry Review",
+  "severity": "INFO",
+  "category": "Access Control",
+  "descriptionText": "Review client certificate expiry handling for declared mutual authentication. Applicability, revocation checking and other validation controls require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/lb_listener#mutual_authentication",
+  "platform": "Terraform",
+  "descriptionID": "3bff007c",
+  "cloudProvider": "aws",
+  "cwe": "295",
+  "riskScore": "0.0"
+}

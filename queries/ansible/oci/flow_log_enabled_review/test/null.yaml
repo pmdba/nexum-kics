@@ -1,0 +1,13 @@
+---
+- name: Null enabled state
+  oracle.oci.oci_logging_log:
+    log_group_id: example
+    display_name: null-example
+    log_type: SERVICE
+    is_enabled: null
+    configuration:
+      source:
+        source_type: OCISERVICE
+        service: flowlogs
+        category: all
+        resource: example-subnet

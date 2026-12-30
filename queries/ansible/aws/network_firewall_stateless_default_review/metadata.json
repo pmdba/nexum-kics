@@ -1,0 +1,13 @@
+{
+  "id": "50c94d67-8991-45ed-94ce-edb45bb77a3b",
+  "queryName": "AWS Network Firewall Stateless Default Action Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review stateless default actions that pass traffic without stateful inspection or whose actions or task state cannot be resolved. Other IDPS controls may apply; this is not a compliance determination.",
+  "descriptionUrl": "https://github.com/ansible-collections/community.aws/blob/12.1.0/plugins/modules/networkfirewall_policy.py",
+  "platform": "Ansible",
+  "descriptionID": "b2979892",
+  "cloudProvider": "aws",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "AWS Network Firewall Stateless Default Action Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  }
+]

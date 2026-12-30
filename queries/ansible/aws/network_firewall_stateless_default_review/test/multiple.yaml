@@ -1,0 +1,12 @@
+---
+- name: Two unnamed policy tasks
+  hosts: all
+  tasks:
+    - community.aws.networkfirewall_policy:
+        name: first
+        stateless_default_actions: ["aws:pass"]
+        stateless_fragment_default_actions: ["aws:drop"]
+    - community.aws.networkfirewall_policy:
+        name: second
+        stateless_default_actions: ["aws:drop"]
+        stateless_fragment_default_actions: ["aws:pass"]

@@ -1,0 +1,7 @@
+resource "aws_networkfirewall_firewall_policy" "drop" {
+  name = "drop"
+  firewall_policy {
+    stateless_default_actions          = ["aws:drop"]
+    stateless_fragment_default_actions = ["aws:drop"]
+  }
+}

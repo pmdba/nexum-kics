@@ -1,0 +1,13 @@
+{
+  "id": "cbf8d8b6-11e6-433e-af46-14044e5c22c3",
+  "queryName": "OCI Flow Log Enabled Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review OCI flow log tasks whose enabled state is false or whose enabled or task state cannot be determined. Other monitoring may exist; this is not a compliance determination.",
+  "descriptionUrl": "https://github.com/oracle/oci-ansible-collection/blob/v5.6.0/plugins/modules/oci_logging_log.py",
+  "platform": "Ansible",
+  "descriptionID": "61d272ba",
+  "cloudProvider": "oci",
+  "cwe": "778",
+  "riskScore": "0.0"
+}

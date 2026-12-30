@@ -1,0 +1,13 @@
+---
+- name: Unresolved source service
+  oracle.oci.oci_logging_log:
+    log_group_id: example
+    display_name: unknown-service
+    log_type: SERVICE
+    is_enabled: false
+    configuration:
+      source:
+        source_type: OCISERVICE
+        service: "{{ log_service }}"
+        category: all
+        resource: example-subnet

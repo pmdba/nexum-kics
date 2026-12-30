@@ -1,0 +1,13 @@
+{
+  "id": "b06ce406-b386-4330-9f6a-c4377c468ce7",
+  "queryName": "OCI Flow Log Enabled Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review OCI flow log resources whose enabled state is false or cannot be determined. Other monitoring may exist; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/oracle/oci/10.1.0/docs/resources/logging_log",
+  "platform": "Terraform",
+  "descriptionID": "c406910d",
+  "cloudProvider": "oci",
+  "cwe": "778",
+  "riskScore": "0.0"
+}

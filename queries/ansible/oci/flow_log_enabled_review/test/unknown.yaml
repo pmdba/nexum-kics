@@ -1,0 +1,13 @@
+---
+- name: Templated enabled state
+  oracle.oci.oci_logging_log:
+    log_group_id: example
+    display_name: unknown
+    log_type: SERVICE
+    is_enabled: "{{ flow_log_enabled }}"
+    configuration:
+      source:
+        source_type: OCISERVICE
+        service: flowlogs
+        category: all
+        resource: example-subnet

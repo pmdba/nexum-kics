@@ -1,0 +1,13 @@
+{
+  "id": "8fe260ad-12dc-4e72-b9b7-ebbc41c9f169",
+  "queryName": "AWS Network Firewall Server Certificate Revocation Review",
+  "severity": "INFO",
+  "category": "Access Control",
+  "descriptionText": "Review outbound server certificate revocation actions and unresolved inspection configurations. Applicability and other validation controls require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/networkfirewall_tls_inspection_configuration#check_certificate_revocation_status-block",
+  "platform": "Terraform",
+  "descriptionID": "5d414395",
+  "cloudProvider": "aws",
+  "cwe": "295",
+  "riskScore": "0.0"
+}

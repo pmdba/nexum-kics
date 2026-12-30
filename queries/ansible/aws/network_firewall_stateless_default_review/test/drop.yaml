@@ -1,0 +1,6 @@
+---
+- name: Drop unmatched traffic
+  community.aws.networkfirewall_policy:
+    name: example
+    stateless_default_actions: ["aws:drop"]
+    stateless_fragment_default_actions: ["aws:drop"]

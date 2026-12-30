@@ -1,0 +1,13 @@
+{
+  "id": "36b6352a-615f-4229-8815-40a2192ea633",
+  "queryName": "Azure Firewall Policy Intrusion Detection Exception Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared Azure Firewall Policy intrusion detection bypasses and Off or Alert signature overrides, including unresolved exception settings. Parent policies and other IDPS controls may apply; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/firewall_policy#intrusion_detection",
+  "platform": "Terraform",
+  "descriptionID": "60a438e7",
+  "cloudProvider": "azure",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

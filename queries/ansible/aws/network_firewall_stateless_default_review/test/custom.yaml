@@ -1,0 +1,9 @@
+---
+- name: Forward with custom metric
+  community.aws.networkfirewall_policy:
+    name: example
+    stateless_default_actions: ["aws:forward_to_sfe", "example_metric"]
+    stateless_fragment_default_actions: ["aws:drop"]
+    stateless_custom_actions:
+      - name: example_metric
+        publish_metric_dimension_value: example

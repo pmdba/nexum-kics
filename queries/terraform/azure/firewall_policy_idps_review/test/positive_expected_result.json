@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "Azure Firewall Policy Intrusion Detection Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  }
+]

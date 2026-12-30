@@ -1,0 +1,4 @@
+---
+- name: Other module
+  ansible.builtin.debug:
+    msg: example

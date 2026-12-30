@@ -1,0 +1,13 @@
+---
+- name: Disabled OCI flow log
+  oracle.oci.oci_logging_log:
+    log_group_id: example
+    display_name: disabled
+    log_type: SERVICE
+    is_enabled: false
+    configuration:
+      source:
+        source_type: OCISERVICE
+        service: flowlogs
+        category: all
+        resource: example-subnet

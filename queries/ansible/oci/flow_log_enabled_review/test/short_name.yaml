@@ -1,0 +1,13 @@
+---
+- name: Disabled flow log short module name
+  oci_logging_log:
+    log_group_id: example
+    display_name: short
+    log_type: SERVICE
+    is_enabled: "false"
+    configuration:
+      source:
+        source_type: OCISERVICE
+        service: flowlogs
+        category: all
+        resource: example-subnet

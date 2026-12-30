@@ -1,0 +1,14 @@
+---
+- name: Unresolved task state
+  oracle.oci.oci_logging_log:
+    log_group_id: example
+    display_name: unknown-state
+    log_type: SERVICE
+    state: "{{ desired_state }}"
+    is_enabled: true
+    configuration:
+      source:
+        source_type: OCISERVICE
+        service: flowlogs
+        category: all
+        resource: example-subnet
