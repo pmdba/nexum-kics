@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "GCP VPC Firewall Rule Logging Review",
+    "severity": "INFO",
+    "line": 3,
+    "fileName": "positive.yaml"
+  }
+]

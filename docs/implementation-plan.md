@@ -1,0 +1,263 @@
+# Implementation plan
+
+The [inventory](control-inventory.md) enumerates 854 controls from public copies of
+the named Manual XCCDF files, but the official Cyber Exchange archive downloads
+could not be fetched in this environment. Reconcile every release and every
+control against the official zips before implementation. Do not create a
+compliance claim from an IaC finding or from a clean scan.
+
+## Cloud guide batch status
+
+Batch 1 adds two informational Google Cloud firewall logging review queries.
+The [coverage document](cloud-query-coverage.md) identifies source controls,
+provider/collection versions, exact properties, behavior and limitations.
+Neither query establishes a control violation or infers network topology.
+The control IDs, source checks and individual blockers are in the
+[Cloud gate table](control-inventory.md#cloud-guide-implementation-gate).
+
+### Remaining controls and blockers
+
+Highest source severity first (severity is XCCDF severity, not implementation
+priority):
+
+| Severity | Controls remaining | Blocker to a static query |
+|---|---|---|
+| High | V-259863 | Boundary-connection resource, Impact Level applicability, and traffic rules are provider/topology-specific. |
+| High | V-259864 | CAP/VDSS route and internet-facing applicability cannot be established from a known resource schema. |
+| High | V-259867 | IDPS product, protected scope, placement, SLA/architecture, and CSSP encrypted connection are unspecified. |
+| High | V-259870 | No provider/module representation; declared revocation configuration cannot establish effective credential/session behavior. |
+| High | V-259871 | Approved OCSP/CRL values, PKI integration, and applicability are not supplied as IaC inputs or module properties. |
+| Medium | V-259865 | An address can be declared, but scanner qualification, operating scans, reporting, and CSSP communication remain unobservable; resource mapping is unknown. |
+| Medium | V-259866 | No provider model identifies management versus data planes or proves their effective separation. |
+| Medium | V-259868 | GCP rule logging can be reviewed, but inbound coverage and continuous detection remain unproven. |
+| Medium | V-259869 | GCP rule logging can be reviewed, but outbound coverage and continuous detection remain unproven. |
+
+Before a future implementation batch, review must establish each exact provider,
+resource type/property and version or Ansible FQCN/module and collection
+version from project scope and authoritative provider/module documentation.
+Then define supported literal, missing, explicit and unknown/expression
+behavior; required applicability/scope data; which parts remain manual/runtime;
+and fixtures that prove unrelated resources do not match. Obtain and reconcile
+the official Cloud SRG zip as well. If none of these controls has a safe,
+source-backed IaC predicate, keep the query mapping empty.
+
+## Test result for this batch
+
+* Pinned standard KICS container identity/version: **passed**. The amd64 image
+  reported `Keeping Infrastructure as Code Secure v2.2.3`.
+* Terraform and Ansible GCP query fixtures: **passed** with
+  `python3 tests/test_firewall_logging.py`: 10 Terraform files / 7 expected
+  review findings and 13 Ansible files / 11 expected review findings. The
+  command verifies counts, file/line attribution, status messages, query
+  loading and scan errors; see
+  [coverage](cloud-query-coverage.md) for its scope and limitations.
+* AWS, Azure and OCI query fixtures: **not run**; there are no queries for
+  those providers yet.
+
+## Release and upstream evidence
+
+The test baseline is the standard
+`checkmarx/kics` v2.2.3, Linux AMD64 manifest
+`checkmarx/kics@sha256:8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816`.
+The registry manifest identified this platform-specific digest and the image
+reported `v2.2.3`; other architectures require their own verified digest.
+The fixture test script pins this digest. Image retrieval and the probes below
+used the standard image, not a custom build.
+
+Versioned upstream references: [release](https://github.com/Checkmarx/kics/releases/tag/v2.2.3),
+[query authoring](https://github.com/Checkmarx/kics/blob/v2.2.3/docs/creating-queries.md),
+[CLI](https://github.com/Checkmarx/kics/blob/v2.2.3/docs/commands.md),
+[Dockerfile](https://github.com/Checkmarx/kics/blob/v2.2.3/Dockerfile),
+[Terraform example](https://github.com/Checkmarx/kics/blob/v2.2.3/assets/queries/terraform/aws/db_instance_storage_not_encrypted/query.rego),
+[Ansible example](https://github.com/Checkmarx/kics/blob/v2.2.3/assets/queries/ansible/aws/db_instance_storage_not_encrypted/query.rego),
+[Ansible library](https://github.com/Checkmarx/kics/blob/v2.2.3/assets/libraries/ansible.rego),
+and [Terraform library](https://github.com/Checkmarx/kics/blob/v2.2.3/assets/libraries/terraform.rego).
+
+Separate scans of minimal files in the candidate container with `-d` showed
+Terraform at `input.document[i].resource.aws_db_instance.probe` and an
+Ansible task at `input.document[i].playbooks[0]["community.aws.rds_instance"]`.
+Both documents have `id` and `file`; they are not interchangeable. The Ansible
+library exposes `tasks[id][t]` and handles task blocks as implemented upstream;
+verify its treatment of plays, includes, roles and unnamed tasks for each
+fixture, rather than assuming it resolves them. Expressions, aliases,
+interpolation, modules, templates, conditionals, loops, task ordering and
+runtime state need their own tests. The image contains the bundled libraries;
+use them instead of copying or overriding them. The upstream query examples
+are parser examples, not proof of STIG coverage or correct unknown handling.
+
+Each Rego query uses `package Cx` and `CxPolicy[result]`. Upstream documents
+`documentId`, `searchKey`, `issueType`, `keyExpectedValue`, `keyActualValue`,
+and `searchLine`/`searchValue` as applicable. A `searchKey` alone does not
+prove line attribution. Use `--payload-lines` and the common library's
+`build_search_line` where supported; verify actual file and line in reports.
+Upstream expected-result examples include `queryName`, `severity`, `line`,
+and, for some fixtures, `fileName`.
+
+## Proposed layout and metadata
+
+Following the tagged upstream authoring layout, start with:
+
+```text
+queries/
+  ansible/<provider-or-common>/<stable-slug>/
+    query.rego
+    metadata.json
+    test/
+      positive.yaml
+      negative.yaml
+      positive_expected_result.json
+  terraform/<provider-or-common>/<stable-slug>/
+    query.rego
+    metadata.json
+    test/
+      positive.tf
+      negative.tf
+      positive_expected_result.json
+docs/
+  control-inventory.md
+  implementation-plan.md
+```
+
+Additional fixtures should isolate each meaningful case. Do not put unrelated
+control mapping fields in KICS metadata without checking its loader: maintain
+a separate mapping from stable query UUID to guide, version, control IDs,
+source URLs, full requirement, observable predicate, exceptions, and evidence
+limitations. Keep distinct control IDs even when a predicate is shared.
+Generate and persist a unique UUID and `descriptionID` per query, check for
+collisions with bundled and custom queries, and never recycle IDs. Upstream
+metadata includes `id`, `queryName`, `severity`, `category`,
+`descriptionText`, `descriptionUrl`, `platform`, `descriptionID`,
+`cloudProvider` where appropriate, `cwe`, and `riskScore`; use valid values
+from the tagged guidelines and document any severity judgment. Avoid claiming
+an entire control is enforced in metadata.
+
+The first GCP queries use this layout. Their custom discovery and fixtures are
+exercised with the pinned image by `tests/test_firewall_logging.py`.
+
+## Candidate A1 — Ansible kube-proxy file mode
+
+**Status: design candidate only, not verified or ready to implement.** Trace:
+[Kubernetes V-242447, V2R6](https://www.stigviewer.com/stigs/kubernetes/2026-02-12/finding/V-242447).
+Its full requirement and applicability must be verified against the complete
+guide. No other control is claimed by this candidate.
+
+* Target only `ansible.builtin.file` (and short alias `file` if confirmed by
+  fixtures), `path`/documented aliases, `state`, and `mode`, for
+  [ansible-core 2.18.0](https://github.com/ansible/ansible/blob/v2.18.0/lib/ansible/modules/file.py).
+  Its [mode documentation](https://github.com/ansible/ansible/blob/v2.18.0/lib/ansible/plugins/doc_fragments/files.py)
+  says omitted mode preserves an existing object's mode or uses umask for a new
+  object. This is not evidence that the actual running kube-proxy uses that
+  path. Terraform has no proposed equivalent: no resource/property or provider
+  version has been validated for managing this host file.
+* Selection requires an explicitly supplied, literal kube-proxy kubeconfig
+  path whose relationship to `--kubeconfig` is independently established.
+  Never guess a fixed path or infer identity from a task name; do not flag
+  unrelated `file` tasks. If a trustworthy scope mechanism cannot be
+  implemented and tested without creating misleading results, defer A1.
+* For a selected task with a supported literal, quoted octal mode, a mode
+  granting permissions outside `0644` is a candidate violation; a mode with
+  no extra permission bits is a negative case. Check special bits separately;
+  confirm the guide's interpretation of “more restrictive” before coding.
+  `state: absent`, links, directories, task sequencing, and later overrides
+  require explicit design; do not misclassify removal or a link as an ordinary
+  managed file.
+* Missing `mode` is **unknown**, not automatically a violation or compliant:
+  the effective value depends on pre-existing state or umask. Templated,
+  symbolic, numeric/YAML-coerced, malformed, or otherwise unsupported modes,
+  and unresolved path, state or task condition, are **unknown**. An unknown
+  must be surfaced separately as review-needed, not silently counted as a
+  pass or presented as a definite violation. If the KICS reporting mechanism
+  cannot represent this reliably without flagging unrelated resources, defer
+  the check and record the coverage gap.
+* Proposed fixtures: selected literal path with `mode: '0666'` (positive),
+  `mode: '0644'` and `mode: '0600'` (negative), extra special bits, missing
+  mode, template expression, symbolic mode, numeric input, unknown path or
+  state, absent state, link, unrelated path/module, and conflicting tasks.
+  Assert report category, exact count, file, and line for each case. The
+  unknown cases need separate expected review results or an explicit
+  externally reported coverage limitation, never a success-shaped fallback.
+  Include playbook and task-file input forms and the supported alias forms.
+
+Even a negative fixture means only that this task declares a bounded mode.
+It does not prove the target exists, is selected by the running process, is
+the effective file after all tasks, or has approved runtime permissions.
+
+## Incremental delivery
+
+1. Obtain authoritative, complete snapshots of all six guides. Record
+   versions, release dates, source links, checks, fixes, applicability, and
+   per-control classification; reconcile IDs and counts. Keep source versions
+   and profile differences explicit. Resolve ambiguous or unavailable source
+   text before proposing checks. Use the official Cyber Exchange zip for each
+   guide rather than a mirror, verify its file hash when supplied, reconcile
+   the zip XCCDF against [`control-inventory.csv`](control-inventory.csv),
+   and replace or flag any discrepant row.
+2. Agree on supported deployment scope, providers/modules and exact versions,
+   resource representations and how scope and unknowns are reported.
+   Document organizational, runtime and unsupported cases rather than
+   fabricating resource mappings. Verify source controls and API semantics for
+   each candidate.
+3. Validate image pin and custom discovery using a minimal isolated probe.
+   Decide whether A1's explicit path selection and unknown reporting are
+   feasible. If so, implement A1 with its positive, negative and edge fixtures;
+   otherwise record why it is deferred. Check bundled queries first and
+   explain any overlap, without suppressing results.
+4. Add one narrowly scoped, verified Terraform predicate and one genuinely
+   supported Ansible predicate at a time, independently mapped to controls.
+   Require exact provider/module version evidence, defaults, expression
+   behavior and fixtures before each addition. Expand guide by guide; do not
+   infer a Terraform check from an Ansible check or vice versa.
+5. Reconcile coverage and source changes per release. Publish the inventory,
+   unsupported cases and manual evidence alongside results. Never merge,
+   suppress, or waive other scanner outputs.
+
+## Test and execution strategy
+
+For every future query, test each positive and negative independently and
+assert exact IDs, counts, file names and lines from KICS JSON output. Include
+missing, explicit good/bad, unknown/expression, unrelated, invalid,
+multiple-resource and relevant nested input cases. Capture parser payloads
+separately for Terraform and Ansible; compare with the generated report.
+Exercise failure paths: bad metadata/Rego, missing queries, parse errors and
+timeouts must fail the test, not appear as zero findings. Validate that the
+expected number of queries actually loads. A clean report does not mean a
+control passed.
+
+Use the standard pinned container with read-only mounts for query and input
+directories and a writable output directory. Once queries exist, a proposed
+isolated scan shape is:
+
+```sh
+docker run --rm --network none -e DISABLE_CRASH_REPORT=0 \
+  -v "$PWD/queries:/queries:ro" \
+  -v "$PWD/path-to-fixtures:/input:ro" \
+  -v "$PWD/path-to-output:/output" \
+  checkmarx/kics@sha256:8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816 \
+  scan -p /input -q /queries -t Ansible -o /output \
+  --report-formats json --ignore-on-exit results --no-progress
+```
+
+Run Terraform separately with `-t Terraform`. Substitute real fixture/output
+paths and verify discovery and result shape; this example cannot run against
+the current empty query tree. `--ignore-on-exit results` prevents findings
+from failing a scan while retaining engine errors, but the fixture assertion
+must still fail on incorrect findings. For independent scanner evaluation,
+keep Checkov, KICS and ansible-lint reports separate; the scan gate concerns
+successful completion and report production, not absence of findings. The
+stricter fixture suite independently fails on mismatched expectations.
+
+## Open questions for review
+
+* Can the six complete, exact Cyber Exchange zip snapshots be supplied or made reachable?
+  Which versions and profiles are authoritative for this project?
+* Which Terraform providers/versions, Ansible collections/core versions,
+  device vendors, cloud services and deployment patterns are in scope?
+* Is the proposed Linux AMD64 KICS digest acceptable, and which other
+  architectures need pinned manifests?
+* How will operators provide trusted resource identity, policy exceptions,
+  approved values, and runtime evidence without implying static compliance?
+* How should unknowns and unsupported constructs be surfaced in KICS reports
+  and coverage summaries while keeping them distinct from violations?
+* For A1, can the selected kube-proxy path be safely associated with the
+  running process, and what interpretation of `0644 or more restrictive`
+  and special bits is approved?

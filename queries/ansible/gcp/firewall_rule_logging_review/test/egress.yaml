@@ -1,0 +1,7 @@
+---
+- name: unlogged egress
+  google.cloud.gcp_compute_firewall:
+    name: unlogged-egress
+    direction: EGRESS
+    log_config:
+      enable: false

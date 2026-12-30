@@ -1,0 +1,8 @@
+---
+- name: unknown state
+  google.cloud.gcp_compute_firewall:
+    name: unknown-state
+    state: "{{ desired_state }}"
+    direction: EGRESS
+    log_config:
+      enable: false

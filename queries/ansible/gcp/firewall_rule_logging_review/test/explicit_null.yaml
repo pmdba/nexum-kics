@@ -1,0 +1,6 @@
+---
+- name: explicit null
+  google.cloud.gcp_compute_firewall:
+    name: explicit-null
+    log_config:
+      enable: null

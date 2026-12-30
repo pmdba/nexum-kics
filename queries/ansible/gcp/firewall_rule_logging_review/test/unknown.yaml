@@ -1,0 +1,6 @@
+---
+- name: unknown logging
+  google.cloud.gcp_compute_firewall:
+    name: unknown
+    log_config:
+      enable: "{{ enable_logging }}"

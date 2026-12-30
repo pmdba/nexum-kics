@@ -1,0 +1,8 @@
+---
+- name: play
+  hosts: all
+  tasks:
+    - google.cloud.gcp_compute_firewall:
+        name: unnamed
+        log_config:
+          enable: false

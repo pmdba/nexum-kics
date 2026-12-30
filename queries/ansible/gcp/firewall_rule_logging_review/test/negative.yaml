@@ -1,0 +1,6 @@
+---
+- name: logged firewall
+  google.cloud.gcp_compute_firewall:
+    name: logged
+    log_config:
+      enable: true

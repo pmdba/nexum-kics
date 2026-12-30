@@ -1,0 +1,6 @@
+---
+- name: short module name
+  gcp_compute_firewall:
+    name: short-name
+    log_config:
+      enable: false

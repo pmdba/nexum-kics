@@ -1,0 +1,13 @@
+{
+  "id": "42ba38a3-0a52-4ede-9f86-f3e3e760e949",
+  "queryName": "GCP VPC Firewall Rule Logging Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review VPC firewall rules whose logging is disabled or cannot be determined from the configuration. Other monitoring may exist; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/google/8.12.0/docs/resources/compute_firewall#log_config",
+  "platform": "Terraform",
+  "descriptionID": "acfaa22c",
+  "cloudProvider": "gcp",
+  "cwe": "778",
+  "riskScore": "0.0"
+}

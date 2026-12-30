@@ -1,0 +1,6 @@
+---
+- name: string boolean enabled
+  google.cloud.gcp_compute_firewall:
+    name: string-boolean
+    log_config:
+      enable: "yes"

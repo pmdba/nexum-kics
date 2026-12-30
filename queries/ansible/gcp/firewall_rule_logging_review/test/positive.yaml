@@ -1,0 +1,6 @@
+---
+- name: unlogged firewall
+  google.cloud.gcp_compute_firewall:
+    name: unlogged
+    log_config:
+      enable: false

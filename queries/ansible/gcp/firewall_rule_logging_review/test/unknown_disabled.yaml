@@ -1,0 +1,7 @@
+---
+- name: unknown disabled state
+  google.cloud.gcp_compute_firewall:
+    name: unknown-disabled
+    disabled: "{{ is_disabled }}"
+    log_config:
+      enable: false

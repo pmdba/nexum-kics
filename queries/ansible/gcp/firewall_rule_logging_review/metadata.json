@@ -1,0 +1,13 @@
+{
+  "id": "6ca4dba2-7c6b-46c5-b49d-d20e3460e4bf",
+  "queryName": "GCP VPC Firewall Rule Logging Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review VPC firewall tasks whose logging is disabled or cannot be determined from the task. Other monitoring may exist; this is not a compliance determination.",
+  "descriptionUrl": "https://docs.ansible.com/projects/ansible/latest/collections/google/cloud/gcp_compute_firewall_module.html",
+  "platform": "Ansible",
+  "descriptionID": "5438d6ea",
+  "cloudProvider": "gcp",
+  "cwe": "778",
+  "riskScore": "0.0"
+}

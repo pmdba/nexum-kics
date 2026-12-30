@@ -1,0 +1,12 @@
+---
+- name: unrelated network
+  google.cloud.gcp_compute_network:
+    name: unrelated
+- name: absent firewall
+  google.cloud.gcp_compute_firewall:
+    name: absent
+    state: absent
+- name: disabled firewall
+  google.cloud.gcp_compute_firewall:
+    name: disabled
+    disabled: true
