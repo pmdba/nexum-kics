@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "AWS ALB Client Authentication Revocation Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  }
+]

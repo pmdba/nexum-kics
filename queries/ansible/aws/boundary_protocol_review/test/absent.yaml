@@ -1,0 +1,10 @@
+---
+- name: Absent group
+  hosts: all
+  tasks:
+    - name: Remove group
+      amazon.aws.ec2_security_group:
+        name: example
+        state: absent
+        rules_egress:
+          - proto: all

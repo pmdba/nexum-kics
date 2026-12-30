@@ -1,0 +1,12 @@
+---
+- name: Multiple ingress rules
+  hosts: all
+  tasks:
+    - name: Configure two rules
+      amazon.aws.ec2_security_group:
+        name: example
+        rules:
+          - proto: all
+            cidr_ip: 10.0.0.0/8
+          - proto: "-1"
+            cidr_ipv6: "::/0"

@@ -1,0 +1,15 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Unknown destination
+      azure_rm_route:
+        address_prefix: "{{ prefix }}"
+        next_hop_type: internet
+        state: "{{ desired_state }}"
+    - name: Missing destination
+      azure_rm_route:
+        next_hop_type: internet
+    - name: Null destination
+      azure_rm_route:
+        address_prefix: null
+        next_hop_type: internet

@@ -1,0 +1,13 @@
+{
+  "id": "aa6a24f8-4f52-4695-a55d-c494bdd8b68a",
+  "queryName": "AWS ALB Client Authentication Revocation Review",
+  "severity": "INFO",
+  "category": "Access Control",
+  "descriptionText": "Review declared client authentication and revocation-source approval. Applicability, backend validation and approved revocation checking require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/lb_listener#mutual_authentication",
+  "platform": "Terraform",
+  "descriptionID": "db5dc8dc",
+  "cloudProvider": "aws",
+  "cwe": "295",
+  "riskScore": "0.0"
+}

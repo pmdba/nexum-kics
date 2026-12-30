@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "Azure Network Watcher Flow Log Enabled Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  }
+]

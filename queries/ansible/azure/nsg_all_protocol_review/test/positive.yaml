@@ -1,0 +1,15 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Configure all protocols
+      azure.azcollection.azure_rm_securitygroup:
+        name: group
+        resource_group: example
+        rules:
+          - name: allow
+            priority: 100
+          - name: outbound
+            priority: 200
+            protocol: "*"
+            access: Allow
+            direction: Outbound

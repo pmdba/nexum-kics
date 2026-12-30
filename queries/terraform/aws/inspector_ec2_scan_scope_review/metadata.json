@@ -1,0 +1,13 @@
+{
+  "id": "65ada6a2-a6d1-4c7d-bc80-e215d1bda5af",
+  "queryName": "AWS Inspector EC2 Scan Scope Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review EC2 scan type and account scope in declared Inspector enablers. Applicability, scanner qualification and operating scans require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/inspector2_enabler",
+  "platform": "Terraform",
+  "descriptionID": "29180a60",
+  "cloudProvider": "aws",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

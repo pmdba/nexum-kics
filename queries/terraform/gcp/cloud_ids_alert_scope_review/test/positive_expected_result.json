@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "Google Cloud IDS Alert Scope Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  }
+]

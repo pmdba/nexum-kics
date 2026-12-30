@@ -1,0 +1,13 @@
+{
+  "id": "fc2b0d1e-4dcf-48ae-8609-3c83c0834668",
+  "queryName": "Google Cloud Default Internet Route Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review declared Google Cloud default routes using the default internet gateway. Application exposure, effective routing and CAP/VDSS traversal require review; this is not a compliance determination.",
+  "descriptionUrl": "https://github.com/ansible-collections/google.cloud/blob/v1.16.0/plugins/modules/gcp_compute_route.py",
+  "platform": "Ansible",
+  "descriptionID": "3d6af57b",
+  "cloudProvider": "gcp",
+  "cwe": "200",
+  "riskScore": "0.0"
+}

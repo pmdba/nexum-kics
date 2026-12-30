@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "Google Cloud Default Internet Route Review",
+    "severity": "INFO",
+    "line": 5,
+    "fileName": "positive.yaml"
+  }
+]

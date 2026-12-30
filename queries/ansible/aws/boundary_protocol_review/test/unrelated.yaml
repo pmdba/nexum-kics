@@ -1,0 +1,8 @@
+---
+- name: Unrelated module
+  hosts: all
+  tasks:
+    - name: Unrelated
+      other.module:
+        rules_egress:
+          - proto: all

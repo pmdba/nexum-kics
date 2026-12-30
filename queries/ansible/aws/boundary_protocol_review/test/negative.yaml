@@ -1,0 +1,15 @@
+---
+- name: Other protocols
+  hosts: all
+  tasks:
+    - name: Configure TCP and UDP
+      amazon.aws.ec2_security_group:
+        name: example
+        rules:
+          - proto: tcp
+            ports: [443]
+            cidr_ip: 10.0.0.0/8
+        rules_egress:
+          - proto: udp
+            ports: [53]
+            cidr_ip: 10.0.0.0/8

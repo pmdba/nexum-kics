@@ -1,0 +1,9 @@
+---
+- name: Null rules
+  hosts: all
+  tasks:
+    - name: Configure null rules
+      amazon.aws.ec2_security_group:
+        name: example
+        rules: null
+        rules_egress: null

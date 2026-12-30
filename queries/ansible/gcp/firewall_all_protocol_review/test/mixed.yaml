@@ -1,0 +1,18 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Mixed rules
+      google.cloud.gcp_compute_firewall:
+        allowed:
+          - ip_protocol: all
+          - ip_protocol: "{{ protocol }}"
+    - name: Mixed list
+      gcp_compute_firewall:
+        allowed:
+          - ip_protocol: all
+          - "{{ rule }}"
+    - name: Specific and unknown
+      gcp_compute_firewall:
+        allowed:
+          - ip_protocol: "6"
+          - ip_protocol: "999"

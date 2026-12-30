@@ -1,0 +1,13 @@
+{
+  "id": "cdc7aae5-7b9f-4db6-9f8f-787ca04c5b33",
+  "queryName": "AWS All-Protocol Ingress Separation Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review all-protocol ingress or unresolved protocol for potential management and data traffic separation. Traffic roles and effective network paths require review; this is not a compliance determination.",
+  "descriptionUrl": "https://github.com/ansible-collections/amazon.aws/blob/12.2.0/plugins/modules/ec2_security_group.py",
+  "platform": "Ansible",
+  "descriptionID": "324ef362",
+  "cloudProvider": "aws",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

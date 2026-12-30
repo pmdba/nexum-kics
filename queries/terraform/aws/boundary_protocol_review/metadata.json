@@ -1,0 +1,13 @@
+{
+  "id": "f8105c4b-8010-4698-bb52-4d2e6501e0d1",
+  "queryName": "AWS Boundary Traffic Protocol Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review all-protocol or unresolved ingress and egress rules for possible boundary applicability. BCAP/ICAP scope, restrictions and effective security stacks require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/vpc_security_group_egress_rule",
+  "platform": "Terraform",
+  "descriptionID": "d0b5e8bc",
+  "cloudProvider": "aws",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

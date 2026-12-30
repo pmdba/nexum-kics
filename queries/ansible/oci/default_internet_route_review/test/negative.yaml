@@ -1,0 +1,24 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Specific destination
+      oci_network_route_table:
+        route_rules:
+          - destination: 10.0.0.0/8
+            destination_type: CIDR_BLOCK
+            network_entity_id: ocid1.internetgateway.oc1..example
+    - name: Other target
+      oci_network_route_table:
+        route_rules:
+          - destination: 0.0.0.0/0
+            destination_type: CIDR_BLOCK
+            network_entity_id: ocid1.natgateway.oc1..example
+    - name: Absent table
+      oci_network_route_table:
+        state: absent
+        route_rules:
+          - destination: 0.0.0.0/0
+            network_entity_id: ocid1.internetgateway.oc1..example
+    - name: Unrelated
+      debug:
+        msg: internetgateway

@@ -1,0 +1,13 @@
+{
+  "id": "be9eeb61-75d8-421a-b857-09214ecac40a",
+  "queryName": "OCI NSG All-Protocol Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review all-protocol or unresolved NSG rule actions. Boundary applicability, traffic roles and effective restrictions require review; this is not a compliance determination.",
+  "descriptionUrl": "https://github.com/oracle/oci-ansible-collection/blob/v5.6.0/plugins/modules/oci_network_security_group_security_rule_actions.py",
+  "platform": "Ansible",
+  "descriptionID": "b020db23",
+  "cloudProvider": "oci",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

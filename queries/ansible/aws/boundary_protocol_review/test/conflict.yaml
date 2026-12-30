@@ -1,0 +1,11 @@
+---
+- name: Conflicting aliases
+  hosts: all
+  tasks:
+    - name: Configure conflicting aliases
+      amazon.aws.ec2_security_group:
+        name: example
+        rules: []
+        rules_egress:
+          - proto: all
+        egress_rules: []

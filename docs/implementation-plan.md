@@ -16,6 +16,11 @@ Batch 5 adds an Azure Terraform IDPS exception review query.
 Batch 6 adds AWS Terraform and Ansible stateless default-action review queries.
 Batch 7 adds an AWS Terraform stateless matching-rule action review query.
 Batch 8 adds an AWS Terraform outbound server-certificate revocation review query.
+The latest batches add Azure and OCI Terraform and Ansible NSG all-protocol
+reviews, an Azure Terraform flow-log enabled-state review, Google Terraform and
+Ansible firewall all-protocol reviews, an AWS Terraform ALB revocation-source
+review, and Azure, Google and OCI Terraform/Ansible default Internet route
+reviews.
 The [coverage document](cloud-query-coverage.md) identifies source controls,
 provider/collection versions, exact properties, behavior and limitations.
 None of these queries establishes a control violation or infers network topology.
@@ -29,27 +34,41 @@ priority):
 
 | Severity | Controls remaining | Blocker to a static query |
 |---|---|---|
-| High | V-259863 | Boundary-connection resource, Impact Level applicability, and traffic rules are provider/topology-specific. |
-| High | V-259864 | CAP/VDSS route and internet-facing applicability cannot be established from a known resource schema. |
-| High | V-259867 | Azure mode and exceptions and AWS stateless actions are partially observed; effective IDPS, inheritance, match criteria, protected scope, placement, SLA/architecture, and CSSP connection remain unverified. Other providers need mappings. |
+| High | V-259863 | AWS, Azure, OCI and Google all-protocol rules are partially observed; boundary identity, applicability, source/destination restrictions and effective stack remain unverified. |
+| High | V-259864 | AWS, Azure, Google and OCI default Internet routes are partially observed; application exposure, effective routing, resource association and CAP/VDSS traversal remain unverified. |
+| High | V-259867 | Azure mode and exceptions, AWS stateless actions, and Google IDS alert scope are partially observed; effective IDPS, prevention, inheritance, match criteria, protected scope, placement, SLA/architecture, and CSSP connection remain unverified. |
 | High | V-259870 | AWS outbound server-certificate actions and ALB client-certificate expiry are partially observed; applicability to user/machine sessions, revocation checking and effective certificate-path behavior remain unknown. |
-| High | V-259871 | Approved OCSP/CRL values, PKI integration, and applicability are not supplied as IaC inputs or module properties. |
-| Medium | V-259865 | An address can be declared, but scanner qualification, operating scans, reporting, and CSSP communication remain unobservable; resource mapping is unknown. |
-| Medium | V-259866 | No provider model identifies management versus data planes or proves their effective separation. |
-| Medium | V-259868 | GCP rule logging, AWS Network Firewall log types and OCI flow-log state can be reviewed, but inbound coverage and continuous detection remain unproven. |
-| Medium | V-259869 | GCP rule logging, AWS Network Firewall log types and OCI flow-log state can be reviewed, but outbound coverage and continuous detection remain unproven. |
+| High | V-259871 | AWS ALB client-authentication mode and declared revocation-source fields are partially observed; CRL content and approval, association, PKI integration and applicability remain unverified. |
+| Medium | V-259865 | AWS Inspector EC2 scan scope is partially observed; workload applicability, scanner qualification, operating scans, reporting and CSSP communication remain unverified. |
+| Medium | V-259866 | AWS, Azure, OCI and Google all-protocol rules are partially observed; management/data roles and effective separation remain unverified. |
+| Medium | V-259868 | GCP rule logging, AWS Network Firewall log types and OCI/Azure flow-log state can be reviewed, but inbound coverage and continuous detection remain unproven. |
+| Medium | V-259869 | GCP rule logging, AWS Network Firewall log types and OCI/Azure flow-log state can be reviewed, but outbound coverage and continuous detection remain unproven. |
 
-Before a future implementation batch, review must establish each exact provider,
-resource type/property and version or Ansible FQCN/module and collection
-version from project scope and authoritative provider/module documentation.
-Then define supported literal, missing, explicit and unknown/expression
-behavior; required applicability/scope data; which parts remain manual/runtime;
-and fixtures that prove unrelated resources do not match. Obtain and reconcile
-the official Cloud SRG zip as well. If none of these controls has a safe,
-source-backed IaC predicate, keep the query mapping empty.
+The mapped configuration surfaces now have informational checks across the
+four providers in the listed Terraform and Ansible representations. They do
+not cover every cloud API, resource, task location or syntax. Remaining work
+is evidence-bound: reconcile the official Cloud SRG zip; review uncovered
+representations only after schema and parser verification; and obtain
+deployed-state, approval and runtime evidence for the blockers above. Do not
+infer application roles, route associations, CAP/VDSS topology or CRL approval.
 
 ## Test result for this batch
 
+* Google firewall protocol: `python3 tests/test_gcp_firewall_protocol.py`,
+  4 Terraform files / 11 findings and 4 Ansible files / 11 findings.
+  AWS ALB revocation source: `python3 tests/test_aws_alb_revocation_source.py`,
+  3 Terraform files / 7 findings. Tests verify isolated and full-tree query
+  loading, scan failures, exact counts, messages, search keys and attribution.
+* Azure NSG protocol: `python3 tests/test_azure_nsg_protocol.py`, 3 Terraform
+  files / 5 findings and 3 Ansible files / 5 findings. Azure flow log:
+  `python3 tests/test_azure_flow_log.py`, 3 Terraform files / 4 findings.
+  Each checks isolated and full-tree loading, scan failures, finding counts,
+  search keys, messages and line attribution.
+* OCI NSG protocol: `python3 tests/test_oci_nsg_protocol.py`, 3 Terraform
+  files / 6 findings and 3 Ansible files / 6 findings, with the same checks.
+* Cross-cloud default routes: `python3 tests/test_crosscloud_default_routes.py`,
+  3 fixture files per representation; Azure 5 Terraform / 5 Ansible findings,
+  Google 4 / 4 and OCI 6 / 5. All six isolated and full-tree scans passed.
 * Pinned standard KICS container identity/version: **passed**. The amd64 image
   reported `Keeping Infrastructure as Code Secure v2.2.3`.
 * Terraform and Ansible GCP query fixtures: **passed** with
@@ -58,6 +77,10 @@ source-backed IaC predicate, keep the query mapping empty.
   command verifies counts, file/line attribution, status messages, query
   loading and scan errors; see
   [coverage](cloud-query-coverage.md) for its scope and limitations.
+* Google Cloud IDS alert-scope fixtures: **passed** with
+  `python3 tests/test_gcp_cloud_ids_alert_scope.py`: 14 Terraform files /
+  14 review findings. The examined Ansible collection has no dedicated
+  Cloud IDS endpoint module.
 * Azure Terraform IDPS mode fixtures: **passed** with
   `python3 tests/test_azure_idps.py`: 11 files / 9 expected review findings.
   The Azure Ansible module does not expose the corresponding property.
@@ -79,6 +102,23 @@ source-backed IaC predicate, keep the query mapping empty.
   `python3 tests/test_aws_alb_client_certificate_expiry.py`: 18 Terraform
   files / 13 review findings. The examined Ansible module does not expose
   mutual authentication.
+* AWS ALB client-authentication fixtures: **passed** with
+  `python3 tests/test_aws_alb_client_authentication.py`: 19 Terraform files /
+  18 review findings, including verify mode whose approved revocation source
+  remains unknown. The examined Ansible module does not expose these fields.
+* AWS Inspector EC2 scan-scope fixtures: **passed** with
+  `python3 tests/test_aws_inspector_ec2_scan_scope.py`: 18 Terraform files /
+  16 review findings. The examined Ansible collections have no dedicated
+  Inspector enabler module.
+* AWS internet-gateway route fixtures: **passed** with
+  `python3 tests/test_aws_internet_gateway_routes.py`: 14 Terraform files /
+  13 review findings and 14 Ansible files / 13 review findings.
+* AWS all-protocol ingress fixtures: **passed** with
+  `python3 tests/test_aws_all_protocol_ingress.py`: 11 Terraform files /
+  9 review findings and 16 Ansible files / 13 review findings.
+* AWS boundary protocol fixtures: **passed** with
+  `python3 tests/test_aws_boundary_protocols.py`: 11 Terraform files /
+  10 review findings and 18 Ansible files / 19 review findings.
 * OCI flow-log fixtures: **passed** with `python3 tests/test_oci_flow_logs.py`:
   10 Terraform files / 7 review findings and 12 Ansible files / 9 review
   findings. Unknown source services are an explicitly documented gap.

@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "AWS Boundary Traffic Protocol Review",
+    "severity": "INFO",
+    "line": 9,
+    "fileName": "positive.yaml"
+  }
+]

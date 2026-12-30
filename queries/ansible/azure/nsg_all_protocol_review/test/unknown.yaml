@@ -1,0 +1,20 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Unresolved fields
+      azure_rm_securitygroup:
+        state: "{{ desired_state }}"
+        rules:
+          - name: unknown
+            priority: 100
+            protocol: "{{ protocol }}"
+            access: "{{ access }}"
+            direction: "{{ direction }}"
+          - name: nulls
+            priority: 200
+            protocol: null
+            access: null
+            direction: null
+    - name: Unresolved list
+      azure.azcollection.azure_rm_securitygroup:
+        rules: "{{ security_rules }}"

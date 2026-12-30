@@ -1,0 +1,16 @@
+---
+- name: Multiple tasks
+  hosts: all
+  tasks:
+    - name: Configure rules
+      amazon.aws.ec2_security_group:
+        name: first
+        rules:
+          - proto: all
+        rules_egress: []
+    - name: Configure rules
+      amazon.aws.ec2_security_group:
+        name: second
+        rules:
+          - proto: all
+        rules_egress: []

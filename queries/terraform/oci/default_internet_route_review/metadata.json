@@ -1,0 +1,13 @@
+{
+  "id": "495c33a7-6a13-4330-b55d-2b4576cc4a5b",
+  "queryName": "OCI Default Internet Route Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review declared OCI default routes using an internet gateway target. Application exposure, effective routing and CAP/VDSS traversal require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/oracle/oci/10.1.0/docs/resources/core_route_table",
+  "platform": "Terraform",
+  "descriptionID": "bc94c28b",
+  "cloudProvider": "oci",
+  "cwe": "200",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,10 @@
+---
+- name: Expanded IPv6 route
+  hosts: all
+  tasks:
+    - name: Configure expanded IPv6
+      amazon.aws.ec2_vpc_route_table:
+        vpc_id: vpc-12345678
+        routes:
+          - dest: "0:0:0:0:0:0:0:0/0"
+            gateway_id: igw

@@ -1,0 +1,13 @@
+{
+  "id": "30f751a7-645e-49d5-9318-9d83df274e54",
+  "queryName": "OCI NSG All-Protocol Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review all-protocol or unresolved NSG rules. Boundary applicability, traffic roles and effective restrictions require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/oracle/oci/10.1.0/docs/resources/core_network_security_group_security_rule",
+  "platform": "Terraform",
+  "descriptionID": "213bbbf1",
+  "cloudProvider": "oci",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,19 @@
+---
+- name: Other gateways
+  hosts: all
+  tasks:
+    - name: VPN and unknown gateways
+      amazon.aws.ec2_vpc_route_table:
+        vpc_id: vpc-12345678
+        routes:
+          - dest: 0.0.0.0/0
+            gateway_id: vgw-12345678
+          - dest: 0.0.0.0/0
+            gateway_id: "{{ gateway }}"
+          - dest: 0.0.0.0/0
+            transit_gateway_id: tgw-12345678
+    - name: Unrelated module
+      other.module:
+        routes:
+          - dest: 0.0.0.0/0
+            gateway_id: igw

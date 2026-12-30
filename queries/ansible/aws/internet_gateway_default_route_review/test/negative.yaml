@@ -1,0 +1,10 @@
+---
+- name: Specific destination
+  hosts: all
+  tasks:
+    - name: Configure specific route
+      amazon.aws.ec2_vpc_route_table:
+        vpc_id: vpc-12345678
+        routes:
+          - dest: 10.0.0.0/8
+            gateway_id: igw

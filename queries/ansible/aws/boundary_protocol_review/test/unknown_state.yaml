@@ -1,0 +1,12 @@
+---
+- name: Unknown state
+  hosts: all
+  tasks:
+    - name: Configure unknown state
+      amazon.aws.ec2_security_group:
+        name: example
+        state: "{{ desired_state }}"
+        rules: []
+        rules_egress:
+          - proto: all
+            cidr_ip: 10.0.0.0/8

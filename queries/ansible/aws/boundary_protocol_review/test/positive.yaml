@@ -1,0 +1,11 @@
+---
+- name: Boundary rule review
+  hosts: all
+  tasks:
+    - name: Configure ingress
+      amazon.aws.ec2_security_group:
+        name: example
+        rules:
+          - proto: all
+            cidr_ip: 10.0.0.0/8
+        rules_egress: []

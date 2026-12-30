@@ -1,0 +1,13 @@
+{
+  "id": "76935d89-b20b-4109-a44f-bf5eef183d60",
+  "queryName": "OCI Default Internet Route Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review declared OCI default routes using an internet gateway target. Application exposure, effective routing and CAP/VDSS traversal require review; this is not a compliance determination.",
+  "descriptionUrl": "https://github.com/oracle/oci-ansible-collection/blob/v5.6.0/plugins/modules/oci_network_route_table.py",
+  "platform": "Ansible",
+  "descriptionID": "13d4c6de",
+  "cloudProvider": "oci",
+  "cwe": "200",
+  "riskScore": "0.0"
+}

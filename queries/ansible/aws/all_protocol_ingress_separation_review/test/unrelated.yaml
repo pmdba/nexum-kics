@@ -1,0 +1,14 @@
+---
+- name: Egress only
+  hosts: all
+  tasks:
+    - name: Configure egress
+      amazon.aws.ec2_security_group:
+        name: example
+        rules_egress:
+          - proto: all
+            cidr_ip: 10.0.0.0/8
+    - name: Unrelated module
+      other.module:
+        rules:
+          - proto: all

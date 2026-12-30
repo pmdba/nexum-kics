@@ -1,0 +1,11 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Internet default
+      azure.azcollection.azure_rm_route:
+        address_prefix: 0.0.0.0/0
+        next_hop_type: internet
+    - name: IPv6 default
+      azure_rm_route:
+        address_prefix: "::/0"
+        next_hop_type: Internet

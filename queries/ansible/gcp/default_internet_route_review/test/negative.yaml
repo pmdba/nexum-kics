@@ -1,0 +1,19 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Specific destination
+      gcp_compute_route:
+        dest_range: 10.0.0.0/8
+        next_hop_gateway: default-internet-gateway
+    - name: Other next hop
+      gcp_compute_route:
+        dest_range: 0.0.0.0/0
+        next_hop_ip: 10.0.0.1
+    - name: Absent
+      gcp_compute_route:
+        state: absent
+        dest_range: 0.0.0.0/0
+        next_hop_gateway: default-internet-gateway
+    - name: Unrelated
+      debug:
+        msg: internet

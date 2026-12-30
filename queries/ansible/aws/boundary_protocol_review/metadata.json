@@ -1,0 +1,13 @@
+{
+  "id": "a129d7c6-4902-4a45-aa7e-fb5e69f453e5",
+  "queryName": "AWS Boundary Traffic Protocol Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review all-protocol or unresolved ingress and egress rules for possible boundary applicability. BCAP/ICAP scope, restrictions and effective security stacks require review; this is not a compliance determination.",
+  "descriptionUrl": "https://github.com/ansible-collections/amazon.aws/blob/12.2.0/plugins/modules/ec2_security_group.py",
+  "platform": "Ansible",
+  "descriptionID": "fd04ae2c",
+  "cloudProvider": "aws",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

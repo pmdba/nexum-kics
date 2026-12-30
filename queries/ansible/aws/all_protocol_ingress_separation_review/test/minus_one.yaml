@@ -1,0 +1,10 @@
+---
+- name: Minus one protocols
+  hosts: all
+  tasks:
+    - name: Configure minus one
+      amazon.aws.ec2_security_group:
+        name: example
+        rules:
+          - proto: "-1"
+            cidr_ip: 10.0.0.0/8

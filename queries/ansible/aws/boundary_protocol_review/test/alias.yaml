@@ -1,0 +1,11 @@
+---
+- name: Egress alias
+  hosts: all
+  tasks:
+    - name: Configure alias
+      amazon.aws.ec2_security_group:
+        name: example
+        rules: []
+        egress_rules:
+          - proto: all
+            cidr_ip: 10.0.0.0/8

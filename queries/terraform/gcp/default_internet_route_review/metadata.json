@@ -1,0 +1,13 @@
+{
+  "id": "692acdc7-1c35-4ba6-8371-9bd5f7c93990",
+  "queryName": "Google Cloud Default Internet Route Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review declared Google Cloud default routes using the default internet gateway. Application exposure, effective routing and CAP/VDSS traversal require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/google/8.12.0/docs/resources/compute_route",
+  "platform": "Terraform",
+  "descriptionID": "4e93ce4c",
+  "cloudProvider": "gcp",
+  "cwe": "200",
+  "riskScore": "0.0"
+}

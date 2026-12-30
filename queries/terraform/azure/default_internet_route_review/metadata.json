@@ -1,0 +1,13 @@
+{
+  "id": "fbfd5bb0-77b7-42c1-961e-939288eeffdd",
+  "queryName": "Azure Default Internet Route Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review declared Azure default routes using the Internet next hop. Application exposure, effective routing and CAP/VDSS traversal require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/route",
+  "platform": "Terraform",
+  "descriptionID": "5822c09d",
+  "cloudProvider": "azure",
+  "cwe": "200",
+  "riskScore": "0.0"
+}

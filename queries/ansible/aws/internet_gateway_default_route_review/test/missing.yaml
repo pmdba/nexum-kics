@@ -1,0 +1,9 @@
+---
+- name: Missing destination
+  hosts: all
+  tasks:
+    - name: Configure missing destination
+      amazon.aws.ec2_vpc_route_table:
+        vpc_id: vpc-12345678
+        routes:
+          - gateway_id: igw

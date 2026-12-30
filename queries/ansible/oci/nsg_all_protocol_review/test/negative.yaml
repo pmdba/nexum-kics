@@ -1,0 +1,16 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Specific rule
+      oci_network_security_group_security_rule_actions:
+        action: update
+        security_rules:
+          - direction: INGRESS
+            protocol: "6"
+    - name: Remove
+      oci_network_security_group_security_rule_actions:
+        action: remove
+        security_rule_ids: [example]
+    - name: Unrelated
+      debug:
+        msg: all

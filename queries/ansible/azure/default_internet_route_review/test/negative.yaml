@@ -1,0 +1,19 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Specific destination
+      azure_rm_route:
+        address_prefix: 10.0.0.0/8
+        next_hop_type: internet
+    - name: Other next hop
+      azure_rm_route:
+        address_prefix: 0.0.0.0/0
+        next_hop_type: virtual_appliance
+    - name: Absent
+      azure_rm_route:
+        state: absent
+        address_prefix: 0.0.0.0/0
+        next_hop_type: internet
+    - name: Unrelated
+      debug:
+        msg: internet

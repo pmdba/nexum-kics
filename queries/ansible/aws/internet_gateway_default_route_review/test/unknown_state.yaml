@@ -1,0 +1,11 @@
+---
+- name: Unknown task state
+  hosts: all
+  tasks:
+    - name: Configure unknown state
+      amazon.aws.ec2_vpc_route_table:
+        vpc_id: vpc-12345678
+        state: "{{ desired_state }}"
+        routes:
+          - dest: 0.0.0.0/0
+            gateway_id: igw

@@ -1,0 +1,31 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Deny
+      gcp_compute_firewall:
+        denied:
+          - ip_protocol: all
+    - name: Specific
+      gcp_compute_firewall:
+        allowed:
+          - ip_protocol: tcp
+          - ip_protocol: "17"
+    - name: Disabled
+      gcp_compute_firewall:
+        disabled: true
+        allowed:
+          - ip_protocol: all
+    - name: Removed
+      gcp_compute_firewall:
+        state: absent
+        allowed:
+          - ip_protocol: all
+    - name: Empty list
+      gcp_compute_firewall:
+        allowed: []
+    - name: Omitted list
+      gcp_compute_firewall:
+        name: unchanged
+    - name: Other
+      debug:
+        msg: all

@@ -1,0 +1,12 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Configure internet route
+      oracle.oci.oci_network_route_table:
+        route_rules:
+          - destination: 0.0.0.0/0
+            destination_type: CIDR_BLOCK
+            network_entity_id: ocid1.internetgateway.oc1..example
+          - destination: "::/0"
+            destination_type: CIDR_BLOCK
+            network_entity_id: ocid1.internetgateway.oc1..example

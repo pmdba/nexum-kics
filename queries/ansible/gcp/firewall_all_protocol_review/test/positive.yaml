@@ -1,0 +1,14 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Allow ingress
+      google.cloud.gcp_compute_firewall:
+        allowed:
+          - ip_protocol: all
+    - name: Allow egress
+      gcp_compute_firewall:
+        direction: EGRESS
+        disabled: false
+        state: present
+        allowed:
+          - ip_protocol: all

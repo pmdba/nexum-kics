@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "Google Cloud Firewall All-Protocol Allow Review",
+    "severity": "INFO",
+    "line": 5,
+    "fileName": "positive.yaml"
+  }
+]

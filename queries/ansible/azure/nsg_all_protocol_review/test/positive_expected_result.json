@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "Azure NSG All-Protocol Allow Review",
+    "severity": "INFO",
+    "line": 9,
+    "fileName": "positive.yaml"
+  }
+]

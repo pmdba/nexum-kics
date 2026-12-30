@@ -1,0 +1,13 @@
+{
+  "id": "22f0cd27-9a11-430b-b599-efc5d8020825",
+  "queryName": "Google Cloud IDS Alert Scope Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review Cloud IDS alert severity and threat exceptions. Applicability, effective monitoring and prevention require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/google/8.12.0/docs/resources/cloud_ids_endpoint",
+  "platform": "Terraform",
+  "descriptionID": "8cb6636f",
+  "cloudProvider": "gcp",
+  "cwe": "778",
+  "riskScore": "0.0"
+}

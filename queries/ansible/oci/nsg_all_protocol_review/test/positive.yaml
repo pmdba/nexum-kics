@@ -1,0 +1,11 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Add rules
+      oracle.oci.oci_network_security_group_security_rule_actions:
+        action: add
+        security_rules:
+          - direction: INGRESS
+            protocol: all
+          - direction: EGRESS
+            protocol: all

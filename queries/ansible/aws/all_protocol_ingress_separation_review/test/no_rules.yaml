@@ -1,0 +1,7 @@
+---
+- name: No ingress rules
+  hosts: all
+  tasks:
+    - name: Configure empty ingress
+      amazon.aws.ec2_security_group:
+        name: example

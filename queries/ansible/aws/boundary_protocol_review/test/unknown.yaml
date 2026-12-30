@@ -1,0 +1,11 @@
+---
+- name: Unknown protocol
+  hosts: all
+  tasks:
+    - name: Configure unknown protocol
+      amazon.aws.ec2_security_group:
+        name: example
+        rules: []
+        rules_egress:
+          - proto: "{{ protocol }}"
+            cidr_ip: 10.0.0.0/8

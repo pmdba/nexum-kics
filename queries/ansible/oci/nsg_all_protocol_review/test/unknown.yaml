@@ -1,0 +1,18 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Unresolved fields
+      oci_network_security_group_security_rule_actions:
+        action: "{{ desired_action }}"
+        security_rules:
+          - direction: "{{ direction }}"
+            protocol: "{{ protocol }}"
+          - direction: null
+            protocol: null
+    - name: Unresolved list
+      oracle.oci.oci_network_security_group_security_rule_actions:
+        action: update
+        security_rules: "{{ rules }}"
+    - name: Missing list
+      oci_network_security_group_security_rule_actions:
+        action: add

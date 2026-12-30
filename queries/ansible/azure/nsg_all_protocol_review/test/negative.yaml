@@ -1,0 +1,24 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Specific and deny
+      azure_rm_securitygroup:
+        name: group
+        resource_group: example
+        rules:
+          - name: tcp
+            priority: 100
+            protocol: Tcp
+          - name: denied
+            priority: 200
+            protocol: "*"
+            access: Deny
+    - name: Removed
+      azure_rm_securitygroup:
+        state: absent
+        rules:
+          - name: wide
+            priority: 100
+    - name: Unrelated
+      debug:
+        msg: "*"

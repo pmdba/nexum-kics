@@ -1,0 +1,13 @@
+{
+  "id": "12a09bf5-dc8e-4e16-ae7e-6b81d7317009",
+  "queryName": "Google Cloud Firewall All-Protocol Allow Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review all-protocol or unresolved allow rules. Boundary applicability, traffic roles and effective restrictions require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/google/8.12.0/docs/resources/compute_firewall",
+  "platform": "Terraform",
+  "descriptionID": "0a9b5b69",
+  "cloudProvider": "gcp",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

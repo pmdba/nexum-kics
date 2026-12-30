@@ -1,0 +1,11 @@
+---
+- name: Default protocol
+  hosts: all
+  tasks:
+    - name: Configure TCP
+      amazon.aws.ec2_security_group:
+        name: example
+        rules:
+          - ports: [443]
+            cidr_ip: 10.0.0.0/8
+        rules_egress: []

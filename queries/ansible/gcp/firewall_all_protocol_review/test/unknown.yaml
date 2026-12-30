@@ -1,0 +1,34 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Unknown fields
+      gcp_compute_firewall:
+        direction: "{{ direction }}"
+        disabled: "{{ disabled }}"
+        state: "{{ desired_state }}"
+        allowed:
+          - ip_protocol: "{{ protocol }}"
+    - name: Null fields
+      gcp_compute_firewall:
+        direction: null
+        disabled: null
+        state: null
+        allowed:
+          - ip_protocol: null
+    - name: Missing protocol
+      google.cloud.gcp_compute_firewall:
+        allowed:
+          - ports: ["80"]
+    - name: Unknown list
+      gcp_compute_firewall:
+        allowed: "{{ rules }}"
+    - name: Null list
+      gcp_compute_firewall:
+        allowed: null
+    - name: Invalid direction and task state
+      gcp_compute_firewall:
+        direction: sideways
+        state: invalid
+        disabled: invalid
+        allowed:
+          - ip_protocol: all

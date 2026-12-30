@@ -1,0 +1,25 @@
+---
+- hosts: localhost
+  tasks:
+    - name: Unknown destination
+      oci_network_route_table:
+        route_rules:
+          - destination: "{{ prefix }}"
+            destination_type: CIDR_BLOCK
+            network_entity_id: ocid1.internetgateway.oc1..example
+    - name: Unknown target
+      oci_network_route_table:
+        route_rules:
+          - destination: 0.0.0.0/0
+            destination_type: CIDR_BLOCK
+            network_entity_id: "{{ target }}"
+    - name: Missing destination
+      oci_network_route_table:
+        route_rules:
+          - network_entity_id: ocid1.internetgateway.oc1..example
+    - name: Service destination
+      oci_network_route_table:
+        route_rules:
+          - destination: all-services
+            destination_type: SERVICE_CIDR_BLOCK
+            network_entity_id: ocid1.internetgateway.oc1..example

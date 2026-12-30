@@ -1,0 +1,10 @@
+---
+- name: Null destination
+  hosts: all
+  tasks:
+    - name: Configure null destination
+      amazon.aws.ec2_vpc_route_table:
+        vpc_id: vpc-12345678
+        routes:
+          - dest: null
+            gateway_id: igw

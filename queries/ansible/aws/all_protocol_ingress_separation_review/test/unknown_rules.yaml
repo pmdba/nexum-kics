@@ -1,0 +1,8 @@
+---
+- name: Unknown rules
+  hosts: all
+  tasks:
+    - name: Configure unknown rules
+      amazon.aws.ec2_security_group:
+        name: example
+        rules: "{{ ingress_rules }}"

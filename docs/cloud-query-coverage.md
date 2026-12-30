@@ -21,16 +21,39 @@ verification is possible.
 |---|---|---|---|
 | `42ba38a3-0a52-4ede-9f86-f3e3e760e949` | Terraform `hashicorp/google` 8.12.0, `google_compute_firewall` | Declared VPC firewall rule logging is explicitly disabled, omitted, or unresolved. | V-259868 for ingress; V-259869 for egress. |
 | `6ca4dba2-7c6b-46c5-b49d-d20e3460e4bf` | Ansible `google.cloud` 1.16.0, `google.cloud.gcp_compute_firewall` or `gcp_compute_firewall` | Declared VPC firewall task logging is explicitly disabled, omitted, or unresolved. | V-259868 for ingress; V-259869 for egress. |
+| `f8105c4b-8010-4698-bb52-4d2e6501e0d1` | Terraform `hashicorp/aws` 6.75.0, `aws_vpc_security_group_ingress_rule` or `aws_vpc_security_group_egress_rule` | All-protocol or unresolved rule, with direction retained. | V-259863; boundary applicability and effective stack unverified. |
+| `a129d7c6-4902-4a45-aa7e-fb5e69f453e5` | Ansible `amazon.aws` 12.2.0, `amazon.aws.ec2_security_group` or `ec2_security_group` | All-protocol or unresolved ingress/egress rule or rule list, with direction retained. | V-259863; boundary applicability and effective stack unverified. |
+| `12a09bf5-dc8e-4e16-ae7e-6b81d7317009` | Terraform `hashicorp/google` 8.12.0, `google_compute_firewall` | All-protocol or unresolved `allow` block, retaining direction and disabled state. | V-259863 for either direction; V-259866 for ingress; unknown direction requires review of both. |
+| `138a05c9-c6e1-4f4d-98be-77b47e68d9c1` | Ansible `google.cloud` 1.16.0, `google.cloud.gcp_compute_firewall` or `gcp_compute_firewall` | All-protocol or unresolved `allowed` list, retaining direction, disabled state and task state. | V-259863 for either direction; V-259866 for ingress; unknown direction requires review of both. |
+| `48d1c32f-637d-4b40-9f5b-b35e522f09d0` | Terraform `hashicorp/azurerm` 5.16.0, `azurerm_network_security_rule` | All-protocol or unresolved allowed rule, retaining direction and access. | V-259863 for either direction; V-259866 for inbound; unknown direction requires review of both. |
+| `fde9a2c6-5054-4719-8117-755827a2872d` | Ansible `azure.azcollection` 4.4.0, `azure.azcollection.azure_rm_securitygroup` or `azure_rm_securitygroup` | All-protocol or unresolved allowed rule or unresolved rule list, retaining direction and task state where known. | V-259863 for either direction; V-259866 for inbound; unknown direction requires review of both. |
+| `30f751a7-645e-49d5-9318-9d83df274e54` | Terraform `oracle/oci` 10.1.0, `oci_core_network_security_group_security_rule` | All-protocol or unresolved rule, retaining direction. | V-259863 for either direction; V-259866 for ingress; unknown direction requires review of both. |
+| `be9eeb61-75d8-421a-b857-09214ecac40a` | Ansible `oracle.oci` 5.6.0, `oracle.oci.oci_network_security_group_security_rule_actions` or `oci_network_security_group_security_rule_actions` | All-protocol or unresolved add/update rule, action or rule list. | V-259863 for either direction; V-259866 for ingress; unknown direction requires review of both. |
+| `e806f054-0f68-4ad8-83e8-a3b4f20f04d9` | Terraform `hashicorp/aws` 6.75.0, `aws_route` | Explicit internet-gateway target with a default or unresolved destination. | V-259864; application applicability and security-stack traversal unverified. |
+| `45552ebc-60e8-485e-802d-554b673bb959` | Ansible `amazon.aws` 12.2.0, `amazon.aws.ec2_vpc_route_table` or `ec2_vpc_route_table` | Explicit internet-gateway route with a default or unresolved destination; unknown task state remains visible. | V-259864; application applicability and security-stack traversal unverified. |
+| `fbfd5bb0-77b7-42c1-961e-939288eeffdd` | Terraform `hashicorp/azurerm` 5.16.0, `azurerm_route` | Literal `Internet` next hop and default or unresolved IPv4/IPv6 address prefix. | V-259864; route-table association, application scope and CAP/VDSS traversal unverified. |
+| `a9ef1552-7f11-4cfb-8290-75a7e00507da` | Ansible `azure.azcollection` 4.4.0, `azure.azcollection.azure_rm_route` or `azure_rm_route` | Literal `internet` next hop and default or unresolved address prefix; task state retained and absent excluded. | V-259864; route-table association, application scope and CAP/VDSS traversal unverified. |
+| `692acdc7-1c35-4ba6-8371-9bd5f7c93990` | Terraform `hashicorp/google` 8.12.0, `google_compute_route` | Default or unresolved IPv4 `dest_range` with literal default-internet-gateway or unresolved gateway. | V-259864; network/tag applicability, route selection and CAP/VDSS traversal unverified. |
+| `fc2b0d1e-4dcf-48ae-8609-3c83c0834668` | Ansible `google.cloud` 1.16.0, `google.cloud.gcp_compute_route` or `gcp_compute_route` | Default or unresolved IPv4 `dest_range` with literal default-internet-gateway or unresolved gateway; absent tasks excluded. | V-259864; network/tag applicability, route selection and CAP/VDSS traversal unverified. |
+| `495c33a7-6a13-4330-b55d-2b4576cc4a5b` | Terraform `oracle/oci` 10.1.0, `oci_core_route_table` | Route rule with explicit internet-gateway reference/OCID or unknown target and default or unresolved CIDR destination. | V-259864; route-table/subnet association, gateway state, application scope and CAP/VDSS traversal unverified. |
+| `76935d89-b20b-4109-a44f-bf5eef183d60` | Ansible `oracle.oci` 5.6.0, `oracle.oci.oci_network_route_table` or `oci_network_route_table` | Route rule with explicit internet-gateway OCID/reference or unknown target and default or unresolved CIDR destination; absent tasks excluded. | V-259864; route-table/subnet association, gateway state, application scope and CAP/VDSS traversal unverified. |
+| `d7817d9d-4fa4-4b28-bcc5-b32f915c7a34` | Terraform `hashicorp/aws` 6.75.0, `aws_vpc_security_group_ingress_rule` | All-protocol or unresolved ingress protocol is declared. | V-259866; traffic roles and effective separation unverified. |
+| `cdc7aae5-7b9f-4db6-9f8f-787ca04c5b33` | Ansible `amazon.aws` 12.2.0, `amazon.aws.ec2_security_group` or `ec2_security_group` | All-protocol or unresolved ingress protocol, or unresolved ingress rule list. | V-259866; traffic roles and effective separation unverified. |
+| `22f0cd27-9a11-430b-b599-efc5d8020825` | Terraform `hashicorp/google` 8.12.0, `google_cloud_ids_endpoint` | Minimum alert severity is above `INFORMATIONAL` or unresolved, or threat exceptions are declared, omitted or unresolved. | V-259867; informational review only. |
 | `2b81fcb8-c59a-4ebd-a350-82e5fb5c5aa4` | Terraform `hashicorp/azurerm` 5.16.0, `azurerm_firewall_policy` | `intrusion_detection.mode` is `Off`, `Alert`, omitted, null, dynamic, or unresolved. | V-259867; informational review only. |
 | `36b6352a-615f-4229-8815-40a2192ea633` | Terraform `hashicorp/azurerm` 5.16.0, `azurerm_firewall_policy` | `intrusion_detection.traffic_bypass` is declared, a signature override has `Off` or `Alert` state, or exceptions are unresolved. | V-259867; informational review only. |
 | `c641571b-9cb2-4686-b3d2-9d72d0e86b66` | Terraform `hashicorp/aws` 6.75.0, `aws_networkfirewall_firewall_policy` | Stateless packet or fragment default passes traffic, or action/configuration is unresolved. | V-259867; informational review only. |
 | `50c94d67-8991-45ed-94ce-edb45bb77a3b` | Ansible `community.aws` 12.1.0, `community.aws.networkfirewall_policy` or `networkfirewall_policy` | Stateless packet or fragment default passes traffic, or action/task state is unresolved. | V-259867; informational review only. |
 | `1c155001-eb9b-4633-81bc-6bd410b4cad2` | Terraform `hashicorp/aws` 6.75.0, `aws_networkfirewall_rule_group` | Stateless matching-rule action passes traffic or is unresolved; missing/dynamic rule configuration is unresolved. | V-259867; informational review only. |
+| `65ada6a2-a6d1-4c7d-bc80-e215d1bda5af` | Terraform `hashicorp/aws` 6.75.0, `aws_inspector2_enabler` | EC2 scan type is not declared or scan types/account scope are unresolved in a declared enabler. | V-259865; applicability and scanner qualification unverified, informational review only. |
 | `8fe260ad-12dc-4e72-b9b7-ebbc41c9f169` | Terraform `hashicorp/aws` 6.75.0, `aws_networkfirewall_tls_inspection_configuration` | Outbound server-certificate revoked or unknown-status action is `PASS`, omitted, or unresolved; or applicable configuration is unresolved. | V-259870; applicability unverified, informational review only. |
 | `9331dcdb-1610-4470-8d9d-4acf2b388871` | Terraform `hashicorp/aws` 6.75.0, `aws_lb_listener` | Declared mutual authentication ignores client-certificate expiry, or its mode, expiry setting or block is unresolved. | V-259870; time-validity context only, applicability and revocation unverified. |
+| `aa6a24f8-4f52-4695-a55d-c494bdd8b68a` | Terraform `hashicorp/aws` 6.75.0, `aws_lb_listener` | Declared mutual authentication requires review of client validation and approved revocation source. | V-259871; applicability and approved revocation checking unverified, informational review only. |
+| `b9e8603e-01ba-455c-9e83-28b1e638210e` | Terraform `hashicorp/aws` 6.75.0, `aws_lb_trust_store_revocation` | Declared revocation source and literal, missing or unresolved S3 location, object-version and trust-store fields. | V-259871; content, approval, applicability, association and runtime checking unverified, informational review only. |
 | `084f38a8-9257-40b6-9618-1565a44f60b4` | Terraform `hashicorp/aws` 6.75.0, `aws_networkfirewall_logging_configuration` | `ALERT` or `FLOW` logging is not declared, or log configuration is unresolved. | V-259868 and V-259869, independently; direction is not determined. |
 | `b06ce406-b386-4330-9f6a-c4377c468ce7` | Terraform `oracle/oci` 10.1.0, `oci_logging_log` | For a literal `flowlogs` source, `is_enabled` is false, missing, or unresolved. | V-259868 and V-259869, independently; direction is not determined. |
 | `cbf8d8b6-11e6-433e-af46-14044e5c22c3` | Ansible `oracle.oci` 5.6.0, `oracle.oci.oci_logging_log` or `oci_logging_log` | For a literal `flowlogs` source, `is_enabled` is false, missing, or unresolved, or task state is unresolved. | V-259868 and V-259869, independently; direction is not determined. |
+| `fd738131-1af9-41b6-9a18-419cce20244c` | Terraform `hashicorp/azurerm` 5.16.0, `azurerm_network_watcher_flow_log` | Declared flow log `enabled` is false, missing or unresolved. | V-259868 and V-259869, independently; target and direction are not determined. |
 
 For the Google queries, the finding's `direction` identifies the relevant control: `INGRESS` maps to
 V-259868 and `EGRESS` to V-259869. Both representations document `INGRESS` as
@@ -41,10 +64,26 @@ claim that the source requires every firewall rule to log.
 
 Source controls:
 
+* **V-259863 / SRG-NET-000205-CLD-000085**: for applicable dedicated
+  infrastructure, restrict inbound and outbound traffic between IaaS/PaaS
+  and BCAP/ICAP with a security stack. Individual security-group rules do
+  not establish boundary identity, placement, effective restrictions or
+  applicability.
+* **V-259864 / SRG-NET-000205-CLD-000090**: internet-facing mission
+  applications must traverse CAP and VDSS before communicating with the
+  internet. A declared internet-gateway route does not establish application
+  exposure, effective traffic paths or CAP/VDSS traversal.
 * **V-259867 / SRG-NET-000383-CLD-000105**: configure an IDPS protecting DoD
   VMs, services and applications. The source check requires review of the
   SLA and architecture, monitor placement, and an encrypted connection to
   the CSSP; a firewall policy does not establish those conditions.
+* **V-259865 / SRG-NET-000205-CLD-000095**: configure ACAS or a solution
+  meeting DoD scanning and reporting requirements. The source check also
+  requires flaw-remediation information to be communicated to the CSSP.
+  Declaring a scan type does not establish any of these conditions.
+* **V-259866 / SRG-NET-000205-CLD-000100**: maintain logical separation of
+  management and data traffic. A security-group rule permitting all
+  protocols does not identify either traffic role or establish separation.
 * **V-259868 / SRG-NET-000390-CLD-000110**: continuously monitor and protect
   inbound communications against unusual or unauthorized activity.
 * **V-259869 / SRG-NET-000391-CLD-000115**: continuously monitor outbound
@@ -56,6 +95,10 @@ Source controls:
   among path-validation checks. Neither an outbound server-certificate
   setting nor a client-certificate expiry setting establishes revocation
   checking or the full requirement.
+* **V-259871 / SRG-NET-000580-CLD-000075**: use a DoD-approved OCSP
+  responder or CRL for PKI authentication, with CAC/PKI access requirements
+  that vary by user and impact level. A listener mode does not establish an
+  approved revocation source or that this access policy is satisfied.
 
 Provider documentation:
 [Terraform 8.12.0](https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/compute_firewall.html.markdown),
@@ -66,6 +109,340 @@ versions are not implicitly supported. No provider, collection, or cloud
 resources are installed, authenticated to, or deployed by the tests.
 
 ## Predicate and limitations
+
+### Google Cloud firewall protocol review
+
+The [Google Terraform 8.12.0 firewall resource](https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/compute_firewall.html.markdown)
+uses `allow` blocks containing `protocol`; the
+[Google Ansible 1.16.0 firewall module](https://github.com/ansible-collections/google.cloud/blob/v1.16.0/plugins/modules/gcp_compute_firewall.py)
+uses an `allowed` list containing `ip_protocol`. Both support `all`,
+named specific protocols and protocol numbers. The queries report one
+informational finding per firewall or task when any allow entry is `all`
+or its protocol/list is unknown, including partially unresolved lists.
+When both are present the finding says `all and unknown`; this does not
+hide the unresolved entry. Terraform dynamic `allow` blocks are unknown.
+Missing or null protocol, expression-valued, non-list/non-object, invalid
+or unsupported values are unknown. Terraform accepts single and repeated
+blocks as parsed by pinned KICS. Numeric protocol strings from 0 to 255 and
+the documented named protocols are treated as specific; malformed or
+unsupported values are unknown, not compliant.
+
+An omitted direction uses the documented `INGRESS` default; explicit null,
+expression and unsupported direction are unknown. A literal disabled rule
+is excluded, omitted disabled means false, and unresolved disabled state is
+reported in selected findings. Ansible `state: absent` is excluded, omitted
+state means present, and unresolved state remains visible. An absent `allow`
+or `allowed`, an empty list, and deny-only rules do not produce findings;
+that is not evidence that the effective rule is compliant. Rule selectors,
+priorities, network attachment, effective policy, source/destination ranges,
+traffic roles and BCAP/ICAP applicability are not evaluated. Hierarchical
+firewall policies, other firewall representations, module expansion, and
+Ansible locations skipped by KICS's task helper are not covered. The
+separate logging reviews remain independent.
+
+### Cross-cloud default internet route reviews
+
+The route queries report only the observed declarations described in the
+mapping. They do not determine whether a route is attached to an application,
+selected as an effective route, enabled, reachable, or permitted by another
+security control. A review finding is not evidence that a mission application
+communicates directly with the public internet or lacks CAP/VDSS traversal;
+absence of a finding does not prove a protected path.
+They extend the AWS default-route review to route resources verified in Azure,
+Google Cloud and OCI; this is not exhaustive coverage of every cloud route
+resource, control plane or IaC syntax.
+
+* **Azure:** AzureRM 5.16.0 `azurerm_route` requires `address_prefix` and
+  `next_hop_type`; the provider documents `Internet` as one hop type. The
+  Azure Ansible 4.4.0 `azure_rm_route` module exposes those same fields,
+  lower-case hop choices, and `state` default `present`. The queries require
+  a literal Internet next hop and match a default IPv4/IPv6 prefix or a
+  missing, null, expression-valued or invalid prefix. Specific non-default
+  prefixes and other explicit hop types do not match. Ansible absent tasks
+  are excluded; unknown state remains in the finding. An unknown next-hop
+  type is not selected because the rule cannot establish Internet intent.
+  The `route_table_name` relationship is not joined to subnet associations.
+* **Google Cloud:** Google provider 8.12.0 `google_compute_route` requires
+  `dest_range`; `next_hop_gateway` supports the documented default internet
+  gateway URL/string. The `google.cloud` 1.16.0 `gcp_compute_route` module
+  has the same fields, with `state` default `present`. The Terraform query
+  selects a default or unresolved destination where the internet gateway is
+  literal or unresolved; the Ansible query does likewise and excludes
+  `state: absent`. Known alternate next-hop fields (instance, IP, VPN tunnel,
+  or ILB) are excluded rather than mislabeled as internet paths. An omitted
+  gateway on a default route remains unknown. Only IPv4 is supported by this
+  route resource/module. Route priority, network, tags, next-hop operation,
+  route selection, hierarchical policy and effective attachments are not
+  evaluated.
+* **OCI:** OCI provider 10.1.0 `oci_core_route_table.route_rules` identifies
+  destination/`cidr_block` and `network_entity_id`; OCI Ansible 5.6.0
+  `oci_network_route_table.route_rules` supports the same rule structure.
+  The queries select default or unknown CIDR destinations with an internet
+  gateway OCID/reference or unresolved target. Literal unrelated target
+  identifiers and service-CIDR destinations are excluded. Supplying both
+  deprecated `cidr_block` and `destination` makes destination status
+  unknown. Missing values, expressions and malformed destinations remain
+  unknown. Ansible `state: absent` is excluded. No route table is joined to a
+  VCN, subnet, gateway state or application. Dynamic rules and values
+  resolved outside the scan remain unsupported.
+
+### Azure NSG protocol and flow-log reviews
+
+The [AzureRM 5.16.0 security rule](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/network_security_rule.html.markdown)
+requires `protocol`, `access` and `direction`; `*` means all protocols.
+The [Azure Ansible 4.4.0 module](https://github.com/ansible-collections/azure/blob/v4.4.0/plugins/modules/azure_rm_securitygroup.py)
+accepts a `rules` list and defaults omitted `protocol`, `access`, and
+`direction` to `*`, `Allow`, and `Inbound`, respectively. The queries report
+all-protocol or unknown protocol when access is not explicitly `Deny`.
+Terraform missing, null, expression and unsupported values are unknown;
+Ansible explicit nulls and expressions are unknown rather than defaults.
+Ansible unresolved rule lists are reported and absent-state tasks excluded;
+an omitted `rules` list does not assert anything about existing rules.
+Unknown task state is retained in the finding. No inference is made from
+source/destination restrictions, priorities, subnet/NIC attachment, traffic
+roles or boundary identity. Terraform inline NSG rules, Ansible `default_rules`,
+later plays or handlers that KICS's task helper does not expose, and dynamic
+rule construction are outside this query's coverage.
+
+The [AzureRM 5.16.0 flow-log resource](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/network_watcher_flow_log.html.markdown)
+requires `enabled`. The query reports `false` or unknown (including missing,
+null and expressions), but not literal `true`. It examines only declared flow
+logs, not their target type or associations; no finding does not prove a flow
+log exists, covers a direction, or is operating. Monitoring and protection
+remain independent runtime requirements. The provider states that new NSG
+flow logs cannot be created after July 30, 2025; this query does not recommend
+creating them. The examined Azure Ansible collection's
+[`azure_rm_networkwatcher`](https://github.com/ansible-collections/azure/blob/v4.4.0/plugins/modules/azure_rm_networkwatcher.py)
+does not expose flow-log configuration; no Ansible equivalent is claimed.
+
+### OCI NSG protocol review
+
+The [OCI Terraform 10.1.0 NSG rule](https://github.com/oracle/terraform-provider-oci/blob/v10.1.0/website/docs/r/core_network_security_group_security_rule.html.markdown)
+requires `direction` and `protocol`; `all` permits all IP protocols and a
+protocol number selects a specific protocol. The
+[OCI Ansible 5.6.0 action module](https://github.com/oracle/oci-ansible-collection/blob/v5.6.0/plugins/modules/oci_network_security_group_security_rule_actions.py)
+uses `security_rules` for `add` and `update`, with the same fields.
+The queries report `all` and unresolved, missing, null, expression or
+unsupported protocols; decimal strings from 0 through 255 are treated as
+specific protocols. Direction is retained or marked unknown. Ansible reports
+an unresolved, missing or partially unresolved list and unknown action;
+literal `remove` is excluded. Empty lists are not evidence of effective
+filtering. Source/destination selectors, rule validity, stateless behavior,
+NSG attachment, traffic roles and boundary applicability are not evaluated.
+Other OCI rule representations, dynamic blocks and locations omitted by
+KICS's Ansible task helper are not covered. No finding establishes separation
+or an effective boundary security stack.
+
+### AWS boundary traffic protocol review
+
+The [Terraform AWS provider 6.75.0 ingress](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/vpc_security_group_ingress_rule.html.markdown)
+and [egress](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/vpc_security_group_egress_rule.html.markdown)
+resources use `ip_protocol = "-1"` for all protocols and port ranges.
+The [Ansible `amazon.aws` 12.2.0 security-group module](https://github.com/ansible-collections/amazon.aws/blob/12.2.0/plugins/modules/ec2_security_group.py)
+uses `rules` for inbound and `rules_egress` or its `egress_rules` alias for
+outbound. It normalizes `proto: all` and `proto: -1` to all protocols.
+These versions were the latest stable releases observed on 2026-12-30.
+
+The Terraform query reports all-protocol and missing, null, expression-valued
+or unsupported protocol values for declared ingress and egress resources.
+It preserves direction and marks non-null port attributes with `-1` as
+unknown configuration because the provider says not to define them. The
+Ansible query reports individual all-protocol or unresolved-protocol rules
+with their direction and rule index. An omitted `proto` defaults to `tcp` and
+is not reported. Missing rule lists are `not declared`; null, expression,
+non-list and partially unresolved lists are `unknown`. If both egress aliases
+are present, their combined configuration is unknown rather than choosing an
+alias. Empty lists are statically declared, not proof of effective filtering.
+Literal `state: absent` is excluded; omitted state uses the module's
+`present` default and unknown state is shown in findings.
+
+The Ansible documentation describes an assumed default all-out rule when
+egress is omitted, but its implementation handles existing and newly created
+groups differently. The query therefore reports omitted egress as not
+declared and does not claim that a default is actually installed. The query
+does not evaluate purge options, prior state, or tasks not selected by the
+bundled helper.
+
+These are informational review signals for V-259863, **not** findings that
+the boundary permits unrestricted traffic. An all-protocol rule can restrict
+sources or destinations and other controls may apply. The queries do not
+identify BCAP/ICAP connections, security-stack placement, dedicated
+infrastructure, subnet associations, packet paths, effective rules or runtime
+behavior. They do not prove applicability or compliance. Known non-all
+protocols are outside the predicate, not proof of adequate restrictions;
+inline Terraform security groups, legacy security-group rules and other
+providers are not evaluated. Absent resources and unscanned IaC are not
+detected. Ansible role/includes, loops, inventory, templates and task
+ordering are not resolved; the helper can skip later plays, handlers and
+other task locations. Short names depend on collection resolution. Invalid
+or incomplete fixtures do not represent deployable configurations.
+
+The inbound observation deliberately overlaps the separate V-259866
+all-protocol ingress query: boundary restriction and management/data
+separation are distinct controls and neither result substitutes for the
+other.
+
+### AWS all-protocol ingress separation review
+
+The [Terraform AWS provider 6.75.0 ingress-rule resource](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/vpc_security_group_ingress_rule.html.markdown)
+uses `ip_protocol = "-1"` to specify all protocols and port ranges.
+The [Ansible `amazon.aws` 12.2.0 security-group module](https://github.com/ansible-collections/amazon.aws/blob/12.2.0/plugins/modules/ec2_security_group.py)
+accepts ingress `rules` with `proto: all` or `proto: -1`; its implementation
+normalizes those to all protocols. These were the latest stable versions
+observed on 2026-12-30.
+
+The Terraform query reports all-protocol ingress and missing, null,
+expression-valued or unsupported protocol values. For `-1`, non-null
+`from_port` or `to_port` makes the configuration unknown because the
+provider documentation says those values should not be defined. The
+Ansible query reports individual all-protocol or unresolved-protocol ingress
+rules; omitted `proto` defaults to `tcp` and is not reported. A null or
+expression-valued protocol is unknown. A declared non-list ingress rules
+value or a list containing a non-object item produces a separate
+group-level unknown finding, even when other rules can be reviewed. Missing
+`rules` is not selected. Literal `state: absent` is excluded; omitted state
+uses the module's `present` default, and unknown state is shown in findings.
+Findings identify individual Terraform resources or Ansible rule indexes
+and lines.
+
+These are informational review signals for V-259866, not a conclusion that
+management and data traffic are mixed. The queries do not classify port
+numbers, source addresses, workloads, interfaces or traffic as management
+or data. A broad ingress rule may be unrelated to one or both traffic
+roles, and other controls may enforce separation. The queries do not
+establish attachment, reachability, effective rules, deployed state or
+runtime behavior. The negative fixtures are outside this narrow predicate,
+not evidence of separation. Narrower protocol rules, inline Terraform
+security groups, Terraform legacy security-group rules, egress rules and
+other cloud resources are not evaluated. Absent resources and unscanned IaC
+are not detected.
+
+Ansible roles/includes, task ordering, loops, inventory and templates are
+not resolved. The bundled task helper can skip later plays, handlers and
+other task locations; a short module name depends on target collection
+resolution. Missing required properties and invalid values in fixtures are
+not deployable configurations.
+
+### AWS internet-gateway default routes
+
+The [Terraform AWS provider 6.75.0 `aws_route` resource](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/route.html.markdown)
+accepts `destination_cidr_block`, `destination_ipv6_cidr_block` or
+`destination_prefix_list_id` and a target such as `gateway_id`. The latter
+can identify either an internet gateway or a virtual private gateway.
+The [Ansible `amazon.aws` 12.2.0 route-table module](https://github.com/ansible-collections/amazon.aws/blob/12.2.0/plugins/modules/ec2_vpc_route_table.py)
+accepts a `routes` list with `dest` and `gateway_id`; its `igw` alias
+identifies the VPC internet gateway. These were the latest stable versions
+observed on 2026-12-30.
+
+The Terraform query selects a literal AWS-shaped `igw-` ID or a direct
+`aws_internet_gateway.<name>.id` reference in `gateway_id`. The Ansible query
+selects the case-insensitive literal `igw` alias or a literal AWS-shaped
+`igw-` ID in an individual route. Both report IPv4 and IPv6 default CIDRs
+and report an unknown destination when it is missing, null, expression
+valued or invalid. Terraform prefix-list destinations and conflicting
+destination fields are unknown. Valid non-default CIDRs are not selected.
+The Ansible query excludes `state: absent`, uses the module's `present`
+default when omitted, and reports unresolved task state along with the route.
+Literal IDs and Terraform references identify declared intent; the queries
+do not validate a gateway's existence. Each finding identifies its own
+resource or route index and line.
+
+These are informational review signals for V-259864, **not** evidence of
+direct application exposure, a CAP/VDSS bypass, or noncompliance. A route
+can be unused or subject to other routing and controls; AWS documents that
+an internet-gateway route may also have an associated firewall. The queries
+do not establish route-table or subnet association, application identity,
+ingress behavior, effective routing, packet inspection, deployment or
+runtime behavior. The negative fixtures are out-of-scope route shapes, not
+proof that CAP/VDSS traversal is satisfied.
+
+Terraform gateway variables, module outputs, indexed or other complex
+references, Ansible templated gateway IDs, and route-list expressions
+cannot be identified as internet gateways and are **not reported**. This is
+a coverage gap, not a pass. Terraform inline `aws_route_table` routes,
+egress-only/NAT gateways, more-specific destinations and other cloud resources
+are not evaluated. Ansible role/includes, task ordering, loops, inventory
+and templates are not resolved. The bundled task helper can skip later plays,
+handlers and other task locations; a short module name depends on target
+collection resolution. Absent resources and unscanned IaC are not detected.
+Missing or invalid required properties in fixtures are not deployable
+configurations.
+
+### AWS Inspector EC2 scan scope
+
+The [Terraform AWS provider 6.75.0 Inspector enabler](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/inspector2_enabler.html.markdown)
+declares the required `account_ids` and `resource_types` sets. The supported
+scan types are `EC2`, `ECR`, `LAMBDA`, `LAMBDA_CODE` and `CODE_REPOSITORY`.
+The [provider schema](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/internal/service/inspector2/enabler.go)
+requires both sets to contain at least one item. The provider documentation
+describes the organization administrator account requirement and also gives
+an example for the calling account. This query does not require or inspect an
+organization configuration. Version 6.75.0 was the latest stable provider
+release observed on 2026-12-30.
+
+For each declared enabler, the query reports when `EC2` is absent from a
+fully literal supported scan-type list, or when either list is omitted,
+null, empty, unsupported or contains expressions. A mixed list containing
+literal `EC2` and an unresolved item reports `EC2` as declared and the list
+as unknown; when no literal `EC2` is present and an item is unknown, the
+EC2 status is unknown rather than absent. Account IDs are treated as
+statically declared only when all entries are literal 12-digit strings;
+this is a shape check, not identity or authorization verification. Expressions
+such as the current caller identity remain unknown. No account IDs are
+included in findings. Missing/empty required values and invalid literals in
+fixtures are not deployable configurations.
+
+The absence of EC2 in one enabler does **not** mean EC2 workloads exist,
+require this particular scanner, or lack another scanner. The query cannot
+determine DoD qualification, actual account/region coverage, successful or
+continuous scanning, scan results, remediation data, CSSP communication, or
+effective deployment. An EC2 declaration and an absence of findings are not
+evidence of compliance. The query does not resolve variables, provider aliases,
+other enablers or alternative scanners, and does not report an entirely
+absent resource. It does not evaluate the organization-level auto-enable
+resource.
+
+The latest stable examined [`amazon.aws` 12.2.0](https://github.com/ansible-collections/amazon.aws/tree/12.2.0/plugins/modules)
+and [`community.aws` 12.1.0](https://github.com/ansible-collections/community.aws/tree/12.1.0/plugins/modules)
+module listings contain no dedicated Inspector enabler module. No Ansible
+equivalent is provided for these collections; generic API tasks and other
+collections are not evaluated.
+
+### Google Cloud IDS alert scope
+
+The [Terraform Google provider 8.12.0 resource](https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/cloud_ids_endpoint.html.markdown)
+requires `severity`, the minimum severity reported by the endpoint, with
+values `INFORMATIONAL`, `LOW`, `MEDIUM`, `HIGH`, or `CRITICAL`. Optional
+`threat_exceptions` is a list of threat IDs excluded from generating alerts.
+The [versioned provider schema](https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/google/services/cloudids/resource_cloud_ids_endpoint.go)
+defines these types and requirements. Version 8.12.0 was the latest stable
+release observed on 2026-12-30.
+
+The query reports thresholds above `INFORMATIONAL`, omitted/null/unknown
+severity, and nonempty exception lists. It also reports omitted/null
+exceptions as `not declared`, without assuming a service default or
+effective absence; an explicit empty list is `none declared`. An
+expression-valued or unsupported list, empty or nonliteral item is `unknown`.
+A list containing both literal IDs and unresolved items is `declared and
+unknown`. Literal IDs are not validated against the service. Only a literal
+`INFORMATIONAL` threshold with an explicit empty list produces no finding.
+Missing required values and invalid fixture values are not deployable
+configurations.
+
+This query is a review signal associated with V-259867, not a required
+severity threshold or prohibition on exceptions. It cannot determine whether
+exceptions are approved, what traffic reaches the endpoint, whether alerts
+are received, or whether another control provides detection or prevention.
+Cloud IDS detection is not by itself prevention. The query cannot establish
+protected scope, effective placement, CSSP connectivity, actual deployment
+or operation, and does not resolve expressions, modules or provider aliases.
+Absent endpoint declarations and unscanned IaC are not detected. A finding
+or its absence does not establish SRG compliance.
+
+The latest stable examined [`google.cloud` 1.16.0 module listing](https://github.com/ansible-collections/google.cloud/tree/v1.16.0/plugins/modules)
+contains no dedicated Cloud IDS endpoint module; no Ansible equivalent is
+provided for this collection. Generic API tasks and other collections are
+not evaluated.
 
 ### OCI flow-log enabled state
 
@@ -218,6 +595,66 @@ The [community.aws 12.1.0 `networkfirewall_rule_group` module](https://github.co
 explicitly supports only stateful groups; no stateless Ansible query is
 provided for this module. The provider and collection were the latest stable
 releases observed on 2026-12-30.
+
+### AWS ALB client authentication and revocation-source review
+
+The [Terraform AWS provider 6.75.0 listener schema](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/lb_listener.html.markdown)
+accepts an optional `mutual_authentication` block with `mode` of `off`,
+`passthrough`, or `verify`; `verify` requires `trust_store_arn`. In
+[AWS's documented passthrough mode](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/mutual-authentication.html),
+the ALB sends the client certificate chain to its target without verifying
+it, and the target should perform verification. Version 6.75.0 was the latest
+stable provider release observed on 2026-12-30.
+
+The query reports **every selected listener** with a declared or dynamic
+mutual-authentication block, including `verify`: the configuration alone
+cannot establish that a DoD-approved OCSP responder or CRL is in use. The
+finding shows mode, trust-store declaration and configuration status;
+nonempty literal trust-store strings are described as declared, not validated.
+Expression, missing, null, empty, unsupported and repeated shapes are
+reported as unknown or not declared. A dynamic block makes the
+configuration unknown even when a static block supplies displayed values.
+A literal `off` or `passthrough` block does not prove that the target lacks
+client-certificate validation. The negative fixtures are unrelated or
+unselected resources, **not** a compliant PKI example: no selected listener
+can be established compliant by this query alone.
+
+An absent block is not selected, because the query does not determine
+listener applicability, load-balancer type or effective state; this is a
+coverage gap, not evidence that client authentication is off or compliant.
+The query does not resolve expressions, aliases or modules, examine trust
+store revocation files, determine their approval or association, identify
+user roles, verify CAC/PKI enforcement, or establish runtime behavior.
+Other authentication or revocation controls may apply.
+
+The examined [`amazon.aws` 12.2.0 `elb_application_lb` module](https://github.com/ansible-collections/amazon.aws/blob/12.2.0/plugins/modules/elb_application_lb.py)
+does not expose mutual-authentication listener fields. No Ansible equivalent
+is provided for this module.
+
+The separate revocation-source query reports **every declared**
+[`aws_lb_trust_store_revocation`](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/internal/service/elbv2/trust_store_revocation.go)
+resource. It reports whether the required `trust_store_arn`,
+`revocations_s3_bucket`, and `revocations_s3_key` are nonempty literals,
+missing/null, or unknown. A nonempty literal is merely `declared`, not
+validated. The optional `revocations_s3_object_version` is reported as
+`latest (default)` when omitted/null, `declared` for a nonempty literal, or
+unknown for expressions and unsupported values. Interpolation and empty
+strings are unknown. Values themselves are not repeated in findings. The
+provider invokes `AddTrustStoreRevocations` with the S3 location and optional
+object version; the [AWS API](https://docs.aws.amazon.com/cli/latest/reference/elbv2/add-trust-store-revocations.html)
+describes a revocation file and CRL type. The provider documentation calls
+the S3 fields a CA bundle, so the implementation and AWS API clarify the
+operation rather than establishing file contents.
+
+These are source-location review signals, **not** tests of CRL content,
+freshness, DoD approval, trust-store/listener association or successful
+runtime revocation checking. They complement the listener query and do not
+join resources or assume an undeclared association is absent. An unrelated
+resource is a negative fixture, not a compliant PKI example. No dedicated
+trust-store revocation module was found in the examined `amazon.aws` 12.2.0
+or `community.aws` 12.1.0 collection trees; generic API calls and other
+collections are not interpreted. Versions were the latest stable releases
+observed on 2026-12-30.
 
 ### AWS ALB client-certificate expiry
 
@@ -385,6 +822,7 @@ Run the isolated, offline container tests from the repository root:
 
 ```sh
 python3 tests/test_firewall_logging.py
+python3 tests/test_gcp_cloud_ids_alert_scope.py
 python3 tests/test_azure_idps.py
 python3 tests/test_azure_idps_exceptions.py
 python3 tests/test_aws_network_firewall_logging.py
@@ -392,6 +830,12 @@ python3 tests/test_aws_stateless_defaults.py
 python3 tests/test_aws_stateless_rules.py
 python3 tests/test_aws_tls_revocation.py
 python3 tests/test_aws_alb_client_certificate_expiry.py
+python3 tests/test_aws_alb_client_authentication.py
+python3 tests/test_aws_inspector_ec2_scan_scope.py
+python3 tests/test_aws_internet_gateway_routes.py
+python3 tests/test_crosscloud_default_routes.py
+python3 tests/test_aws_all_protocol_ingress.py
+python3 tests/test_aws_boundary_protocols.py
 python3 tests/test_oci_flow_logs.py
 ```
 
@@ -470,27 +914,77 @@ attribution. It checks exact messages, search keys, filenames, lines and
 counts, scan errors and full-tree discovery. Invalid or incomplete fixtures
 do not represent deployable configurations.
 
+The AWS ALB client-authentication test parsed 19 Terraform files and produced
+18 review findings. It covers off, passthrough, verify, expression-valued,
+missing, null and unsupported settings, dynamic and repeated blocks,
+unrelated resources and multiple listener attribution. It checks exact
+messages, search keys, filenames, lines and counts, scan errors and
+full-tree discovery. Verify mode intentionally remains a finding because
+revocation-source approval is unknown.
+
+The Google Cloud IDS test parsed 14 Terraform files and produced 14 review
+findings. It covers each threshold, explicit/empty/missing/null and
+expression-valued exceptions, mixed literal and unknown list items,
+unsupported values, unrelated resources and multiple attributed endpoints.
+It checks exact messages, search keys, filenames, lines and counts, scan
+errors and full-tree discovery.
+
+The AWS Inspector test parsed 18 Terraform files and produced 16 review
+findings. It covers explicit EC2 and non-EC2 types, omitted/null/empty
+required lists, unknown and unsupported list values, mixed literal and
+unknown entries, unrelated resources and multiple enablers. It checks exact
+messages, search keys, filenames, lines and counts, scan errors and full-tree
+discovery.
+
+The AWS internet-gateway route tests separately parsed 14 Terraform files /
+13 review findings and 14 Ansible files / 13 review findings. They cover
+IPv4/IPv6 defaults, expanded IPv6 notation, specific routes, recognized and
+unrecognized targets, missing/null/expression/invalid destinations, Terraform
+conflicting destinations, Ansible absent and unknown state, and attribution
+of multiple routes and identically named tasks. They assert query IDs, exact
+messages, search keys, filenames, lines and counts, scan errors and
+full-tree discovery.
+
+The cross-cloud default-route tests passed in the pinned KICS container.
+They parsed 3 Terraform and 3 Ansible fixture files per provider and produced
+Azure 5/5, Google 4/4 and OCI 6/5 review findings, respectively. They verify
+literal default routes, other destinations/targets, missing and unresolved
+values, Ansible absent tasks, counts, attribution, query errors and full-tree
+query discovery.
+
+The AWS all-protocol ingress tests separately parsed 11 Terraform files /
+9 review findings and 16 Ansible files / 13 review findings. They cover
+all-protocol aliases, explicit other/default protocols, missing/null and
+expression values, invalid Terraform port combinations, unresolved Ansible
+rule lists, absent/unknown task state and multiple attributed rules. They
+assert query IDs, exact messages, search keys, filenames, lines and counts,
+scan errors and full-tree discovery.
+
+The AWS boundary protocol tests separately parsed 11 Terraform files / 10
+review findings and 18 Ansible files / 19 review findings. They cover
+both directions, all-protocol aliases, explicit other/default protocols,
+missing/null/expression values, conflicting egress aliases, unresolved lists,
+absent/unknown state and multiple attributed items and identically named
+tasks. They assert query IDs, exact messages, search keys, filenames, lines
+and counts, scan errors and full-tree discovery.
+
 Do not treat a successful test run as a Cloud SRG assessment. The fixture
 assertions check query behavior only. Results from other scanning tools must
 remain independent and unsuppressed.
 
 ## Remaining work
 
-V-259863, V-259864, V-259865, V-259866 and V-259871 have no query
-mapping. V-259867, V-259868, V-259869 and V-259870 are only partially observed by the
-rules above; effective protection and continuous monitoring are unverified.
+All nine controls have at least one provisional query mapping, but each is
+only partially observed by the rules above; effective protection, boundary
+applicability and continuous monitoring are unverified. A mapping does not
+mean that every possible provider representation is covered.
 AWS, OCI, Azure and Google coverage is limited to the specific representations
 above. Add narrow checks in later batches only after verifying exact
 provider/collection schemas and versions, documented defaults, actual KICS
 payloads, and target-IaC relationships; do not infer enterprise resources or
 network topology.
 
-For V-259871, the AWS provider's
-[`aws_lb_trust_store_revocation`](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/internal/service/elbv2/trust_store_revocation.go)
-identifies an S3 revocation file and trust-store ARN, and an
-[`aws_lb_listener`](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/lb_listener.html.markdown)
-can use a trust store for client certificate verification. These declarations
+For V-259871, the separate listener and trust-store revocation-source queries
 do not establish the file's contents or DoD approval, the effective listener
-association, or the authentication and session behavior. No query for this
-candidate has been implemented; in particular, absence of an association in
-the scanned IaC is not proof that none exists.
+association, or authentication and session behavior. Absence of an
+association in scanned IaC is not proof that none exists.

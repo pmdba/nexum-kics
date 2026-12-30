@@ -1,0 +1,9 @@
+---
+- name: Unknown rule list
+  hosts: all
+  tasks:
+    - name: Configure unknown list
+      amazon.aws.ec2_security_group:
+        name: example
+        rules: []
+        egress_rules: "{{ outgoing }}"

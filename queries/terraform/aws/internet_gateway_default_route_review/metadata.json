@@ -1,0 +1,13 @@
+{
+  "id": "e806f054-0f68-4ad8-83e8-a3b4f20f04d9",
+  "queryName": "AWS Internet Gateway Default Route Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review a declared internet-gateway default route and its applicability. Application exposure, CAP/VDSS traversal and effective routing require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/route",
+  "platform": "Terraform",
+  "descriptionID": "b46503e5",
+  "cloudProvider": "aws",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

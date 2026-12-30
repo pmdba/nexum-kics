@@ -1,0 +1,7 @@
+---
+- name: Missing rules
+  hosts: all
+  tasks:
+    - name: Configure group
+      amazon.aws.ec2_security_group:
+        name: example

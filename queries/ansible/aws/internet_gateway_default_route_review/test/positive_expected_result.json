@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "AWS Internet Gateway Default Route Review",
+    "severity": "INFO",
+    "line": 9,
+    "fileName": "positive.yaml"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "b9e8603e-01ba-455c-9e83-28b1e638210e",
+  "queryName": "AWS ALB Trust Store Revocation Source Review",
+  "severity": "INFO",
+  "category": "Encryption",
+  "descriptionText": "Review declared trust-store revocation sources. Object contents, DoD approval, listener association and runtime validation require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/lb_trust_store_revocation",
+  "platform": "Terraform",
+  "descriptionID": "cd21fa07",
+  "cloudProvider": "aws",
+  "cwe": "295",
+  "riskScore": "0.0"
+}

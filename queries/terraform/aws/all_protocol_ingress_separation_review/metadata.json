@@ -1,0 +1,13 @@
+{
+  "id": "d7817d9d-4fa4-4b28-bcc5-b32f915c7a34",
+  "queryName": "AWS All-Protocol Ingress Separation Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review all-protocol ingress or unresolved protocol for potential management and data traffic separation. Traffic roles and effective network paths require review; this is not a compliance determination.",
+  "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/vpc_security_group_ingress_rule",
+  "platform": "Terraform",
+  "descriptionID": "cb3b3d93",
+  "cloudProvider": "aws",
+  "cwe": "284",
+  "riskScore": "0.0"
+}
