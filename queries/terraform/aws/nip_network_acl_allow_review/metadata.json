@@ -3,7 +3,7 @@
   "queryName": "AWS NIP Network ACL Allow Rule Review",
   "severity": "INFO",
   "category": "Networking and Firewall",
-  "descriptionText": "Review explicitly declared AWS network ACL allow rules against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionText": "Review standalone and inline AWS network ACL allow rules and unresolved rule configuration against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
   "descriptionUrl": "https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/network_acl_rule.html.markdown",
   "platform": "Terraform",
   "descriptionID": "dc415eae",

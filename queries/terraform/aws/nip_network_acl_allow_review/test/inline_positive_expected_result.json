@@ -1,0 +1,20 @@
+[
+  {
+    "queryName": "AWS NIP Network ACL Allow Rule Review",
+    "severity": "INFO",
+    "line": 4,
+    "fileName": "inline_positive.tf"
+  },
+  {
+    "queryName": "AWS NIP Network ACL Allow Rule Review",
+    "severity": "INFO",
+    "line": 22,
+    "fileName": "inline_positive.tf"
+  },
+  {
+    "queryName": "AWS NIP Network ACL Allow Rule Review",
+    "severity": "INFO",
+    "line": 36,
+    "fileName": "inline_positive.tf"
+  }
+]

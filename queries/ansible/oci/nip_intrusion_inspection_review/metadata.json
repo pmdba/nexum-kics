@@ -1,0 +1,13 @@
+{
+  "id": "a7e625f5-4ea0-44a7-b734-296123755ed0",
+  "queryName": "OCI Ansible NIP Intrusion Inspection Rule Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared OCI Network Firewall intrusion inspection rules and unresolved configuration in Ansible tasks for NIP V-251338. This signal does not establish enclave scope, monitored traffic, effective deployment, or compliance.",
+  "descriptionUrl": "https://github.com/oracle/oci-ansible-collection/blob/v5.6.0/plugins/modules/oci_network_firewall_policy.py",
+  "platform": "Ansible",
+  "descriptionID": "ee88608e",
+  "cloudProvider": "oci",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

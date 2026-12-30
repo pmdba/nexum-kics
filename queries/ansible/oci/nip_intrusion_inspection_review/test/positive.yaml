@@ -1,0 +1,19 @@
+---
+- name: OCI network inspection policy
+  hosts: localhost
+  tasks:
+    - name: Configure detection
+      oracle.oci.oci_network_firewall_policy:
+        security_rules:
+          - name: detect
+            action: INSPECT
+            inspection: INTRUSION_DETECTION
+            condition: {}
+    - name: Configure prevention
+      oci_network_firewall_policy:
+        state: present
+        security_rules:
+          - name: prevent
+            action: INSPECT
+            inspection: INTRUSION_PREVENTION
+            condition: {}

@@ -22,10 +22,7 @@ def main():
     assert source["control_count"] == 67
     assert source["xccdf_status_date"] == "2024-08-02"
     assert source["source_catalog_url"] == "https://www.cyber.mil/stigs/downloads"
-    assert source["source_archive_url"] == (
-        "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/"
-        "U_Network_Infrastructure_Policy_V10R7_STIG.zip"
-    )
+    assert source["source_archive_url"] == ""
     assert source["source_xccdf_filename"] == (
         "U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml"
     )
@@ -65,6 +62,8 @@ def main():
         assert row["classification"] in {"partially checkable", "manual/runtime"}
         assert row["source_status"].startswith("Provisional:")
         for field in (
+            "source_check_text",
+            "source_fix_text",
             "terraform_mapping_status",
             "terraform_resource_property",
             "terraform_provider_version_and_source",
@@ -86,7 +85,9 @@ def main():
     counts = Counter(row["classification"] for row in mapping)
     assert counts == {"partially checkable": 47, "manual/runtime": 20}, counts
     by_control = {row["control_id"]: row for row in mapping}
-    for control_id in ("V-251358", "V-251368"):
+    assert "a minimum of thirty days" in by_control["V-251362"]["source_check_text"]
+    assert "deny-by-default" in by_control["V-251368"]["source_fix_text"]
+    for control_id in ("V-251338", "V-251358", "V-251368"):
         assert by_control[control_id]["terraform_mapping_status"].startswith(
             "IMPLEMENTED PARTIAL:"
         )
@@ -107,6 +108,12 @@ def main():
     )
     assert "347527cc-0251-4c5b-b021-c20379534525" in (
         by_control["V-251368"]["ansible_predicate_and_fixtures"]
+    )
+    assert "6af11c6b-1253-4edc-94f8-7853e1833a4d" in (
+        by_control["V-251338"]["terraform_predicate_and_fixtures"]
+    )
+    assert "a7e625f5-4ea0-44a7-b734-296123755ed0" in (
+        by_control["V-251338"]["ansible_predicate_and_fixtures"]
     )
     print("Network Infrastructure Policy STIG: 67 provisional controls, 47 partial, 20 manual/runtime")
 

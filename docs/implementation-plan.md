@@ -59,9 +59,13 @@ The control IDs, source checks and individual blockers are in the
 ## Network Infrastructure Policy query batch
 
 The per-control mapping remains provisional because the official STIG zip and
-current Cyber Exchange catalog were not obtainable. Two configuration surfaces
+current Cyber Exchange catalog were not obtainable. Three control mappings
 were promoted after versioned source and KICS parser verification:
 
+* V-251338 reviews OCI Network Firewall Policy `INSPECT` rule action and
+  intrusion detection/prevention type in Terraform and Ansible; unknown rule
+  actions, types and lists are also reviewed where identifiable. It does not
+  establish monitored traffic, enclave applicability, or operating status.
 * V-251358 reuses four Terraform and four Ansible default-Internet-route
   queries. They identify declared external route targets for review, not
   perimeter bypass.
@@ -77,14 +81,19 @@ The OCI Network Firewall Policy rule representation was added after validating
 the versioned provider and collection schemas and the pinned KICS parser
 payloads. Its isolated fixtures cover explicit ALLOW, other/unselected
 actions, missing/null/templated action, dynamic rules, module aliases, and
-unrelated tasks. The isolated suite passed for all 17 purpose-specific
-V-251368 variants (103 expected informational findings), both reused AWS
-Network Firewall suites passed, and the full custom-tree scans passed: 287
-Terraform files / 32 queries / 433 findings and 145 Ansible files / 20
-queries / 319 findings, with zero query-execution or file-scan failures.
+unrelated tasks. AWS Terraform `aws_network_acl` inline ingress and egress
+rules are now also reviewed by the existing NACL query. The isolated suite
+passed for all 17 purpose-specific V-251368 variants (113 expected
+informational findings), and the full custom-tree scans passed: 291
+Terraform files / 32 queries / 443 findings and 145 Ansible files / 20
+queries / 319 findings before the V-251338 fixtures were added. With those
+fixtures, the full trees pass: 295 Terraform files / 33 queries / 462 findings
+and 149 Ansible files / 21 queries / 342 findings, with zero parse or
+query-execution failures. The new isolated OCI inspection suites pass with
+9 Terraform and 12 Ansible findings.
 
-Known representation gaps include AWS inline NACL rules, unassessed Google
-and AWS Ansible Network Firewall modules, and candidates for the remaining
+Known representation gaps include other unassessed AWS NACL representations,
+Google and AWS Ansible Network Firewall modules, and candidates for the remaining
 partially checkable controls. Official archive reconciliation and full
 representation enumeration remain incomplete. See the [NIP coverage
 assessment](network-infrastructure-policy-coverage.md) and

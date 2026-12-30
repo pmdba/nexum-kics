@@ -1,0 +1,17 @@
+---
+- name: Dynamic inspection settings
+  hosts: localhost
+  tasks:
+    - name: Dynamic rules
+      oci_network_firewall_policy:
+        security_rules: "{{ rules }}"
+    - name: Dynamic rule element
+      oci_network_firewall_policy:
+        security_rules:
+          - "{{ rule }}"
+    - name: Null rules
+      oci_network_firewall_policy:
+        security_rules: null
+    - name: No rules declared
+      oci_network_firewall_policy:
+        display_name: example

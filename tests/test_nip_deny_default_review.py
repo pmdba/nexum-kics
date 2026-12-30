@@ -154,9 +154,25 @@ CASES = {
     },
     ("terraform", "aws/nip_network_acl_allow_review"): {
         "id": "a26c6294-4041-49a9-8c7d-2a779de17aec",
-        "files": 4,
-        "count": 6,
+        "files": 8,
+        "count": 16,
         "exact": {
+            "inline_dynamic.tf": [
+                (3, "aws_network_acl[dynamic].dynamic.ingress", "AWS inline network ACL ingress rules are dynamic and unresolved. NIP V-251368 applicability and effective policy require review."),
+                (14, "aws_network_acl[dynamic].dynamic.egress", "AWS inline network ACL egress rules are dynamic and unresolved. NIP V-251368 applicability and effective policy require review."),
+            ],
+            "inline_positive.tf": [
+                (4, "aws_network_acl[inline].ingress[0]", "AWS inline network ACL rule action=allow; direction=ingress; protocol=tcp. NIP V-251368 applicability, complete policy and effective traffic require review."),
+                (22, "aws_network_acl[inline].egress[0]", "AWS inline network ACL rule action=allow; direction=egress; protocol=-1. NIP V-251368 applicability, complete policy and effective traffic require review."),
+                (36, "aws_network_acl[attribute_rules].ingress[0]", "AWS inline network ACL rule action=allow; direction=ingress; protocol=udp. NIP V-251368 applicability, complete policy and effective traffic require review."),
+            ],
+            "inline_unknown.tf": [
+                (3, "aws_network_acl[unknown_actions].ingress[0]", "AWS inline network ACL rule action=unknown; direction=ingress; protocol=tcp. NIP V-251368 applicability, complete policy and effective traffic require review."),
+                (11, "aws_network_acl[unknown_actions].ingress[1]", "AWS inline network ACL rule action=unknown; direction=ingress; protocol=tcp. NIP V-251368 applicability, complete policy and effective traffic require review."),
+                (19, "aws_network_acl[unknown_actions].egress[0]", "AWS inline network ACL rule action=unknown; direction=egress; protocol=tcp. NIP V-251368 applicability, complete policy and effective traffic require review."),
+                (30, "aws_network_acl[unknown_collection].ingress", "AWS inline network ACL ingress rules are unresolved. NIP V-251368 applicability and effective policy require review."),
+                (36, "aws_network_acl[unknown_item].egress[0]", "AWS inline network ACL rule action=unknown; direction=egress; protocol=unknown. NIP V-251368 applicability, complete policy and effective traffic require review."),
+            ],
             "dynamic.tf": [
                 (1, "aws_network_acl_rule[dynamic_action]", "AWS network ACL rule action=unknown; direction=inbound; protocol=unknown. NIP V-251368 applicability, complete policy and effective traffic require review.")
             ],
@@ -320,6 +336,19 @@ def verify_case(technology, query_dir, case):
         and entry["line"] in positive
         for entry in expected_positive
     ), (expected_positive, positive)
+    if query_dir == "aws/nip_network_acl_allow_review" and technology == "terraform":
+        inline_expected = json.loads(
+            expected_file.with_name("inline_positive_expected_result.json").read_text()
+        )
+        assert sorted(entry["line"] for entry in inline_expected) == sorted(
+            item[0] for item in actual["inline_positive.tf"]
+        )
+        assert all(
+            entry["queryName"] == query["query_name"]
+            and entry["severity"] == "INFO"
+            and entry["fileName"] == "inline_positive.tf"
+            for entry in inline_expected
+        ), inline_expected
     print(
         f"NIP V-251368 {technology}/{query_dir}: "
         f"{report['files_parsed']} fixtures, {report['total_counter']} findings"
