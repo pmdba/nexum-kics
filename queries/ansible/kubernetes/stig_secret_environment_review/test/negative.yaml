@@ -1,0 +1,38 @@
+- name: Plain environment literal is not a Secret reference
+  hosts: localhost
+  tasks:
+    - name: Ordinary environment variable
+      k8s:
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: ordinary-pod
+          spec:
+            containers:
+              - name: app
+                image: example.invalid/app
+                env:
+                  - name: LOG_LEVEL
+                    value: info
+    - name: External manifest source is not inline content
+      kubernetes.core.k8s:
+        src: manifests/external-pod.yaml
+    - name: Absent Pod does not declare an active task
+      kubernetes.core.k8s:
+        state: absent
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: absent-pod
+          spec:
+            containers:
+              - name: app
+                image: example.invalid/app
+                env:
+                  - name: PASSWORD
+                    valueFrom:
+                      secretKeyRef:
+                        name: secret
+                        key: password

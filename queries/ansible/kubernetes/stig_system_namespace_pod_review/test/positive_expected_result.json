@@ -1,0 +1,3 @@
+[
+  {"queryName":"Kubernetes STIG V-242417 System Namespace Pod Review","severity":"INFO","line":11,"fileName":"positive.yaml"}
+]

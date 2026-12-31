@@ -21,12 +21,13 @@ jobs:
         run: |
           python3 tests/test_network_policy_inventory.py
           python3 tests/test_rhel9_inventory.py
+          python3 tests/test_kubernetes_stig_inventory.py
       - name: Run isolated query fixtures
         run: |
           set -e
           for test in tests/test_*.py; do
             case "$test" in
-              tests/test_custom_query_tree.py|tests/test_network_policy_inventory.py|tests/test_rhel9_inventory.py)
+              tests/test_custom_query_tree.py|tests/test_network_policy_inventory.py|tests/test_rhel9_inventory.py|tests/test_kubernetes_stig_inventory.py)
                 continue
                 ;;
             esac

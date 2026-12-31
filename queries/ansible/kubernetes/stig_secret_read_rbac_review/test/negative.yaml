@@ -1,0 +1,27 @@
+- name: Unrelated Role rule
+  hosts: localhost
+  tasks:
+    - name: Pod read role
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: rbac.authorization.k8s.io/v1
+          kind: Role
+          metadata:
+            name: pod-reader
+            namespace: application
+          rules:
+            - apiGroups: [""]
+              resources: [pods]
+              verbs: [get]
+    - name: Absent secret reader role
+      k8s:
+        state: absent
+        definition:
+          apiVersion: rbac.authorization.k8s.io/v1
+          kind: Role
+          metadata:
+            name: removed-reader
+          rules:
+            - apiGroups: [""]
+              resources: [secrets]
+              verbs: [get]

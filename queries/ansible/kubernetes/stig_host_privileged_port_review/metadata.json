@@ -1,0 +1,13 @@
+{
+  "id": "6a292414-2b9c-4810-8d70-242414000002",
+  "queryName": "Kubernetes STIG V-242414 Host Port Review",
+  "severity": "INFO",
+  "category": "Configuration",
+  "descriptionText": "Review declared hostPort values below 1024 under V-242414. User-Pod applicability, scheduling, runtime binding, and compliance are not established.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "24241402",
+  "cloudProvider": "kubernetes",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

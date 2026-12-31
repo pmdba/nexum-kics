@@ -64,12 +64,20 @@ reconciled, and pinned mirror provenance where mirrors were needed:
 | Network Infrastructure Policy STIG | V10R7, Benchmark date 2024-10-24 | 67 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Network_Infrastructure_Policy_V10R7_STIG.zip) | [Pinned XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/2cc594781a66d762afd599fc031adc770feadad0/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml), byte-identical to official |
 | Network Device Management Security Requirements Guide | V5R5, Benchmark date 2026-07-01 | 99 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip) | XCCDF embedded in the official archive; SHA-256 recorded in [`source-manifest.json`](source-manifest.json) |
 | Red Hat Enterprise Linux 9 STIG | V2R10, Benchmark date 2026-09-30 | 445 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) | [XCCDF mirror](https://github.com/zcook44/checkmate/blob/main/benchmarks/U_RHEL_9_STIG_V2R10_Manual-xccdf.xml) |
-| Kubernetes STIG | V2R6, Benchmark date 2026-04-01 | 92 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Kubernetes_STIG_V2R6_Manual-xccdf.xml) |
+| Kubernetes STIG | V2R6, Release 6, Benchmark date 2026-04-01 | 92 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | Embedded XCCDF; archive and XCCDF SHA-256 recorded in [`source-manifest.json`](source-manifest.json) |
 | Database Security Requirements Guide | V4R6, Benchmark date 2026-09-30 | 142 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Database_SRG_V4R6_Manual-xccdf.xml) |
 
 The release date in the CSV is the XCCDF status date or benchmark plain-text
 release field. Official archive reconciliation is recorded per guide in the
 source manifest and guide coverage documents.
+
+The Kubernetes V2R6 archive was retrieved and reconciled on 2026-12-31.
+All 92 controls, versions, severities and titles are transcribed from the
+official embedded XCCDF; the dedicated
+[Kubernetes source inventory](kubernetes-stig-inventory.csv) includes full
+descriptions, check/fix text and XCCDF rule locations. See the
+[Kubernetes coverage assessment](kubernetes-stig-coverage.md) and
+[Terraform/Ansible representation matrix](kubernetes-stig-mapping.csv).
 
 ## CSV fields
 

@@ -17,6 +17,11 @@ per-control implementation assessment are documented in
 [RHEL 9 coverage](docs/rhel-9-stig-coverage.md), with the
 [complete source inventory](docs/rhel-9-stig-inventory.csv) and
 [control-to-representation ledger](docs/rhel-9-stig-mapping.csv).
+The official Kubernetes STIG V2R6 source inventory and per-control
+Terraform/Ansible coverage assessment are documented in
+[Kubernetes coverage](docs/kubernetes-stig-coverage.md), with the
+[complete inventory](docs/kubernetes-stig-inventory.csv) and
+[representation matrix](docs/kubernetes-stig-mapping.csv).
 
 Validate the Network Infrastructure Policy inventory with
 `python3 tests/test_network_policy_inventory.py`.
@@ -28,6 +33,11 @@ official archive. Run the RHEL 9 guarded service/Bluetooth fixtures with
 declaration fixtures with
 `python3 tests/test_rhel9_package_declaration_review.py`.
 Pass `--official-archive <zip>` to reconcile it against a downloaded official archive.
+Validate the Kubernetes STIG V2R6 inventory and mapping with
+`python3 tests/test_kubernetes_stig_inventory.py`; optionally pass
+`--official-archive <zip>` to reconcile all 92 rules against the official XCCDF.
+Run its isolated Terraform and Ansible KICS fixtures with
+`python3 tests/test_kubernetes_stig.py`.
 Run complete Terraform and Ansible custom-query-tree scans with
 `python3 tests/test_custom_query_tree.py`; pass `--output-dir reports` to retain
 JSON reports for publication.

@@ -1,0 +1,7 @@
+[
+  {"queryName":"Kubernetes STIG V-242414 Host Port Review","severity":"INFO","line":6,"fileName":"positive.tf"},
+  {"queryName":"Kubernetes STIG V-242414 Host Port Review","severity":"INFO","line":21,"fileName":"positive.tf"},
+  {"queryName":"Kubernetes STIG V-242414 Host Port Review","severity":"INFO","line":6,"fileName":"unknown.tf"},
+  {"queryName":"Kubernetes STIG V-242414 Host Port Review","severity":"INFO","line":6,"fileName":"null.tf"},
+  {"queryName":"Kubernetes STIG V-242414 Host Port Review","severity":"INFO","line":10,"fileName":"dynamic.tf"}
+]

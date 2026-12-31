@@ -1,0 +1,46 @@
+- name: Secret name is unresolved
+  hosts: localhost
+  tasks:
+    - name: Secret reference uses a template
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: templated-secret
+          spec:
+            containers:
+              - name: app
+                image: example.invalid/app
+                env:
+                  - name: PASSWORD
+                    valueFrom:
+                      secretKeyRef:
+                        name: "{{ secret_name }}"
+                        key: password
+    - name: Environment collection is templated
+      k8s:
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: unresolved-env
+          spec:
+            containers:
+              - name: app
+                image: example.invalid/app
+                env: "{{ unresolved_environment }}"
+    - name: valueFrom reference is templated
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: unresolved-value-from
+          spec:
+            containers:
+              - name: app
+                image: example.invalid/app
+                env:
+                  - name: PASSWORD
+                    valueFrom: "{{ unresolved_reference }}"

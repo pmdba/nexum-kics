@@ -1,0 +1,6 @@
+[
+  {"queryName":"Kubernetes STIG V-274884 Secret Read RBAC Review","severity":"INFO","line":13,"fileName":"positive.yaml"},
+  {"queryName":"Kubernetes STIG V-274884 Secret Read RBAC Review","severity":"INFO","line":24,"fileName":"positive.yaml"},
+  {"queryName":"Kubernetes STIG V-274884 Secret Read RBAC Review","severity":"INFO","line":11,"fileName":"unknown.yaml"},
+  {"queryName":"Kubernetes STIG V-274884 Secret Read RBAC Review","severity":"INFO","line":20,"fileName":"unknown.yaml"}
+]

@@ -1,0 +1,26 @@
+- name: Review Secret read access rules
+  hosts: localhost
+  tasks:
+    - name: Role grants Secret read
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: rbac.authorization.k8s.io/v1
+          kind: Role
+          metadata:
+            name: secret-reader
+            namespace: application
+          rules:
+            - apiGroups: [""]
+              resources: [secrets]
+              verbs: [get, list]
+    - name: ClusterRole wildcard grant
+      k8s:
+        resource_definition:
+          apiVersion: rbac.authorization.k8s.io/v1
+          kind: ClusterRole
+          metadata:
+            name: wildcard-reader
+          rules:
+            - apiGroups: ["*"]
+              resources: ["*"]
+              verbs: ["*"]

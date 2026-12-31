@@ -1,0 +1,26 @@
+- name: Review missing namespace values
+  hosts: localhost
+  tasks:
+    - name: Missing namespace is unknown
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: v1
+          kind: ConfigMap
+          metadata:
+            name: missing-namespace
+    - name: Module-level namespace is declared
+      k8s:
+        namespace: kube-node-lease
+        resource_definition:
+          apiVersion: v1
+          kind: Service
+          metadata:
+            name: example-service
+    - name: Null namespace is unknown
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: v1
+          kind: Secret
+          metadata:
+            name: null-namespace
+            namespace: null

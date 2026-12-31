@@ -1,0 +1,13 @@
+{
+  "id": "6a292437-2b9c-4810-8d70-242437000001",
+  "queryName": "Kubernetes STIG V-242437 Legacy Pod Security Policy Review",
+  "severity": "INFO",
+  "category": "Configuration",
+  "descriptionText": "Review legacy PodSecurityPolicy declarations under V-242437. Cluster version, API availability, admission enforcement, and compliance are not established.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip",
+  "platform": "Terraform",
+  "descriptionID": "24243701",
+  "cloudProvider": "kubernetes",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,4 @@
+[
+  {"queryName":"Kubernetes STIG V-242414 Host Port Review","severity":"INFO","line":6,"fileName":"positive.yaml"},
+  {"queryName":"Kubernetes STIG V-242414 Host Port Review","severity":"INFO","line":22,"fileName":"unknown.yaml"}
+]

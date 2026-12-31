@@ -1,0 +1,19 @@
+- name: Review inline Kubernetes namespace declarations
+  hosts: localhost
+  tasks:
+    - name: Pod in default namespace
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: default-pod
+            namespace: default
+    - name: Pod in kube-public
+      k8s:
+        resource_definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: public-pod
+            namespace: kube-public

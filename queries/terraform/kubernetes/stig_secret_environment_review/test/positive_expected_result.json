@@ -1,0 +1,7 @@
+[
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":2,"fileName":"positive.tf"},
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":29,"fileName":"positive.tf"},
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":2,"fileName":"positive.tf"},
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":2,"fileName":"unknown.tf"},
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":25,"fileName":"unknown.tf"}
+]

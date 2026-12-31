@@ -119,13 +119,14 @@ from test_rhel9_kernel_module_disable_review import (
     EXPECTED as RHEL9_KERNEL_MODULE_EXPECTED,
     QUERY_ID as RHEL9_KERNEL_MODULE_QUERY_ID,
 )
+from test_kubernetes_stig import EXPECTED as KUBERNETES_STIG_EXPECTED
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = (
     "checkmarx/kics@sha256:"
     "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
 )
-TREE_COUNTS = {"Terraform": (321, 42), "Ansible": (193, 40)}
+TREE_COUNTS = {"Terraform": (340, 48), "Ansible": (211, 46)}
 NDM_QUERY_EXPECTED = {
     "Terraform": {
         NDM_T_ID: NDM_EXPECTED["terraform"],
@@ -277,6 +278,11 @@ def scan(platform, output_dir):
     ), report
     query_ids = [query["query_id"] for query in report["queries"]]
     assert len(query_ids) == len(set(query_ids)), query_ids
+    expected_kubernetes_ids = set(KUBERNETES_STIG_EXPECTED[platform])
+    assert expected_kubernetes_ids.issubset(query_ids), (
+        platform,
+        expected_kubernetes_ids - set(query_ids),
+    )
     assert NIP_QUERY_IDS[platform].issubset(query_ids), (
         platform,
         NIP_QUERY_IDS[platform] - set(query_ids),
@@ -333,6 +339,30 @@ def scan(platform, output_dir):
         platform,
         set(RHEL9_KERNEL_MODULE_QUERY_EXPECTED[platform]) - set(query_ids),
     )
+    for query_id, expected in KUBERNETES_STIG_EXPECTED[platform].items():
+        query = next(query for query in report["queries"] if query["query_id"] == query_id)
+        query_path = next(
+            path.parent
+            for path in (ROOT / "queries" / platform.lower() / "kubernetes").glob(
+                "*/metadata.json"
+            )
+            if json.loads(path.read_text())["id"] == query_id
+        )
+        test_marker = (
+            f"/{platform.lower()}/kubernetes/{query_path.name}/test/"
+        )
+        actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in query["files"]
+            if test_marker in item["file_name"].replace("\\", "/")
+        ]
+        assert query["severity"] == "INFO"
+        assert sorted(actual) == sorted(expected), (query_id, actual, expected)
     if platform == "Terraform":
         query = next(query for query in report["queries"] if query["query_id"] == DPI_QUERY_ID)
         actual = [

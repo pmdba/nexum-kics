@@ -1,5 +1,31 @@
 # Implementation plan
 
+## Kubernetes STIG V2R6
+
+The official archive and its embedded XCCDF were retrieved on 2026-12-31 and
+verified; hashes, status date, release label, and all 92 full rule records are
+in [`source-manifest.json`](source-manifest.json) and
+[`kubernetes-stig-inventory.csv`](kubernetes-stig-inventory.csv). The
+initial per-control provider/module matrix is
+[`kubernetes-stig-mapping.csv`](kubernetes-stig-mapping.csv).
+
+Before implementation, the pinned Linux/AMD64 KICS v2.2.3 image was inspected
+and tested. The current stable schemas assessed are HashiCorp Kubernetes
+provider 3.6.0 and `kubernetes.core` 6.6.0. KICS parsed Terraform typed Pod
+and dynamic `kubernetes_manifest` inputs separately from Ansible's inline
+`kubernetes.core.k8s` task definition; it does not make an external source or
+template equivalent to inline parsed manifest data. The six initial
+partially-checkable candidates and their requirements, expected predicates,
+unknown handling, and unobservable state are detailed in
+[`Kubernetes coverage`](kubernetes-stig-coverage.md).
+
+Implementation proceeds only for source-backed, parser-verified
+representations. Existing KICS checks are reused only when the predicate
+matches; findings remain review signals where applicability, authorization,
+bindings, or runtime behavior cannot be established. The mapping must be
+updated after each batch, and it must retain explicit unresolved provider,
+Ansible host-module, and cloud-managed-cluster representation gaps.
+
 ## Red Hat Enterprise Linux 9 STIG V2R10
 
 The official Cyber Exchange archive
@@ -564,53 +590,15 @@ an entire control is enforced in metadata.
 The GCP, Azure, AWS and OCI queries use this layout. Their custom discovery and fixtures
 are exercised with the pinned image by the test scripts above.
 
-## Candidate A1 — Ansible kube-proxy file mode
+## Superseded Kubernetes candidate A1 — kube-proxy file mode
 
-**Status: design candidate only, not verified or ready to implement.** Trace:
-[Kubernetes V-242447, V2R6](https://www.stigviewer.com/stigs/kubernetes/2026-02-12/finding/V-242447).
-Its full requirement and applicability must be verified against the complete
-guide. No other control is claimed by this candidate.
-
-* Target only `ansible.builtin.file` (and short alias `file` if confirmed by
-  fixtures), `path`/documented aliases, `state`, and `mode`, for
-  [ansible-core 2.18.0](https://github.com/ansible/ansible/blob/v2.18.0/lib/ansible/modules/file.py).
-  Its [mode documentation](https://github.com/ansible/ansible/blob/v2.18.0/lib/ansible/plugins/doc_fragments/files.py)
-  says omitted mode preserves an existing object's mode or uses umask for a new
-  object. This is not evidence that the actual running kube-proxy uses that
-  path. Terraform has no proposed equivalent: no resource/property or provider
-  version has been validated for managing this host file.
-* Selection requires an explicitly supplied, literal kube-proxy kubeconfig
-  path whose relationship to `--kubeconfig` is independently established.
-  Never guess a fixed path or infer identity from a task name; do not flag
-  unrelated `file` tasks. If a trustworthy scope mechanism cannot be
-  implemented and tested without creating misleading results, defer A1.
-* For a selected task with a supported literal, quoted octal mode, a mode
-  granting permissions outside `0644` is a candidate violation; a mode with
-  no extra permission bits is a negative case. Check special bits separately;
-  confirm the guide's interpretation of “more restrictive” before coding.
-  `state: absent`, links, directories, task sequencing, and later overrides
-  require explicit design; do not misclassify removal or a link as an ordinary
-  managed file.
-* Missing `mode` is **unknown**, not automatically a violation or compliant:
-  the effective value depends on pre-existing state or umask. Templated,
-  symbolic, numeric/YAML-coerced, malformed, or otherwise unsupported modes,
-  and unresolved path, state or task condition, are **unknown**. An unknown
-  must be surfaced separately as review-needed, not silently counted as a
-  pass or presented as a definite violation. If the KICS reporting mechanism
-  cannot represent this reliably without flagging unrelated resources, defer
-  the check and record the coverage gap.
-* Proposed fixtures: selected literal path with `mode: '0666'` (positive),
-  `mode: '0644'` and `mode: '0600'` (negative), extra special bits, missing
-  mode, template expression, symbolic mode, numeric input, unknown path or
-  state, absent state, link, unrelated path/module, and conflicting tasks.
-  Assert report category, exact count, file, and line for each case. The
-  unknown cases need separate expected review results or an explicit
-  externally reported coverage limitation, never a success-shaped fallback.
-  Include playbook and task-file input forms and the supported alias forms.
-
-Even a negative fixture means only that this task declares a bounded mode.
-It does not prove the target exists, is selected by the running process, is
-the effective file after all tasks, or has approved runtime permissions.
+The earlier exploratory V-242447 kube-proxy file-mode candidate is superseded
+by the complete V2R6 source inventory and per-control assessment in
+[`kubernetes-stig-coverage.md`](kubernetes-stig-coverage.md). No verified
+Terraform or Ansible representation tying an automation task to the running
+kube-proxy configuration was established, so this candidate is not
+implemented. Its old STIGViewer citation and proposed mode predicate are not
+authoritative source or coverage claims.
 
 ## Incremental delivery
 
@@ -628,10 +616,8 @@ the effective file after all tasks, or has approved runtime permissions.
    fabricating resource mappings. Verify source controls and API semantics for
    each candidate.
 3. Validate image pin and custom discovery using a minimal isolated probe.
-   Decide whether A1's explicit path selection and unknown reporting are
-   feasible. If so, implement A1 with its positive, negative and edge fixtures;
-   otherwise record why it is deferred. Check bundled queries first and
-   explain any overlap, without suppressing results.
+   Check bundled queries first and explain any semantic mismatch without
+   suppressing or merging results.
 4. Add one narrowly scoped, verified Terraform predicate and one genuinely
    supported Ansible predicate at a time, independently mapped to controls.
    Require exact provider/module version evidence, defaults, expression
@@ -687,6 +673,3 @@ stricter fixture suite independently fails on mismatched expectations.
   approved values, and runtime evidence without implying static compliance?
 * How should unknowns and unsupported constructs be surfaced in KICS reports
   and coverage summaries while keeping them distinct from violations?
-* For A1, can the selected kube-proxy path be safely associated with the
-  running process, and what interpretation of `0644 or more restrictive`
-  and special bits is approved?
