@@ -11,6 +11,9 @@
           - name: drop
             action: DROP
             condition: {}
+          - name: reject
+            action: REJECT
+            condition: {}
     - name: Deleted policy
       oci_network_firewall_policy:
         state: absent

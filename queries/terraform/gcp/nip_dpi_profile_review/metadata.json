@@ -1,0 +1,13 @@
+{
+  "id": "40326601-4aab-4830-88fe-277248f7525c",
+  "queryName": "Google NIP Application Layer Profile Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared Google Cloud application-layer security profiles and unresolved profile types for NIP V-251367. A profile alone does not establish DPI capability, perimeter scope, inspected traffic, deployment, or compliance.",
+  "descriptionUrl": "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/network_security_security_profile.html.markdown",
+  "platform": "Terraform",
+  "descriptionID": "1803d485",
+  "cloudProvider": "gcp",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

@@ -25,7 +25,7 @@ CxPolicy[result] {
 		"searchLine": common_lib.build_search_line(array.concat(["playbooks"], array.concat(path, [module, "security_rules", index])), []),
 		"issueType": "IncorrectValue",
 		"keyExpectedValue": "Review declared intrusion inspection coverage",
-		"keyActualValue": sprintf("OCI Network Firewall rule action=%s; inspection=%s; task state=%s. NIP V-251338 applicability, monitored traffic and effective deployment require review.", [action, inspection_status(rule, action), state_status(config)]),
+		"keyActualValue": sprintf("OCI Network Firewall rule action=%s; inspection=%s; task state=%s. NIP V-251338 and V-251367 applicability, DPI capability, monitored traffic and effective deployment require review.", [action, inspection_status(rule, action), state_status(config)]),
 	}
 }
 
@@ -47,7 +47,7 @@ CxPolicy[result] {
 		"searchLine": common_lib.build_search_line(array.concat(["playbooks"], array.concat(path, [module, "security_rules"])), []),
 		"issueType": "IncorrectValue",
 		"keyExpectedValue": "Review declared intrusion inspection coverage",
-		"keyActualValue": sprintf("OCI Network Firewall security rules are unresolved; task state=%s. NIP V-251338 applicability, monitored traffic and effective deployment require review.", [state_status(config)]),
+		"keyActualValue": sprintf("OCI Network Firewall security rules are unresolved; task state=%s. NIP V-251338 and V-251367 applicability, DPI capability, monitored traffic and effective deployment require review.", [state_status(config)]),
 	}
 }
 

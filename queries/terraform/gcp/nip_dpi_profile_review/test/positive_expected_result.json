@@ -1,0 +1,20 @@
+[
+  {
+    "queryName": "Google NIP Application Layer Profile Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Google NIP Application Layer Profile Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Google NIP Application Layer Profile Review",
+    "severity": "INFO",
+    "line": 11,
+    "fileName": "positive.tf"
+  }
+]

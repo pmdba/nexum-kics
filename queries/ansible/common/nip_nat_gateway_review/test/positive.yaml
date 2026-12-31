@@ -1,0 +1,26 @@
+---
+- name: Declared NAT gateways
+  hosts: localhost
+  tasks:
+    - name: AWS NAT
+      amazon.aws.ec2_vpc_nat_gateway:
+        subnet_id: subnet
+    - name: Azure NAT
+      azure.azcollection.azure_rm_natgateway:
+        name: nat
+        resource_group: group
+        state: present
+    - name: OCI NAT
+      oracle.oci.oci_network_nat_gateway:
+        compartment_id: compartment
+        vcn_id: vcn
+    - name: AWS short alias
+      ec2_vpc_nat_gateway:
+        subnet_id: subnet
+    - name: Azure short alias
+      azure_rm_natgateway:
+        name: nat
+        resource_group: group
+    - name: OCI short alias
+      oci_network_nat_gateway:
+        vcn_id: vcn

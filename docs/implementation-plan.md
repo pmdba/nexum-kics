@@ -3,8 +3,8 @@
 ## Network Infrastructure Policy STIG assessment
 
 The Network Infrastructure Policy STIG V10R7 inventory has been reconciled
-against all 67 rules in the pinned public XCCDF mirror. The official archive
-could not be obtained, so the inventory remains provisional. Source details,
+against all 67 rules in the official archive and the byte-identical pinned
+public XCCDF mirror. Source details,
 per-control classifications, Terraform/Ansible representation gaps,
 parser/tooling evidence, and exact resumption steps are in the
 [coverage assessment](network-infrastructure-policy-coverage.md) and
@@ -26,13 +26,13 @@ isolated and full-tree runs, including result counters, query IDs, findings,
 search keys, file/line attribution, and execution/parse errors.
 `.github/workflows/kics-review.yml` runs the inventory check and isolated
 fixture suites, performs complete Terraform/Ansible custom-tree scans, and
-publishes JSON reports as workflow artifacts. Official archive reconciliation
-and comprehensive representation enumeration remain incomplete.
+publishes JSON reports as workflow artifacts. Comprehensive representation
+enumeration remains incomplete.
 
 The [inventory](control-inventory.md) enumerates 854 controls from public copies of
-the named Manual XCCDF files, but the official Cyber Exchange archive downloads
-could not be fetched in this environment. Reconcile every release and every
-control against the official zips before implementation. Do not create a
+the named Manual XCCDF files. Only the Network Infrastructure Policy archive
+has been reconciled in this batch. Reconcile the other guides against their
+official zips before treating their source inventories as verified. Do not create a
 compliance claim from an IaC finding or from a clean scan.
 
 ## Cloud guide batch status
@@ -58,9 +58,9 @@ The control IDs, source checks and individual blockers are in the
 
 ## Network Infrastructure Policy query batch
 
-The per-control mapping remains provisional because the official STIG zip and
-current Cyber Exchange catalog were not obtainable. Three control mappings
-were promoted after versioned source and KICS parser verification:
+The V10R7 source is reconciled, while representation coverage remains
+partial. Control mappings promoted after versioned source and KICS parser
+verification include:
 
 * V-251338 reviews OCI Network Firewall Policy `INSPECT` rule action and
   intrusion detection/prevention type in Terraform and Ansible; unknown rule
@@ -69,6 +69,12 @@ were promoted after versioned source and KICS parser verification:
 * V-251358 reuses four Terraform and four Ansible default-Internet-route
   queries. They identify declared external route targets for review, not
   perimeter bypass.
+* V-251360 reviews NAT gateway declarations across four Terraform providers
+  and AWS, Azure and OCI Ansible modules. It cannot identify SIPRNet scope,
+  exceptions, private address space, or effective deployment.
+* V-251367 reviews OCI inspection settings and Google Cloud application-layer
+  security profile types. These are review signals, not proof of a DPI
+  solution or perimeter coverage.
 * V-251368 has 17 purpose-specific query variants for AWS security groups and
   standalone NACL rules, Azure NSG and Firewall Policy rules, Google VPC and
   Network Firewall Policy rules, and OCI NSG/security-list rules across
@@ -94,8 +100,8 @@ query-execution failures. The new isolated OCI inspection suites pass with
 
 Known representation gaps include other unassessed AWS NACL representations,
 Google and AWS Ansible Network Firewall modules, and candidates for the remaining
-partially checkable controls. Official archive reconciliation and full
-representation enumeration remain incomplete. See the [NIP coverage
+partially checkable controls. Full representation enumeration remains incomplete.
+See the [NIP coverage
 assessment](network-infrastructure-policy-coverage.md) and
 [mapping register](network-policy-mapping.csv).
 

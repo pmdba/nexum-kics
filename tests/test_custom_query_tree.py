@@ -4,16 +4,33 @@
 import argparse
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+from test_nip_dpi_profile import EXPECTED as DPI_EXPECTED, QUERY_ID as DPI_QUERY_ID
+from test_nip_intrusion_inspection import (
+    A_EXPECTED as OCI_A_EXPECTED,
+    T_EXPECTED as OCI_T_EXPECTED,
+)
+from test_nip_nat_gateway import (
+    A_EXPECTED as NAT_A_EXPECTED,
+    A_ID as NAT_A_ID,
+    T_EXPECTED as NAT_T_EXPECTED,
+    T_ID as NAT_T_ID,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = (
     "checkmarx/kics@sha256:"
     "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
 )
+TREE_COUNTS = {"Terraform": (303, 35), "Ansible": (153, 22)}
 NIP_QUERY_IDS = {
     "Terraform": {
+        NAT_T_ID,
+        "40326601-4aab-4830-88fe-277248f7525c",
         "6af11c6b-1253-4edc-94f8-7853e1833a4d",
         "1da21873-21c7-40c8-8456-cde917425338",
         "a26c6294-4041-49a9-8c7d-2a779de17aec",
@@ -32,6 +49,7 @@ NIP_QUERY_IDS = {
         "495c33a7-6a13-4330-b55d-2b4576cc4a5b",
     },
     "Ansible": {
+        NAT_A_ID,
         "a7e625f5-4ea0-44a7-b734-296123755ed0",
         "21a6ad54-3e49-4e90-8ca7-83dd3194e4ce",
         "323e5c69-8642-4667-88ff-9a02a93f04fd",
@@ -83,10 +101,11 @@ def scan(platform, output_dir):
         )
 
     assert report["kics_version"] == "v2.2.3", report["kics_version"]
-    assert report["queries_total"] > 0, report
+    expected_files, expected_queries = TREE_COUNTS[platform]
+    assert report["queries_total"] == expected_queries, report
     assert report["queries_failed_to_execute"] == 0, report
     assert report["files_failed_to_scan"] == 0, report
-    assert report["files_parsed"] > 0, report
+    assert report["files_parsed"] == expected_files, report
     assert report["total_counter"] == sum(
         len(query["files"]) for query in report["queries"]
     ), report
@@ -96,6 +115,40 @@ def scan(platform, output_dir):
         platform,
         NIP_QUERY_IDS[platform] - set(query_ids),
     )
+    if platform == "Terraform":
+        query = next(query for query in report["queries"] if query["query_id"] == DPI_QUERY_ID)
+        actual = [
+            (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
+            for item in query["files"]
+            if "/gcp/nip_dpi_profile_review/test/" in item["file_name"].replace("\\", "/")
+        ]
+        assert query["severity"] == "INFO"
+        assert sorted(actual) == sorted(DPI_EXPECTED), actual
+    nat_id, expected = (
+        (NAT_T_ID, NAT_T_EXPECTED) if platform == "Terraform"
+        else (NAT_A_ID, NAT_A_EXPECTED)
+    )
+    query = next(query for query in report["queries"] if query["query_id"] == nat_id)
+    actual = [
+        (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
+        for item in query["files"]
+        if "/common/nip_nat_gateway_review/test/" in item["file_name"].replace("\\", "/")
+    ]
+    assert query["severity"] == "INFO"
+    assert sorted(actual) == sorted(expected), actual
+    oci_id, oci_expected = (
+        ("6af11c6b-1253-4edc-94f8-7853e1833a4d", OCI_T_EXPECTED)
+        if platform == "Terraform"
+        else ("a7e625f5-4ea0-44a7-b734-296123755ed0", OCI_A_EXPECTED)
+    )
+    query = next(query for query in report["queries"] if query["query_id"] == oci_id)
+    actual = [
+        (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
+        for item in query["files"]
+        if "/oci/nip_intrusion_inspection_review/test/" in item["file_name"].replace("\\", "/")
+    ]
+    assert query["severity"] == "INFO"
+    assert sorted(actual) == sorted(oci_expected), actual
     print(
         f"{platform}: {report['files_parsed']} files, "
         f"{report['queries_total']} custom queries, "

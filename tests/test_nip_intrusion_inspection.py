@@ -17,7 +17,7 @@ QUERY_DIR = "oci/nip_intrusion_inspection_review"
 T_RESOURCE = "oci_network_firewall_network_firewall_policy_security_rule"
 A_MODULE = "oracle.oci.oci_network_firewall_policy"
 A_SHORT = "oci_network_firewall_policy"
-SUFFIX = "NIP V-251338 applicability, monitored traffic and effective deployment require review."
+SUFFIX = "NIP V-251338 and V-251367 applicability, DPI capability, monitored traffic and effective deployment require review."
 
 
 def terraform_expected(filename, line, name, action, inspection):
@@ -86,7 +86,7 @@ def main():
             {"queryName": query["query_name"], "severity": "INFO", "line": line, "fileName": filename}
             for filename, line, _, _ in expected if filename.startswith("positive.")
         ]
-        print(f"NIP V-251338 {technology}: {report['files_parsed']} fixtures, {report['total_counter']} findings")
+        print(f"NIP V-251338/V-251367 {technology}: {report['files_parsed']} fixtures, {report['total_counter']} findings")
 
 
 if __name__ == "__main__":

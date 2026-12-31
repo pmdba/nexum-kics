@@ -15,3 +15,10 @@ resource "oci_network_firewall_network_firewall_policy_security_rule" "allow" {
 resource "oci_network_firewall_network_firewall_policy" "unrelated" {
   compartment_id = "compartment"
 }
+
+resource "oci_network_firewall_network_firewall_policy_security_rule" "reject" {
+  action = "REJECT"
+  name = "reject"
+  network_firewall_policy_id = "policy"
+  condition {}
+}

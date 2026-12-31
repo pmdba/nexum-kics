@@ -1,0 +1,13 @@
+{
+  "id": "a8049a69-5a56-41cb-be3a-6e44443c297b",
+  "queryName": "NIP NAT Gateway Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared cloud NAT gateway resources for NIP V-251360. A declaration does not establish SIPRNet applicability, approved exceptions, effective deployment, or compliance.",
+  "descriptionUrl": "https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/nat_gateway.html.markdown",
+  "platform": "Terraform",
+  "descriptionID": "8774886b",
+  "cloudProvider": "common",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

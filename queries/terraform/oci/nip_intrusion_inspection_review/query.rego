@@ -15,7 +15,7 @@ CxPolicy[result] {
 		"searchLine": common_lib.build_search_line(["resource", "oci_network_firewall_network_firewall_policy_security_rule", name], []),
 		"issueType": "IncorrectValue",
 		"keyExpectedValue": "Review declared intrusion inspection coverage",
-		"keyActualValue": sprintf("OCI Network Firewall rule action=%s; inspection=%s. NIP V-251338 applicability, monitored traffic and effective deployment require review.", [action, inspection_status(rule, action)]),
+		"keyActualValue": sprintf("OCI Network Firewall rule action=%s; inspection=%s. NIP V-251338 and V-251367 applicability, DPI capability, monitored traffic and effective deployment require review.", [action, inspection_status(rule, action)]),
 	}
 }
 

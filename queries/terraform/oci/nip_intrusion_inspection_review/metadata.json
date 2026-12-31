@@ -3,7 +3,7 @@
   "queryName": "OCI NIP Intrusion Inspection Rule Review",
   "severity": "INFO",
   "category": "Observability",
-  "descriptionText": "Review declared OCI Network Firewall intrusion inspection rules and unresolved rule actions for NIP V-251338. This signal does not establish enclave scope, monitored traffic, effective deployment, or compliance.",
+  "descriptionText": "Review declared OCI Network Firewall intrusion inspection rules and unresolved rule actions for NIP V-251338 and V-251367. This signal does not establish DPI capability, enclave scope, monitored traffic, effective deployment, or compliance.",
   "descriptionUrl": "https://github.com/oracle/terraform-provider-oci/blob/v10.1.0/website/docs/r/network_firewall_network_firewall_policy_security_rule.html.markdown",
   "platform": "Terraform",
   "descriptionID": "d7d30d2a",

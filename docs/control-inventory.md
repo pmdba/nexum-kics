@@ -9,23 +9,20 @@ statically checkable entries: no Terraform resource/provider or Ansible
 module/property was verified from the source text for a complete static
 finding.
 
-**Source status:** The official Cyber Exchange download host
-(`dl.dod.cyber.mil` and `public.cyber.mil`) could not be resolved or fetched
-from this environment. Previously recorded archive targets should not be
-treated as verified; the Network Infrastructure Policy archive URL is unknown.
-The control rows were enumerated
-from public copies of the named Manual XCCDF files. These copies are not a
-byte-for-byte verification of the official zip archives and the official
-archive downloads remain unverified. No row should be promoted to complete
-coverage until the named archive has been downloaded and its XCCDF reconciled.
+**Source status:** The Network Infrastructure Policy archive has been
+retrieved and reconciled as described below. The other guides' official
+archives have not been reconciled here; their rows were enumerated from
+public XCCDF copies. Source verification does not establish complete
+implementation coverage for any guide.
 
 For the Network Infrastructure Policy STIG specifically, the enumerated copy
 is pinned to `CyberSecDef/Cyber.Trackr.Live` commit
 `2cc594781a66d762afd599fc031adc770feadad0` (XCCDF blob
 `0a539dcdf3da306f59ea1b68c070d59a9417af5f`), retrieved 2026-12-30. Its
-67 rule IDs, versions, severities, and full requirement titles were matched
-against the inventory. It remains provisional until reconciled against the
-official archive. See the [Network Infrastructure Policy coverage assessment](network-infrastructure-policy-coverage.md)
+67 rule IDs, versions, severities, titles, checks and fixes were matched
+against the [official V10R7 archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Network_Infrastructure_Policy_V10R7_STIG.zip)
+retrieved 2026-12-30. Its XCCDF is byte-identical to the pinned mirror.
+See the [Network Infrastructure Policy coverage assessment](network-infrastructure-policy-coverage.md)
 and [per-control mapping register](network-policy-mapping.csv).
 
 The repository does not include the downloaded XML or zip. The source manifest
@@ -37,7 +34,7 @@ records each candidate official archive, source filename and mirror used:
 | Guide | Version/release | Enumerated controls | Official source target | XCCDF used for enumeration |
 |---|---|---:|---|---|
 | Cloud Computing Mission Owner Network Security Requirements Guide | V1R2, Benchmark date 2024-12-20 | 9 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml) |
-| Network Infrastructure Policy STIG | V10R7, Benchmark date 2024-10-24 | 67 | Exact archive URL unverified; [official catalog](https://www.cyber.mil/stigs/downloads) unavailable | [Pinned XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/2cc594781a66d762afd599fc031adc770feadad0/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml) |
+| Network Infrastructure Policy STIG | V10R7, Benchmark date 2024-10-24 | 67 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Network_Infrastructure_Policy_V10R7_STIG.zip) | [Pinned XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/2cc594781a66d762afd599fc031adc770feadad0/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml), byte-identical to official |
 | Network Device Management Security Requirements Guide | V5R5, Benchmark date 2026-07-01 | 99 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_NDM_SRG_V5R5_Manual-xccdf.xml) |
 | Red Hat Enterprise Linux 9 STIG | V2R10, Benchmark date 2026-09-30 | 445 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) | [XCCDF mirror](https://github.com/zcook44/checkmate/blob/main/benchmarks/U_RHEL_9_STIG_V2R10_Manual-xccdf.xml) |
 | Kubernetes STIG | V2R6, Benchmark date 2026-04-01 | 92 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Kubernetes_STIG_V2R6_Manual-xccdf.xml) |

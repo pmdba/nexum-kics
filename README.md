@@ -10,15 +10,23 @@ Policy STIG source assessment and per-control mapping register are
 mappings, versions, tests and limitations are documented in
 [Cloud query coverage](docs/cloud-query-coverage.md).
 
-Validate the provisional Network Infrastructure Policy inventory with
+Validate the Network Infrastructure Policy inventory with
 `python3 tests/test_network_policy_inventory.py`.
+Pass `--official-archive <zip>` to reconcile it against a downloaded official archive.
 Run complete Terraform and Ansible custom-query-tree scans with
 `python3 tests/test_custom_query_tree.py`; pass `--output-dir reports` to retain
 JSON reports for publication.
 
 Run the Network Infrastructure Policy STIG V-251368 fixtures with
 `python3 tests/test_nip_deny_default_review.py`, and the V-251338 fixtures with
-`python3 tests/test_nip_intrusion_inspection.py`.
+`python3 tests/test_nip_intrusion_inspection.py`. The OCI inspection fixtures
+also exercise an informational observation mapped separately to V-251367;
+they do not establish DPI capability or perimeter protection.
+Run the Google Cloud V-251367 profile fixtures with
+`python3 tests/test_nip_dpi_profile.py`.
+Run the V-251360 NAT declaration fixtures with
+`python3 tests/test_nip_nat_gateway.py`. These are review signals, not proof
+of SIPRNet applicability or an unauthorized deployment.
 
 Run their isolated KICS fixture tests with `python3 tests/test_firewall_logging.py`,
 `python3 tests/test_gcp_cloud_ids_alert_scope.py`,
