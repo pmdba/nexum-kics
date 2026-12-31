@@ -1,5 +1,133 @@
 # Implementation plan
 
+## Network Device Management SRG V5R5
+
+The official NDM V5R5 archive was retrieved and all 99 rule identifiers,
+versions, severities and titles were reconciled with the inventory. Archive
+and XCCDF hashes and the exact XCCDF status/release dates are recorded in
+[`source-manifest.json`](source-manifest.json) and the
+[NDM coverage assessment](network-device-management-coverage.md).
+
+The first representation batches map V-202017 and V-202020. V-202017 reviews
+Cisco IOS XE Terraform `iosxe_username.privilege` and Ansible
+`cisco.ios.ios_user` privilege/role declarations. V-202020 reviews
+`iosxe_banner.login_banner` and device-specific Ansible banner modules for
+IOS, EOS, Junos and VyOS. These are INFO review signals. Generic CLI command
+strings and templates are not parsed as device configuration; approved
+authorization, banner content, effective behavior, applicability and deployed
+state remain unobservable. V-202021's acknowledgment/session behavior is
+manual/runtime. A second source/schema batch implements informational
+declaration reviews for NTP controls V-202112, V-264307 and V-264308 plus
+remote-log controls V-202127 and V-213467. Versioned IOS XE/NX-OS Terraform
+resources and IOS/NX-OS/EOS Ansible resource modules are covered; approved
+cryptography, authoritative time, synchronization, audit contents, centrality,
+boundary applicability and effective delivery remain unobservable. Ten
+controls now have INFO review mappings; one is manual/runtime, four account
+lifecycle controls and V-202054/V-202055 have source/schema assessments
+without a verified query, and the other 82 controls remain unassessed.
+A third source/schema-backed batch implements
+V-202111 across structured SNMP user-authentication resources and modules for
+IOS XE, NX-OS, IOS, Arista EOS, Junos and VyOS. Algorithm declarations do not
+establish FIPS validation, crypto-module mode or effective SNMP access.
+A fourth source/schema batch implements V-202132 using an IOS XE Terraform
+login method-list property and NX-OS Ansible AAA server-host module. The
+declarations do not establish boundary-device classification or effective
+authentication. Resume from the NDM coverage document; do not
+treat guide enumeration completion or declaration findings as representation
+coverage or compliance.
+
+The source-backed V-202013–V-202016 assessment covers four separate Medium
+controls: automatic auditing of account creation
+(`SV-202013r960777_rule` / `SRG-APP-000026-NDM-000208`), account modification
+(`SV-202014r960780_rule` / `SRG-APP-000027-NDM-000209`), account disabling
+(`SV-202015r960783_rule` / `SRG-APP-000028-NDM-000210`), and account removal
+(`SV-202016r960786_rule` / `SRG-APP-000029-NDM-000211`). Their XCCDF
+locations and complete checks/fixes are recorded in the NDM coverage ledger.
+The reviewed IOS XE `iosxe_aaa_accounting` schema exposes generic accounting
+lists but no verified event selector for these distinct lifecycle actions;
+external authentication-server audit configuration and event evidence remain
+unobservable. No query is selected until a precise static property is
+verified.
+
+V-202019 now has an implemented Terraform INFO review query: rule
+`SV-202019r960840_rule` (revision `r960840`), SRG
+`SRG-APP-000065-NDM-000214`, Medium severity, XCCDF
+`U_NDM_SRG_V5R5_Manual-xccdf.xml#Rule[@id='SV-202019r960840_rule']`.
+Requirement: “The network device must be configured to enforce the limit of
+three consecutive invalid logon attempts, after which time it must block any
+login attempt for 15 minutes.” Classification is partially checkable:
+versioned IOS XE `iosxe_aaa.local_authentication_max_fail_attempts` exposes
+the numeric threshold, but not a lockout duration. Ansible IOS `ios_aaa`,
+`ios_aaa_accounting` and `ios_login` dedicated paths were not present in
+`cisco.ios v12.0.0`; generic CLI tasks do not provide structured evidence.
+The query reports only the threshold and explicitly leaves duration and
+effective lockout unknown. Its isolated KICS fixtures passed with 2 parsed
+Terraform files and 6 exact findings.
+
+V-202054, rule `SV-202054r984091_rule` (revision `r984091`), SRG
+`SRG-APP-000153-NDM-000249`, Medium severity, was assessed against
+`U_NDM_SRG_V5R5_Manual-xccdf.xml#Rule[@id='SV-202054r984091_rule']`.
+Requirement: “The network device must be configured to authenticate each
+administrator prior to authorizing privileges based on assignment of group or
+role.” The official check requires an individual authenticator before a
+“group authenticator”; the XCCDF discussion defines the latter as a shared
+account accessible by multiple uniquely identified individuals. Do not equate
+this to an AAA server group. IOS XE `iosxe_aaa_authentication` v1.3.0
+server-group method fields, IOS XE `iosxe_username`, and Ansible
+`cisco.ios.ios_user` v12.0.0 user declarations do not encode shared credential
+use or the required authentication sequence. The source/schema investigation
+therefore selected no query; additional device families remain unassessed and
+credential-sharing practice, demonstration and effective login behavior
+remain manual/runtime. Full check/fix text and versioned schema sources are
+recorded in the NDM coverage assessment.
+
+V-202055, rule `SV-202055r960993_rule` (revision `r960993`), SRG
+`SRG-APP-000156-NDM-000250`, Medium severity, was assessed against
+`U_NDM_SRG_V5R5_Manual-xccdf.xml#Rule[@id='SV-202055r960993_rule']`.
+Requirement: “The network device must implement replay-resistant
+authentication mechanisms for network access to privileged accounts.” The
+official discussion identifies nonces/challenges, TLS, time-synchronous and
+challenge-response one-time authenticators. The reviewed IOS XE v1.3.0 AAA
+method-list/local-user schemas and Ansible `cisco.ios.ios_user` v12.0.0 do not
+expose a replay-resistant mechanism property or establish authentication
+server use/session behavior. No query was selected; other provider/collection
+schemas remain unassessed, and effective authentication, operational
+demonstration and validated results remain manual/runtime.
+
+Resume the remaining control assessment at V-202057
+(`SV-202057r984092_rule`, “The network device must enforce a minimum
+15-character password length.”). Its source check/fix and candidate schemas
+have not yet been assessed in this continuation; the official archive and
+version/hash records above remain the source of truth.
+
+Control source/mapping record: V-202132, rule
+`SV-202132r1137887_rule` (revision `r1137887`), SRG
+`SRG-APP-000516-NDM-000336`, High severity, XCCDF
+`U_NDM_SRG_V5R5_Manual-xccdf.xml#Rule[@id='SV-202132r1137887_rule']`.
+Requirement: “The network device must be configured to use at least one
+authentication server for the purpose of authenticating users prior to
+granting administrative access. For boundary devices, two authentication
+servers are required.” Classification is partially checkable: the IOS XE
+`iosxe_aaa_authentication.logins[*].a1_group` declaration identifies a primary
+server-group reference; NX-OS `nxos_aaa_server_host.server_type/address`
+identifies declared server hosts. Neither establishes server-group membership,
+effective login use, device association, or boundary applicability. Full
+official check/fix and schema evidence are recorded in the NDM coverage ledger.
+
+The isolated V-202017 and V-202020 fixture tests passed (Terraform 3 files /
+6 and 5 findings; Ansible 3 files / 4 and 8 findings). The NTP fixtures passed
+(Terraform 3 / 6; Ansible 3 / 6) and remote-log fixtures passed
+(Terraform 3 / 7; Ansible 3 / 6). V-202111 isolated fixtures passed:
+Terraform 2 files / 7 findings and Ansible 2 files / 9 findings. V-202132
+isolated fixtures passed: Terraform 2 / 5 and Ansible 2 / 6. V-202019
+isolated fixtures passed: Terraform 2 / 6. Full custom-query-tree tests
+passed with zero parse or query failures: Terraform 321 files / 42 queries /
+520 findings; Ansible 169 files / 28 queries / 392
+findings. Exact expected
+findings, including unknown, dynamic, alias and unrelated cases, are checked
+in isolated and full-tree runs. Existing CI discovers the tests and publishes
+JSON reports.
+
 ## Network Infrastructure Policy STIG assessment
 
 The Network Infrastructure Policy STIG V10R7 inventory has been reconciled

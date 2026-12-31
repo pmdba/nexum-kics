@@ -1,0 +1,27 @@
+- name: SNMP unknown and loop cases
+  hosts: routers
+  tasks:
+    - name: IOS module without user settings
+      ios_snmp_server:
+        config: {}
+
+    - name: Templated NX-OS auth users
+      cisco.nxos.nxos_snmp_server:
+        config:
+          users:
+            auth: "{{ snmp_users }}"
+
+    - name: Null EOS user collection
+      eos_snmp_server:
+        config:
+          users: null
+
+    - name: Junos users use a task loop
+      junos_snmp_server:
+        config:
+          usm:
+            local_engine:
+              users:
+                - username: "{{ item.name }}"
+                  authentication_md5: "{{ item.key }}"
+      loop: "{{ snmp_users }}"

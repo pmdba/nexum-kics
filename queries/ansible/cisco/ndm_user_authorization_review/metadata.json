@@ -1,0 +1,13 @@
+{
+  "id": "3ccc7716-f0c0-4677-9378-ba5ef82719bc",
+  "queryName": "Cisco IOS NDM User Authorization Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review explicitly selected cisco.ios.ios_user privilege and role/view settings for NDM V-202017. This informational signal does not establish approved roles, command authorization, AAA delegation, device applicability, or deployed state.",
+  "descriptionUrl": "https://github.com/ansible-collections/cisco.ios/blob/v12.0.0/plugins/modules/ios_user.py",
+  "platform": "Ansible",
+  "descriptionID": "f014b5a5",
+  "cloudProvider": "network_device",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

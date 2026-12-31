@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "Cisco IOS NDM User Authorization Review",
+    "severity": "INFO",
+    "line": 2,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Cisco IOS NDM User Authorization Review",
+    "severity": "INFO",
+    "line": 7,
+    "fileName": "positive.yaml"
+  }
+]

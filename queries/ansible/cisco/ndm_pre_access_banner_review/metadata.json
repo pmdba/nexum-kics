@@ -1,0 +1,13 @@
+{
+  "id": "83aef5f9-94e2-4638-bc0a-b2a21b843c35",
+  "queryName": "Network Device NDM Pre-Access Banner Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review explicitly selected IOS, EOS, Junos, or VyOS pre-access banner module settings for NDM V-202020. This informational signal does not validate approved text, display behavior, device applicability, or deployed state.",
+  "descriptionUrl": "https://github.com/ansible-collections/cisco.ios/blob/v12.0.0/plugins/modules/ios_banner.py",
+  "platform": "Ansible",
+  "descriptionID": "f014b5a3",
+  "cloudProvider": "cisco",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

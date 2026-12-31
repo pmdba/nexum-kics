@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "Cisco NDM Remote Log Destinations Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Cisco NDM Remote Log Destinations Review",
+    "severity": "INFO",
+    "line": 11,
+    "fileName": "positive.tf"
+  }
+]

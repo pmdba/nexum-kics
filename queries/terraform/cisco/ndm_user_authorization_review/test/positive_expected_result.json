@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "Cisco IOS XE NDM User Authorization Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Cisco IOS XE NDM User Authorization Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.tf"
+  }
+]

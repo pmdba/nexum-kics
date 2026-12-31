@@ -3,17 +3,43 @@
 Assessment date: 2026-12-30.
 
 The machine-readable inventory is [`control-inventory.csv`](control-inventory.csv).
-It contains 854 enumerated controls from all six XCCDF documents: 681 classified
-as partially checkable and 173 as manual/runtime. The CSV does not contain
+It contains 854 enumerated controls from all six XCCDF documents: 680 classified
+as partially checkable and 174 as manual/runtime. The CSV does not contain
 statically checkable entries: no Terraform resource/provider or Ansible
 module/property was verified from the source text for a complete static
 finding.
 
-**Source status:** The Network Infrastructure Policy archive has been
-retrieved and reconciled as described below. The other guides' official
-archives have not been reconciled here; their rows were enumerated from
-public XCCDF copies. Source verification does not establish complete
-implementation coverage for any guide.
+**Source status:** The Network Infrastructure Policy and Network Device
+Management archives have been retrieved and reconciled as described below.
+The other guides' official archives have not been reconciled here; their rows
+were enumerated from public XCCDF copies. Source verification does not
+establish complete implementation coverage for any guide.
+
+For the Network Device Management Security Requirements Guide V5R5, the
+official archive URL was retrieved on 2026-12-30.
+Archive SHA-256 is
+`d6f4415ed5cb4d4c5e589b3e8060203f43742b490aa30be479c774c6ef292a92`;
+the embedded XCCDF SHA-256 is
+`b63793befe19ba4ede75f8ed2155c97942b96571339cb6faa2599c646995b3cb`.
+All 99 rule IDs, rule versions, severities and titles match the inventory.
+The XCCDF benchmark version is 5, with accepted status date 2026-05-23; the
+archive release label is Release 5, Benchmark Date 01 Jul 2026. See the
+[NDM coverage assessment](network-device-management-coverage.md).
+
+Current NDM mapping status: V-202017 and V-202020 have INFO declaration-review
+queries; V-202112, V-264307, V-264308, V-202127 and V-213467 now have
+versioned Terraform/Ansible declaration-review queries. V-202111 now has
+versioned Terraform/Ansible SNMP user-authentication declaration-review
+queries. V-202132 now has an IOS XE login method-list review and NX-OS AAA
+server-host review. V-202013 through V-202016 have source/schema assessments
+but no verified account-lifecycle event selector. V-202054 and V-202055 have separate source/schema assessments but no verified
+structured shared-account authentication sequence or replay-resistant
+mechanism property, respectively. V-202021 remains
+manual/runtime. V-202019 now has an IOS XE attempt-count review query;
+15-minute lockout duration and Ansible representations remain uncovered.
+The other 82 controls and additional vendor/module
+representations remain unassessed. The mapped signals do not
+establish compliance or effective device state.
 
 For the Network Infrastructure Policy STIG specifically, the enumerated copy
 is pinned to `CyberSecDef/Cyber.Trackr.Live` commit
@@ -26,7 +52,8 @@ See the [Network Infrastructure Policy coverage assessment](network-infrastructu
 and [per-control mapping register](network-policy-mapping.csv).
 
 The repository does not include the downloaded XML or zip. The source manifest
-records each candidate official archive, source filename and mirror used:
+records official archive URLs, embedded XCCDF filenames and hashes where
+reconciled, and pinned mirror provenance where mirrors were needed:
 [`source-manifest.json`](source-manifest.json).
 
 ## Guide summary
@@ -35,14 +62,14 @@ records each candidate official archive, source filename and mirror used:
 |---|---|---:|---|---|
 | Cloud Computing Mission Owner Network Security Requirements Guide | V1R2, Benchmark date 2024-12-20 | 9 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml) |
 | Network Infrastructure Policy STIG | V10R7, Benchmark date 2024-10-24 | 67 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Network_Infrastructure_Policy_V10R7_STIG.zip) | [Pinned XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/2cc594781a66d762afd599fc031adc770feadad0/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml), byte-identical to official |
-| Network Device Management Security Requirements Guide | V5R5, Benchmark date 2026-07-01 | 99 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_NDM_SRG_V5R5_Manual-xccdf.xml) |
+| Network Device Management Security Requirements Guide | V5R5, Benchmark date 2026-07-01 | 99 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip) | XCCDF embedded in the official archive; SHA-256 recorded in [`source-manifest.json`](source-manifest.json) |
 | Red Hat Enterprise Linux 9 STIG | V2R10, Benchmark date 2026-09-30 | 445 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) | [XCCDF mirror](https://github.com/zcook44/checkmate/blob/main/benchmarks/U_RHEL_9_STIG_V2R10_Manual-xccdf.xml) |
 | Kubernetes STIG | V2R6, Benchmark date 2026-04-01 | 92 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Kubernetes_STIG_V2R6_Manual-xccdf.xml) |
 | Database Security Requirements Guide | V4R6, Benchmark date 2026-09-30 | 142 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Database_SRG_V4R6_Manual-xccdf.xml) |
 
 The release date in the CSV is the XCCDF status date or benchmark plain-text
-release field. The mirror date and official archive status are not
-independently compared here.
+release field. Official archive reconciliation is recorded per guide in the
+source manifest and guide coverage documents.
 
 ## CSV fields
 
@@ -87,7 +114,7 @@ official zip before implementation.
 |---|---|---|---|
 | V-259863 | The Infrastructure as a Service (IaaS)/Platform as a Service (PaaS) must implement a security stack that restricts traffic flow inbound and outbound between the IaaS and the Boundary Cloud Access Point (BCAP) or Internal Cloud Access Point (ICAP) connection. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2.zip) | Partially checkable |
 | V-251338 | An Intrusion Detection and Prevention System (IDPS) must be deployed to monitor all unencrypted traffic entering and leaving the enclave. | [Pinned XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/2cc594781a66d762afd599fc031adc770feadad0/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml) | Partially checkable |
-| V-202074 | The network device must terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to fulfill documented and validated mission requirements. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip) | Manual/runtime |
+| V-202074 | The network device must terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to fulfill documented and validated mission requirements. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip) | Partially checkable; a vendor-specific timeout declaration may be observable, while mission exceptions and effective session termination remain manual/runtime. |
 | V-258039 | RHEL 9 Bluetooth must be disabled. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) | Partially checkable |
 | V-242421 | Kubernetes Controller Manager must have the SSL Certificate Authority set. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | Partially checkable |
 | V-242447 | The Kubernetes Kube Proxy kubeconfig must have file permissions set to 644 or more restrictive. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | Partially checkable |

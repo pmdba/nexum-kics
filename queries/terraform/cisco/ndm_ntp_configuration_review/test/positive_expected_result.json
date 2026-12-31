@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "Cisco NDM NTP Configuration Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Cisco NDM NTP Configuration Review",
+    "severity": "INFO",
+    "line": 18,
+    "fileName": "positive.tf"
+  }
+]

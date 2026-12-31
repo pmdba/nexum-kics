@@ -1,0 +1,15 @@
+- name: IOS login banner
+  cisco.ios.ios_banner:
+    banner: login
+    text: "Declared literal notice"
+
+- name: Junos login banner
+  junipernetworks.junos.junos_banner:
+    banner: login
+    text: "{{ notice }}"
+    active: false
+
+- name: VyOS pre-login banner
+  vyos.vyos.vyos_banner:
+    banner: pre-login
+    text: "Declared literal notice"

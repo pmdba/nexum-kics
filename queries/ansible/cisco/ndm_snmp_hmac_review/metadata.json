@@ -1,0 +1,13 @@
+{
+  "id": "9e3169bd-e564-40b9-ac5e-9d0294f88649",
+  "queryName": "Network Device NDM SNMP HMAC Authentication Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review structured IOS, NX-OS, EOS, Junos and VyOS SNMP user authentication declarations for NDM V-202111. The VyOS path is limited to trap-target users. Declarations do not establish FIPS validation, applicability or deployed state.",
+  "descriptionUrl": "https://github.com/ansible-collections/cisco.ios/blob/v12.0.0/plugins/modules/ios_snmp_server.py",
+  "platform": "Ansible",
+  "descriptionID": "0c2e2ef8",
+  "cloudProvider": "cisco",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

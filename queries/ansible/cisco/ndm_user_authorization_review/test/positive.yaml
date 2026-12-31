@@ -1,0 +1,9 @@
+- name: Operator role declaration
+  cisco.ios.ios_user:
+    name: operator
+    privilege: 7
+
+- name: Named role
+  ios_user:
+    name: operator
+    role: network-operator

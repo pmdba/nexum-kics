@@ -1,0 +1,13 @@
+- name: Post-login banner is not a pre-access selection
+  junipernetworks.junos.junos_banner:
+    banner: motd
+    text: "After authentication"
+
+- name: Generic command text is not parsed as a banner
+  cisco.ios.ios_config:
+    lines:
+      - "banner login {{ notice }}"
+
+- name: Unrelated task
+  ansible.builtin.debug:
+    msg: "not a device configuration module"

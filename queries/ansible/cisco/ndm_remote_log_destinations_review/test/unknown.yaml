@@ -1,0 +1,18 @@
+---
+- name: Missing and unresolved remote log declarations
+  hosts: routers
+  tasks:
+    - name: No log hosts present
+      ios_logging_global:
+        config: {}
+
+    - name: Templated log hosts
+      cisco.nxos.nxos_logging_global:
+        config:
+          hosts: "{{ central_syslog_hosts }}"
+      loop: "{{ log_tasks }}"
+
+    - name: Null EOS VRF hosts
+      eos_logging_global:
+        config:
+          vrfs: null

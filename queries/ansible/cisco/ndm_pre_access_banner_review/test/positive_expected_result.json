@@ -1,0 +1,20 @@
+[
+  {
+    "queryName": "Network Device NDM Pre-Access Banner Review",
+    "severity": "INFO",
+    "line": 2,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Network Device NDM Pre-Access Banner Review",
+    "severity": "INFO",
+    "line": 7,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Network Device NDM Pre-Access Banner Review",
+    "severity": "INFO",
+    "line": 13,
+    "fileName": "positive.yaml"
+  }
+]

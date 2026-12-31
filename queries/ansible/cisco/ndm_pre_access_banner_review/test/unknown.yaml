@@ -1,0 +1,25 @@
+- name: Unknown kind
+  arista.eos.eos_banner:
+    banner: "{{ selected_banner }}"
+    text: "{{ notice }}"
+
+- name: Alias with absent state
+  ios_banner:
+    banner: login
+    text: "Removal task still needs review"
+    state: absent
+
+- name: Missing banner selector
+  cisco.ios.ios_banner:
+    text: "Unknown selector"
+
+- name: Null selector and text
+  arista.eos.eos_banner:
+    banner: null
+    text: null
+
+- name: Dynamic task loop
+  vyos.vyos.vyos_banner:
+    banner: "{{ item.banner }}"
+    text: "{{ item.text }}"
+  loop: "{{ banner_tasks }}"

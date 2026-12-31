@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "Cisco IOS XE NDM Invalid Logon Attempt Threshold Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Cisco IOS XE NDM Invalid Logon Attempt Threshold Review",
+    "severity": "INFO",
+    "line": 5,
+    "fileName": "positive.tf"
+  }
+]
