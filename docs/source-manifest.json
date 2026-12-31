@@ -12,10 +12,22 @@
     "guide": "Network Infrastructure Policy STIG",
     "version": "V10R7",
     "release_date": "Release: 7 Benchmark Date: 24 Oct 2024",
+    "xccdf_status_date": "2024-08-02",
     "control_count": 67,
+    "source_catalog_url": "https://www.cyber.mil/stigs/downloads",
     "source_archive_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Network_Infrastructure_Policy_V10R7_STIG.zip",
+    "source_archive_sha256": "e9b68e30e49725a3d16242318e7398ed03cab1840513acb064be50332d8a4e97",
+    "official_xccdf_sha256": "b85ed07db08c0f5c0bcc9948a1b1446f3ae2b450a432c7c0554dc28927590d1d",
+    "official_archive_retrieved_date": "2026-12-30",
     "source_xccdf_filename": "U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml",
-    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml"
+    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/2cc594781a66d762afd599fc031adc770feadad0/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml",
+    "source_xccdf_repository": "CyberSecDef/Cyber.Trackr.Live",
+    "source_xccdf_commit": "2cc594781a66d762afd599fc031adc770feadad0",
+    "source_xccdf_commit_date": "2026-04-28",
+    "source_xccdf_blob_sha": "0a539dcdf3da306f59ea1b68c070d59a9417af5f",
+    "source_xccdf_retrieved_date": "2026-12-30",
+    "current_official_release_status": "Verified 2026-12-30: the rendered Cyber Exchange STIGs Document Library search for Network Infrastructure Policy returned one result: V10R7, uploaded 2024-10-23.",
+    "official_archive_status": "Retrieved 2026-12-30 from the catalog-linked archive URL. The official XCCDF matches pinned mirror blob 0a539dcdf3da306f59ea1b68c070d59a9417af5f byte-for-byte; all 67 mapping IDs, titles, versions, severities, checks and fixes were reconciled."
   },
   "network_device": {
     "guide": "Network Device Management Security Requirements Guide",

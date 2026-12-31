@@ -1,0 +1,14 @@
+---
+- name: OCI unresolved configuration
+  hosts: localhost
+  tasks:
+    - name: Null security rules
+      oci_network_security_group_security_rule_actions:
+        action: add
+        network_security_group_id: ocid1.networksecuritygroup.example
+        security_rules: null
+    - name: Unknown action and templated rules
+      oracle.oci.oci_network_security_group_security_rule_actions:
+        action: "{{ operation }}"
+        network_security_group_id: ocid1.networksecuritygroup.example
+        security_rules: "{{ rules }}"

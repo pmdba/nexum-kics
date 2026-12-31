@@ -1,0 +1,8 @@
+[
+  {"queryName": "Ansible NIP NAT Gateway Declaration Review", "severity": "INFO", "line": 6, "fileName": "positive.yaml"},
+  {"queryName": "Ansible NIP NAT Gateway Declaration Review", "severity": "INFO", "line": 9, "fileName": "positive.yaml"},
+  {"queryName": "Ansible NIP NAT Gateway Declaration Review", "severity": "INFO", "line": 14, "fileName": "positive.yaml"},
+  {"queryName": "Ansible NIP NAT Gateway Declaration Review", "severity": "INFO", "line": 18, "fileName": "positive.yaml"},
+  {"queryName": "Ansible NIP NAT Gateway Declaration Review", "severity": "INFO", "line": 21, "fileName": "positive.yaml"},
+  {"queryName": "Ansible NIP NAT Gateway Declaration Review", "severity": "INFO", "line": 25, "fileName": "positive.yaml"}
+]

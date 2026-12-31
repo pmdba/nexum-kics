@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "Azure Ansible NIP Firewall Policy Allow Collection Review",
+    "severity": "INFO",
+    "line": 10,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Azure Ansible NIP Firewall Policy Allow Collection Review",
+    "severity": "INFO",
+    "line": 20,
+    "fileName": "positive.yaml"
+  }
+]

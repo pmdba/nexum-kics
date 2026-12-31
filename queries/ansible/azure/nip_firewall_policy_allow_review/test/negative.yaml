@@ -1,0 +1,18 @@
+---
+- name: Azure firewall policy negative cases
+  hosts: localhost
+  tasks:
+    - name: Deny filter and DNAT collections are not allow reviews
+      azure_rm_firewallpolicyrulecollectiongroup:
+        name: other
+        rule_collections:
+          - rule_collection_type: filter
+            action: deny
+            rules: []
+          - rule_collection_type: nat
+            action: dnat
+            rules: []
+    - name: Removed policy group is not reviewed
+      azure.azcollection.azure_rm_firewallpolicyrulecollectiongroup:
+        name: removed
+        state: absent

@@ -1,0 +1,11 @@
+---
+- name: Unselected tasks
+  hosts: localhost
+  tasks:
+    - name: Delete NAT
+      amazon.aws.ec2_vpc_nat_gateway:
+        state: absent
+        nat_gateway_id: nat
+    - name: Unrelated module
+      ansible.builtin.debug:
+        msg: NAT

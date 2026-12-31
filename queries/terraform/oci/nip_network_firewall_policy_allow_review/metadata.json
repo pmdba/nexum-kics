@@ -1,0 +1,13 @@
+{
+  "id": "fad3a57a-3cdf-4568-9a84-cef1ee2f3feb",
+  "queryName": "OCI NIP Network Firewall Policy Allow Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review OCI Network Firewall Policy security rules configured to ALLOW against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish policy scope, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/oracle/terraform-provider-oci/blob/v10.1.0/website/docs/r/network_firewall_network_firewall_policy_security_rule.html.markdown",
+  "platform": "Terraform",
+  "descriptionID": "671c662a",
+  "cloudProvider": "oci",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

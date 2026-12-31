@@ -1,0 +1,16 @@
+---
+- name: Unknown NAT tasks
+  hosts: localhost
+  tasks:
+    - name: Unknown state
+      azure_rm_natgateway:
+        name: nat
+        state: "{{ desired_state }}"
+    - name: Null state
+      oci_network_nat_gateway:
+        vcn_id: null
+        state: null
+    - name: Unknown arguments
+      ec2_vpc_nat_gateway: "{{ nat_settings }}"
+    - name: Null arguments
+      azure_rm_natgateway: null

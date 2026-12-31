@@ -1,0 +1,10 @@
+---
+- name: AWS dynamic ACL
+  hosts: localhost
+  vars:
+    acl_rules: "{{ lookup('vars', 'rules') }}"
+  tasks:
+    - name: Configure dynamic ACL rules
+      ec2_vpc_nacl:
+        ingress: "{{ acl_rules }}"
+        state: present

@@ -1,0 +1,13 @@
+{
+  "id": "1ab7db9c-a324-4bca-999b-efec5f3ce103",
+  "queryName": "Google Cloud NIP Network Firewall Policy Allow Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review Google Cloud Network Firewall Policy rules configured to allow traffic against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish rule applicability, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/compute_network_firewall_policy_rule.html.markdown",
+  "platform": "Terraform",
+  "descriptionID": "7756ab66",
+  "cloudProvider": "gcp",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

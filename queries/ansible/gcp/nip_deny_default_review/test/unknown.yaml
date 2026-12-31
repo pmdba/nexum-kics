@@ -1,0 +1,14 @@
+---
+- name: Google Cloud unresolved rule
+  hosts: localhost
+  tasks:
+    - name: Null allow list
+      gcp_compute_firewall:
+        name: null-allow
+        allowed: null
+    - name: Unknown enabled state
+      google.cloud.gcp_compute_firewall:
+        name: unknown-disabled
+        disabled: "{{ disabled }}"
+        allowed:
+          - ip_protocol: udp

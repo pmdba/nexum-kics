@@ -1,0 +1,9 @@
+---
+- name: OCI dynamic network firewall policy
+  hosts: localhost
+  vars:
+    rules: "{{ lookup('vars', 'security_rules') }}"
+  tasks:
+    - name: Configure dynamic security rules
+      oracle.oci.oci_network_firewall_policy:
+        security_rules: "{{ rules }}"

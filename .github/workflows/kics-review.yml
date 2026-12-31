@@ -1,0 +1,43 @@
+name: KICS custom query evaluation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-scans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source inventory
+        run: python3 tests/test_network_policy_inventory.py
+      - name: Run isolated query fixtures
+        run: |
+          set -e
+          for test in tests/test_*.py; do
+            case "$test" in
+              tests/test_custom_query_tree.py|tests/test_network_policy_inventory.py)
+                continue
+                ;;
+            esac
+            python3 "$test"
+          done
+      - name: Scan complete custom query trees and write reports
+        if: always()
+        run: python3 tests/test_custom_query_tree.py --output-dir reports
+      - name: Publish KICS JSON reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kics-custom-query-reports
+          path: reports/**/*.json
+          if-no-files-found: warn
+          retention-days: 30

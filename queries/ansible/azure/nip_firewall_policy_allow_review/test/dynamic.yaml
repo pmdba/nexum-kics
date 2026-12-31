@@ -1,0 +1,9 @@
+---
+- name: Azure firewall policy dynamic case
+  hosts: localhost
+  vars:
+    collections: "{{ lookup('vars', 'filter_collections') }}"
+  tasks:
+    - name: Configure dynamic filter collections
+      azure.azcollection.azure_rm_firewallpolicyrulecollectiongroup:
+        rule_collections: "{{ collections }}"

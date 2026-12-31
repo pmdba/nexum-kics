@@ -14,9 +14,15 @@ IMAGE = (
 
 
 def message(packet, fragment, context):
+    if context.startswith("task state="):
+        return (
+            f"Unmatched packets={packet}; unmatched UDP fragments={fragment}; "
+            f"{context}. Other IDPS controls may apply."
+        )
     return (
         f"Unmatched packets={packet}; unmatched UDP fragments={fragment}; "
-        f"{context}. Other IDPS controls may apply."
+        f"{context}. Review AWS Network Firewall actions for NIP V-251368; "
+        "this signal does not establish enclave applicability or effective traffic."
     )
 
 

@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "OCI NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 10,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "OCI NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 13,
+    "fileName": "positive.yaml"
+  }
+]

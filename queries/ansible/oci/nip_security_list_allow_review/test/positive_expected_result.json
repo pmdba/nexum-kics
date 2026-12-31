@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "OCI Ansible NIP Security List Allow Rule Review",
+    "severity": "INFO",
+    "line": 9,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "OCI Ansible NIP Security List Allow Rule Review",
+    "severity": "INFO",
+    "line": 16,
+    "fileName": "positive.yaml"
+  }
+]

@@ -18,7 +18,8 @@ def rule(line, name, index, action, priority):
     return (
         line,
         f"aws_networkfirewall_rule_group[{name}].stateless_rule[{index}]",
-        f"Matching rule action={action}; priority={priority}. Other IDPS controls may apply.",
+        f"Matching rule action={action}; priority={priority}. "
+        "Review for NIP V-251368; applicability and effective traffic remain unknown.",
     )
 
 
@@ -27,7 +28,7 @@ def group(line, name, configuration, group_type):
         line,
         f"aws_networkfirewall_rule_group[{name}].stateless_configuration",
         f"Stateless rule configuration={configuration}; group type={group_type}. "
-        "Other IDPS controls may apply.",
+        "Review for NIP V-251368; applicability and effective traffic remain unknown.",
     )
 
 

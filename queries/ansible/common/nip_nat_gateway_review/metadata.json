@@ -1,0 +1,13 @@
+{
+  "id": "58cc199f-089d-4df2-9d7a-fc0322b256cf",
+  "queryName": "Ansible NIP NAT Gateway Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared cloud NAT gateway tasks and unresolved task states for NIP V-251360. A task does not establish SIPRNet applicability, approved exceptions, effective deployment, or compliance.",
+  "descriptionUrl": "https://github.com/ansible-collections/amazon.aws/blob/12.2.0/plugins/modules/ec2_vpc_nat_gateway.py",
+  "platform": "Ansible",
+  "descriptionID": "0b469022",
+  "cloudProvider": "common",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

@@ -1,9 +1,38 @@
 # Implementation plan
 
+## Network Infrastructure Policy STIG assessment
+
+The Network Infrastructure Policy STIG V10R7 inventory has been reconciled
+against all 67 rules in the official archive and the byte-identical pinned
+public XCCDF mirror. Source details,
+per-control classifications, Terraform/Ansible representation gaps,
+parser/tooling evidence, and exact resumption steps are in the
+[coverage assessment](network-infrastructure-policy-coverage.md) and
+[67-control mapping register](network-policy-mapping.csv).
+
+V-251358 reuses four Terraform and four Ansible cross-cloud Internet-route
+review queries; these identify declared routes only and do not establish a
+perimeter bypass. V-251368 now has 12 query variants across Terraform and
+Ansible for AWS, Azure, Google Cloud, and OCI security groups, network ACLs,
+firewall rules, NSGs, and OCI security lists. Each is informational and does
+not infer enclave applicability, deny-by-default behavior, or effective
+traffic. The mapping retains a separate row for each of the 67 controls.
+Twenty controls are manual/runtime; the remaining partial controls and
+additional cloud representations are not fully assessed.
+
+The pinned KICS `v2.2.3` AMD64 image and Terraform/Ansible parser shapes were
+verified. The V-251368 fixture suite and full custom query-tree tests verify
+isolated and full-tree runs, including result counters, query IDs, findings,
+search keys, file/line attribution, and execution/parse errors.
+`.github/workflows/kics-review.yml` runs the inventory check and isolated
+fixture suites, performs complete Terraform/Ansible custom-tree scans, and
+publishes JSON reports as workflow artifacts. Comprehensive representation
+enumeration remains incomplete.
+
 The [inventory](control-inventory.md) enumerates 854 controls from public copies of
-the named Manual XCCDF files, but the official Cyber Exchange archive downloads
-could not be fetched in this environment. Reconcile every release and every
-control against the official zips before implementation. Do not create a
+the named Manual XCCDF files. Only the Network Infrastructure Policy archive
+has been reconciled in this batch. Reconcile the other guides against their
+official zips before treating their source inventories as verified. Do not create a
 compliance claim from an IaC finding or from a clean scan.
 
 ## Cloud guide batch status
@@ -26,6 +55,55 @@ provider/collection versions, exact properties, behavior and limitations.
 None of these queries establishes a control violation or infers network topology.
 The control IDs, source checks and individual blockers are in the
 [Cloud gate table](control-inventory.md#cloud-guide-implementation-gate).
+
+## Network Infrastructure Policy query batch
+
+The V10R7 source is reconciled, while representation coverage remains
+partial. Control mappings promoted after versioned source and KICS parser
+verification include:
+
+* V-251338 reviews OCI Network Firewall Policy `INSPECT` rule action and
+  intrusion detection/prevention type in Terraform and Ansible; unknown rule
+  actions, types and lists are also reviewed where identifiable. It does not
+  establish monitored traffic, enclave applicability, or operating status.
+* V-251358 reuses four Terraform and four Ansible default-Internet-route
+  queries. They identify declared external route targets for review, not
+  perimeter bypass.
+* V-251360 reviews NAT gateway declarations across four Terraform providers
+  and AWS, Azure and OCI Ansible modules. It cannot identify SIPRNet scope,
+  exceptions, private address space, or effective deployment.
+* V-251367 reviews OCI inspection settings and Google Cloud application-layer
+  security profile types. These are review signals, not proof of a DPI
+  solution or perimeter coverage.
+* V-251368 has 17 purpose-specific query variants for AWS security groups and
+  standalone NACL rules, Azure NSG and Firewall Policy rules, Google VPC and
+  Network Firewall Policy rules, and OCI NSG/security-list rules across
+  Terraform and Ansible, including OCI Network Firewall Policy child-rule
+  actions in both representations. Two existing AWS Network Firewall
+  stateless-action queries are reused with NIP-specific messages (19 query
+  IDs total).
+
+The OCI Network Firewall Policy rule representation was added after validating
+the versioned provider and collection schemas and the pinned KICS parser
+payloads. Its isolated fixtures cover explicit ALLOW, other/unselected
+actions, missing/null/templated action, dynamic rules, module aliases, and
+unrelated tasks. AWS Terraform `aws_network_acl` inline ingress and egress
+rules are now also reviewed by the existing NACL query. The isolated suite
+passed for all 17 purpose-specific V-251368 variants (113 expected
+informational findings), and the full custom-tree scans passed: 291
+Terraform files / 32 queries / 443 findings and 145 Ansible files / 20
+queries / 319 findings before the V-251338 fixtures were added. With those
+fixtures, the full trees pass: 295 Terraform files / 33 queries / 462 findings
+and 149 Ansible files / 21 queries / 342 findings, with zero parse or
+query-execution failures. The new isolated OCI inspection suites pass with
+9 Terraform and 12 Ansible findings.
+
+Known representation gaps include other unassessed AWS NACL representations,
+Google and AWS Ansible Network Firewall modules, and candidates for the remaining
+partially checkable controls. Full representation enumeration remains incomplete.
+See the [NIP coverage
+assessment](network-infrastructure-policy-coverage.md) and
+[mapping register](network-policy-mapping.csv).
 
 ### Remaining controls and blockers
 

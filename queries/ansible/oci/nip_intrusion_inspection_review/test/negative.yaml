@@ -1,0 +1,27 @@
+---
+- name: Unselected policy actions
+  hosts: localhost
+  tasks:
+    - name: Rules without inspection
+      oracle.oci.oci_network_firewall_policy:
+        security_rules:
+          - name: allow
+            action: ALLOW
+            condition: {}
+          - name: drop
+            action: DROP
+            condition: {}
+          - name: reject
+            action: REJECT
+            condition: {}
+    - name: Deleted policy
+      oci_network_firewall_policy:
+        state: absent
+        security_rules:
+          - name: inspect
+            action: INSPECT
+            inspection: INTRUSION_PREVENTION
+            condition: {}
+    - name: Unrelated task
+      ansible.builtin.debug:
+        msg: INSPECT

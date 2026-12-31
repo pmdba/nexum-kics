@@ -1,0 +1,20 @@
+---
+- name: Azure policy review
+  hosts: localhost
+  tasks:
+    - name: Explicit allow rules
+      azure.azcollection.azure_rm_securitygroup:
+        name: review-group
+        resource_group: example
+        rules:
+          - name: allow-web
+            priority: 100
+            direction: Inbound
+            access: Allow
+            protocol: Tcp
+            destination_port_range: "443"
+        default_rules:
+          - name: allow-default-review
+            priority: 200
+            direction: Outbound
+            access: Allow

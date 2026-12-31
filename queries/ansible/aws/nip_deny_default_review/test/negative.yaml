@@ -1,0 +1,13 @@
+---
+- name: AWS unselected cases
+  hosts: localhost
+  tasks:
+    - name: Absent task
+      amazon.aws.ec2_security_group:
+        name: absent-group
+        state: absent
+        rules_egress:
+          - proto: all
+    - name: Unrelated module
+      ansible.builtin.debug:
+        msg: not a security group

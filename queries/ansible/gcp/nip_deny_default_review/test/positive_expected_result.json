@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "Google Cloud NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 9,
+    "fileName": "positive.yaml"
+  }
+]

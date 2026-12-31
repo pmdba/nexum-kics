@@ -1,0 +1,34 @@
+---
+- name: Unknown inspection settings
+  hosts: localhost
+  tasks:
+    - name: Unknown fields
+      oracle.oci.oci_network_firewall_policy:
+        security_rules:
+          - name: unknown-action
+            action: "{{ action }}"
+            condition: {}
+          - name: null-action
+            action: null
+            condition: {}
+          - name: missing-action
+            condition: {}
+          - name: unknown-inspection
+            action: INSPECT
+            inspection: "{{ inspection }}"
+            condition: {}
+          - name: null-inspection
+            action: INSPECT
+            inspection: null
+            condition: {}
+          - name: missing-inspection
+            action: INSPECT
+            condition: {}
+    - name: Unknown state
+      oci_network_firewall_policy:
+        state: "{{ desired_state }}"
+        security_rules:
+          - name: inspect
+            action: INSPECT
+            inspection: INTRUSION_PREVENTION
+            condition: {}

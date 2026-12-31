@@ -1,0 +1,14 @@
+---
+- name: OCI unselected task
+  hosts: localhost
+  tasks:
+    - name: Remove rules
+      oci_network_security_group_security_rule_actions:
+        action: remove
+        network_security_group_id: ocid1.networksecuritygroup.example
+        security_rules:
+          - direction: INGRESS
+            protocol: all
+    - name: Unrelated task
+      ansible.builtin.debug:
+        msg: no NSG rule action

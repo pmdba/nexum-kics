@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "Azure NIP Firewall Policy Allow Collection Review",
+    "severity": "INFO",
+    "line": 5,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Azure NIP Firewall Policy Allow Collection Review",
+    "severity": "INFO",
+    "line": 23,
+    "fileName": "positive.tf"
+  }
+]

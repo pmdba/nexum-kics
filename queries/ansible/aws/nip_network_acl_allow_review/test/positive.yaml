@@ -1,0 +1,11 @@
+---
+- name: AWS network ACL policy review
+  hosts: localhost
+  tasks:
+    - name: Configure ACL directions
+      amazon.aws.ec2_vpc_nacl:
+        vpc_id: vpc-example
+        ingress:
+          - [100, tcp, allow, 10.0.0.0/8, null, null, 22, 22]
+        egress:
+          - [110, all, allow, 0.0.0.0/0, null, null, null, null]

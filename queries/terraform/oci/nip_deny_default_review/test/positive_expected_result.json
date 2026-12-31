@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "OCI NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "OCI NIP Deny Default Rule Review",
+    "severity": "INFO",
+    "line": 15,
+    "fileName": "positive.tf"
+  }
+]

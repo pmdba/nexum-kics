@@ -19,7 +19,7 @@ CxPolicy[result] {
 		"searchLine": common_lib.build_search_line(["resource", "aws_networkfirewall_firewall_policy", name], []),
 		"issueType": "IncorrectValue",
 		"keyExpectedValue": "Review default traffic handling and stateful inspection",
-		"keyActualValue": sprintf("Unmatched packets=%s; unmatched UDP fragments=%s; dynamic policy=%s. Other IDPS controls may apply.", [packet, fragment, dynamic_status(policy)]),
+		"keyActualValue": sprintf("Unmatched packets=%s; unmatched UDP fragments=%s; dynamic policy=%s. Review AWS Network Firewall actions for NIP V-251368; this signal does not establish enclave applicability or effective traffic.", [packet, fragment, dynamic_status(policy)]),
 	}
 }
 

@@ -1,0 +1,13 @@
+{
+  "id": "21a6ad54-3e49-4e90-8ca7-83dd3194e4ce",
+  "queryName": "AWS NIP Deny Default Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review declared amazon.aws security-group rules and its documented default outbound rule against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/ansible-collections/amazon.aws/blob/12.2.0/plugins/modules/ec2_security_group.py",
+  "platform": "Ansible",
+  "descriptionID": "a2257026",
+  "cloudProvider": "aws",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

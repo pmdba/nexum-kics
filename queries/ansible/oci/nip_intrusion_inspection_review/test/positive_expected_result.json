@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "OCI Ansible NIP Intrusion Inspection Rule Review",
+    "severity": "INFO",
+    "line": 8,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "OCI Ansible NIP Intrusion Inspection Rule Review",
+    "severity": "INFO",
+    "line": 16,
+    "fileName": "positive.yaml"
+  }
+]

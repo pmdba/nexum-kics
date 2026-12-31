@@ -1,0 +1,20 @@
+---
+- name: Azure unselected cases
+  hosts: localhost
+  tasks:
+    - name: Explicit deny only
+      azure_rm_securitygroup:
+        name: deny-group
+        resource_group: example
+        rules:
+          - name: deny-web
+            priority: 100
+            direction: Inbound
+            access: Deny
+    - name: Absent task
+      azure_rm_securitygroup:
+        name: absent
+        resource_group: example
+        state: absent
+        rules:
+          - access: Allow

@@ -1,0 +1,21 @@
+---
+- name: Google Cloud unselected cases
+  hosts: localhost
+  tasks:
+    - name: Deny only
+      gcp_compute_firewall:
+        name: deny-only
+        denied:
+          - ip_protocol: all
+    - name: Disabled allow
+      gcp_compute_firewall:
+        name: disabled-allow
+        disabled: true
+        allowed:
+          - ip_protocol: tcp
+    - name: Absent allow
+      gcp_compute_firewall:
+        name: absent
+        state: absent
+        allowed:
+          - ip_protocol: tcp

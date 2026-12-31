@@ -1,0 +1,13 @@
+{
+  "id": "1da21873-21c7-40c8-8456-cde917425338",
+  "queryName": "AWS NIP Deny Default Rule Review",
+  "severity": "INFO",
+  "category": "Networking and Firewall",
+  "descriptionText": "Review explicitly declared AWS security-group allow rules against the Network Infrastructure Policy STIG deny-by-default requirement. This informational signal does not establish enclave applicability, complete policy, effective traffic, or a control violation.",
+  "descriptionUrl": "https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/vpc_security_group_ingress_rule.html.markdown",
+  "platform": "Terraform",
+  "descriptionID": "33e48401",
+  "cloudProvider": "aws",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,15 @@
+---
+- name: Azure firewall policy unknown cases
+  hosts: localhost
+  tasks:
+    - name: Filter action is unresolved
+      azure.azcollection.azure_rm_firewallpolicyrulecollectiongroup:
+        rule_collections:
+          - rule_collection_type: filter
+            action: "{{ desired_action }}"
+            rules: []
+    - name: Filter action is missing
+      azure_rm_firewallpolicyrulecollectiongroup:
+        rule_collections:
+          - rule_collection_type: filter
+            rules: []

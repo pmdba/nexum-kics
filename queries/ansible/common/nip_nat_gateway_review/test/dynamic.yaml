@@ -1,0 +1,8 @@
+---
+- name: Dynamic NAT tasks
+  hosts: localhost
+  tasks:
+    - name: Loop gateways
+      oracle.oci.oci_network_nat_gateway:
+        vcn_id: "{{ item.vcn }}"
+      loop: "{{ gateways }}"

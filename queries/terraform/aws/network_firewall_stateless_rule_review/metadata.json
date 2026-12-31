@@ -3,7 +3,7 @@
   "queryName": "AWS Network Firewall Stateless Rule Action Review",
   "severity": "INFO",
   "category": "Observability",
-  "descriptionText": "Review stateless rules that pass matching traffic without stateful inspection, and unresolved stateless rule actions or configuration. Other IDPS controls may apply; this is not a compliance determination.",
+  "descriptionText": "Review AWS Network Firewall stateless matching-rule actions and unresolved action configuration. This signal can support NIP V-251368 review but does not establish enclave applicability, effective traffic, or a control violation.",
   "descriptionUrl": "https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/networkfirewall_rule_group#rule_definition-block",
   "platform": "Terraform",
   "descriptionID": "8eb8b7be",

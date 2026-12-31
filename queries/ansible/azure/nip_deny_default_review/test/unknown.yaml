@@ -1,0 +1,17 @@
+---
+- name: Azure unknown rules
+  hosts: localhost
+  tasks:
+    - name: Null rule list
+      azure_rm_securitygroup:
+        name: null-rules
+        resource_group: example
+        rules: null
+    - name: Unknown access
+      azure.azcollection.azure_rm_securitygroup:
+        name: unknown-access
+        resource_group: example
+        rules:
+          - name: templated-access
+            priority: 100
+            access: "{{ access_mode }}"
