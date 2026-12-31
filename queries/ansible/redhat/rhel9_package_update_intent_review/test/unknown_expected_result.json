@@ -1,0 +1,26 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded Package Update Intent Review",
+    "severity": "INFO",
+    "line": 2,
+    "fileName": "unknown.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Package Update Intent Review",
+    "severity": "INFO",
+    "line": 20,
+    "fileName": "unknown.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Package Update Intent Review",
+    "severity": "INFO",
+    "line": 29,
+    "fileName": "unknown.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Package Update Intent Review",
+    "severity": "INFO",
+    "line": 37,
+    "fileName": "unknown.yaml"
+  }
+]

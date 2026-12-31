@@ -29,7 +29,7 @@ CxPolicy[result] {
 	is_supported_account_module(module)
 	config := task[module]
 	is_object(config)
-	config_path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", "")))
+	config_path := account_target_path(config, module)
 	is_string(config_path)
 	not is_template(config_path)
 	some parameter
@@ -120,6 +120,17 @@ is_blockinfile(module) {
 	module == "ansible.builtin.blockinfile"
 } else {
 	module == "blockinfile"
+}
+
+account_target_path(config, module) = path {
+	is_lineinfile(module)
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	is_blockinfile(module)
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	is_copy(module)
+	path := object.get(config, "dest", "")
 }
 
 account_config_path(expected, path) {

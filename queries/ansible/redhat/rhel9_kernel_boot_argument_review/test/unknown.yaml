@@ -1,0 +1,58 @@
+---
+- name: RHEL 9 guarded role settings are dynamic
+  ansible.builtin.include_role:
+    name: redhat.rhel_system_roles.bootloader
+  vars:
+    bootloader_settings: "{{ kernel_boot_settings }}"
+  when:
+    - ansible_distribution == "RedHat"
+    - ansible_distribution_major_version == "9"
+
+- name: RHEL 9 guarded role option value is null
+  ansible.builtin.include_role:
+    name: redhat.rhel_system_roles.bootloader
+  vars:
+    bootloader_settings:
+      - kernel: DEFAULT
+        options:
+          - name: vsyscall
+            value: null
+          - name: pti
+            value: on
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: RHEL 9 guarded whole-file content is null
+  copy:
+    dest: /etc/default/grub
+    content: null
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Wrong distribution guard
+  lineinfile:
+    path: /etc/default/grub
+    line: 'GRUB_CMDLINE_LINUX="vsyscall=none"'
+  when:
+    - ansible_distribution == 'Rocky'
+    - ansible_distribution_major_version == '9'
+
+- name: Missing explicit guard
+  ansible.builtin.include_role:
+    name: redhat.rhel_system_roles.bootloader
+  vars:
+    bootloader_settings:
+      - kernel: ALL
+        options:
+          - name: audit
+            value: "1"
+
+- name: Dynamic GRUB target
+  copy:
+    src: grub-defaults
+    dest: "{{ grub_defaults_path }}"
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'

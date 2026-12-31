@@ -21,6 +21,8 @@ banner_modules := {
 }
 
 lineinfile_modules := {"lineinfile", "ansible.builtin.lineinfile"}
+blockinfile_modules := {"blockinfile", "ansible.builtin.blockinfile"}
+replace_modules := {"replace", "ansible.builtin.replace"}
 
 source_phrases := [
 	"You are accessing a U.S. Government (USG) Information System",
@@ -80,6 +82,12 @@ target_path(config, module) = path {
 	path := object.get(config, "dest", "")
 } else = path {
 	lineinfile_modules[module]
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	blockinfile_modules[module]
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	replace_modules[module]
 	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
 } else = path {
 	path := object.get(config, "path", object.get(config, "dest", ""))

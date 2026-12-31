@@ -4,7 +4,7 @@
   tasks:
     - name: V-257981 Banner
       ansible.builtin.lineinfile:
-        path: /etc/ssh/sshd_config
+        name: /etc/ssh/sshd_config
         line: 'Banner /etc/issue'
       when:
         - ansible_distribution == 'RedHat'
@@ -28,7 +28,7 @@
 
     - name: V-257984 PermitEmptyPasswords
       ansible.builtin.blockinfile:
-        path: /etc/ssh/sshd_config.d/50-rhel9-review-3.conf
+        destfile: /etc/ssh/sshd_config.d/50-rhel9-review-3.conf
         block: 'PermitEmptyPasswords no'
       when:
         - ansible_distribution == 'RedHat'

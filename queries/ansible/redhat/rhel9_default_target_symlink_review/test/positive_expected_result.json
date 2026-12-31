@@ -1,0 +1,26 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded systemd Default Target Symlink Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Default Target Symlink Review",
+    "severity": "INFO",
+    "line": 15,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Default Target Symlink Review",
+    "severity": "INFO",
+    "line": 23,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Default Target Symlink Review",
+    "severity": "INFO",
+    "line": 32,
+    "fileName": "positive.yaml"
+  }
+]

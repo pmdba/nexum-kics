@@ -1,0 +1,101 @@
+---
+- name: RHEL 9 guarded Red Hat bootloader role, all kernels
+  ansible.builtin.include_role:
+    name: redhat.rhel_system_roles.bootloader
+  vars:
+    bootloader_settings:
+      - kernel: ALL
+        options:
+          - name: vsyscall
+            value: none
+          - name: page_poison
+            value: "1"
+            state: present
+          - name: init_on_free
+            value: "1"
+          - name: pti
+            value: "on"
+            state: absent
+          - name: audit
+            value: "1"
+  when:
+    - ansible_distribution == "RedHat"
+    - ansible_distribution_major_version == "9"
+  loop: "{{ kernel_entries }}"
+
+- name: RHEL 9 guarded direct GRUB command-line declaration
+  ansible.builtin.lineinfile:
+    dest: /etc/default/grub
+    value: 'GRUB_CMDLINE_LINUX="vsyscall=none page_poison=1 init_on_free=1 pti=on audit=1"'
+  when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+- name: RHEL 9 guarded direct block fragment
+  blockinfile:
+    destfile: /etc/default/grub
+    content: 'GRUB_CMDLINE_LINUX="$GRUB_CMDLINE_LINUX page_poison=1"'
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: RHEL 9 guarded direct replacement fragment
+  replace:
+    name: /etc/default/grub
+    regexp: '^GRUB_CMDLINE_LINUX=.*$'
+    replace: 'GRUB_CMDLINE_LINUX="init_on_free=1"'
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: RHEL 9 guarded external whole-file source
+  copy:
+    src: grub-defaults
+    dest: /etc/default/grub
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: RHEL 9 guarded rendered whole-file source
+  template:
+    src: grub-defaults.j2
+    dest: /etc/default/grub
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: RHEL 9 guarded assembled whole-file source
+  assemble:
+    src: grub.d
+    dest: /etc/default/grub
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: RHEL 9 guarded downloaded whole-file source
+  get_url:
+    url: https://example.invalid/grub-defaults
+    dest: /etc/default/grub
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: RHEL 9 guarded upstream Red Hat role import
+  import_role:
+    name: linux-system-roles.bootloader
+  vars:
+    bootloader_settings:
+      - kernel:
+          path: /boot/vmlinuz-rhel9
+        options:
+          - name: audit
+            value: "1"
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Unrelated file target
+  copy:
+    content: unrelated
+    dest: /tmp/unrelated
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'

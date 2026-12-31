@@ -38,6 +38,20 @@ from test_rhel9_systemd_ctrl_alt_del_declaration_review import (
 from test_rhel9_login_banner_content_review import (
     QUERY_ID as LOGIN_BANNER_QUERY_ID,
 )
+from test_rhel9_default_target_symlink_review import (
+    QUERY_ID as DEFAULT_TARGET_QUERY_ID,
+)
+from test_rhel9_kernel_boot_argument_review import (
+    KERNEL_CASES,
+    QUERY_ID as KERNEL_BOOT_ARGUMENT_QUERY_ID,
+)
+from test_rhel9_package_update_intent_review import (
+    QUERY_ID as PACKAGE_UPDATE_INTENT_QUERY_ID,
+)
+from test_rhel9_kernel_module_disable_review import (
+    CONTROL as KERNEL_MODULE_CONTROL,
+    QUERY_ID as KERNEL_MODULE_DISABLE_QUERY_ID,
+)
 
 
 def read_csv(path):
@@ -317,6 +331,146 @@ def main():
         "unobservable_or_remaining",
     ):
         assert banner_mapping[field]
+    target_source = source_by_control["V-257781"]
+    target_mapping = mapping_by_control["V-257781"]
+    assert target_source["rule_id"] == "SV-257781r1268251_rule"
+    assert target_source["rule_version"] == "RHEL-09-211030"
+    assert "systemctl get-default" in target_source["check_text"]
+    assert "systemctl set-default multi-user.target" in target_source["fix_text"]
+    assert target_mapping["ansible_query_id"] == DEFAULT_TARGET_QUERY_ID
+    assert target_mapping["ansible_assessment"].startswith(
+        "IMPLEMENTED INFO, PARTIAL:"
+    )
+    assert "ansible.builtin.file" in target_mapping["ansible_collection_module_property"]
+    for alias in ("path", "dest", "name"):
+        assert alias in target_mapping["ansible_collection_module_property"]
+    assert "2.20.12" in target_mapping["ansible_schema_version_source"]
+    assert "systemd.io/FAQ" in target_mapping["ansible_schema_version_source"]
+    for field in (
+        "ansible_expected_behavior",
+        "ansible_documented_defaults",
+        "ansible_missing_null_unknown_expression",
+        "ansible_predicate_and_fixtures",
+        "unobservable_or_remaining",
+    ):
+        assert target_mapping[field]
+    for control_id, version, parameter, value in KERNEL_CASES:
+        source = source_by_control[control_id]
+        row = mapping_by_control[control_id]
+        assert source["rule_version"] == version
+        assert parameter in source["check_text"]
+        assert f"{parameter}={value}" in source["fix_text"]
+        assert "grubby --update-kernel=ALL" in source["fix_text"]
+        assert row["ansible_query_id"] == KERNEL_BOOT_ARGUMENT_QUERY_ID
+        assert row["ansible_assessment"].startswith("IMPLEMENTED INFO, PARTIAL:")
+        for module in (
+            "ansible.builtin.lineinfile",
+            "ansible.builtin.blockinfile",
+            "ansible.builtin.replace",
+            "ansible.builtin.copy",
+            "ansible.builtin.template",
+            "ansible.builtin.assemble",
+            "ansible.builtin.get_url",
+            "redhat.rhel_system_roles.bootloader",
+        ):
+            assert module in row["ansible_collection_module_property"]
+        assert "ansible-core 2.20.12" in row["ansible_schema_version_source"]
+        assert "bootloader/2.3.0/README.md" in row["ansible_schema_version_source"]
+        assert "RHEA-2026:97602" in row["ansible_schema_version_source"]
+        assert "docs.redhat.com" in row["ansible_schema_version_source"]
+        assert row["ansible_expected_behavior"]
+        assert row["ansible_documented_defaults"]
+        assert "quoting" in row["ansible_missing_null_unknown_expression"]
+        assert row["ansible_predicate_and_fixtures"]
+        assert row["unobservable_or_remaining"]
+        assert row["terraform_assessment"].startswith("unassessed")
+    patch_source = source_by_control["V-257778"]
+    patch_mapping = mapping_by_control["V-257778"]
+    assert patch_source["rule_id"] == "SV-257778r1268251_rule"
+    assert patch_source["rule_version"] == "RHEL-09-211015"
+    assert "dnf history list" in patch_source["check_text"]
+    assert "errata-search" in patch_source["check_text"]
+    assert "sudo dnf update" in patch_source["fix_text"]
+    assert patch_mapping["ansible_query_id"] == PACKAGE_UPDATE_INTENT_QUERY_ID
+    assert patch_mapping["ansible_assessment"].startswith(
+        "IMPLEMENTED INFO, PARTIAL:"
+    )
+    for module in (
+        "ansible.builtin.dnf",
+        "ansible.builtin.yum",
+        "ansible.builtin.dnf5",
+        "ansible.builtin.package",
+    ):
+        assert module in patch_mapping["ansible_collection_module_property"]
+    for schema_url in (
+        "dnf_module.html",
+        "dnf5_module.html",
+        "yum_module.html",
+        "package_module.html",
+    ):
+        assert schema_url in patch_mapping["ansible_schema_version_source"]
+    assert "ansible-core 2.20.12" in patch_mapping["ansible_schema_version_source"]
+    assert "state=latest" in patch_mapping["ansible_expected_behavior"]
+    assert "security filtering" in patch_mapping["ansible_expected_behavior"]
+    for field in (
+        "ansible_documented_defaults",
+        "ansible_missing_null_unknown_expression",
+        "ansible_predicate_and_fixtures",
+        "unobservable_or_remaining",
+    ):
+        assert patch_mapping[field]
+    assert patch_mapping["terraform_assessment"].startswith("unassessed")
+    kernel_module_controls = {
+        "V-257804": ("atm", "RHEL-09-213045", "SV-257804r1044853_rule"),
+        "V-257805": ("can", "RHEL-09-213050", "SV-257805r1044856_rule"),
+        "V-257806": (
+            "firewire-core",
+            "RHEL-09-213055",
+            "SV-257806r1044859_rule",
+        ),
+        "V-257807": ("sctp", "RHEL-09-213060", "SV-257807r1044862_rule"),
+        "V-257808": ("tipc", "RHEL-09-213065", "SV-257808r1044865_rule"),
+    }
+    for control_id, (module, version, rule_id) in kernel_module_controls.items():
+        source = source_by_control[control_id]
+        row = mapping_by_control[control_id]
+        assert KERNEL_MODULE_CONTROL[module] == (control_id, version)
+        assert source["rule_id"] == rule_id
+        assert source["rule_version"] == version
+        assert module in source["check_text"]
+        assert f"install {module} /bin/false" in source["check_text"]
+        assert f"blacklist {module}" in source["fix_text"]
+        assert row["classification"] == "partially checkable"
+        assert row["ansible_query_id"] == KERNEL_MODULE_DISABLE_QUERY_ID
+        assert row["ansible_assessment"].startswith(
+            "IMPLEMENTED INFO, PARTIAL:"
+        )
+        for module_name in (
+            "ansible.builtin.lineinfile",
+            "ansible.builtin.blockinfile",
+            "ansible.builtin.replace",
+            "ansible.builtin.copy",
+            "ansible.builtin.template",
+            "ansible.builtin.assemble",
+            "ansible.builtin.get_url",
+            "community.general.kernel_blacklist",
+            "community.general.modprobe",
+        ):
+            assert module_name in row["ansible_collection_module_property"]
+        assert "ansible-core 2.20.12" in row["ansible_schema_version_source"]
+        assert "community.general 14.1.0" in row["ansible_schema_version_source"]
+        for field in (
+            "ansible_expected_behavior",
+            "ansible_documented_defaults",
+            "ansible_missing_null_unknown_expression",
+            "ansible_predicate_and_fixtures",
+            "unobservable_or_remaining",
+        ):
+            assert row[field]
+        assert row["terraform_assessment"].startswith("unassessed")
+        assert row["terraform_unknown_handling"].startswith(
+            "No Terraform query"
+        )
     rpm_verification = mapping_by_control["V-257999"]
     assert not rpm_verification["ansible_query_id"]
     assert rpm_verification["ansible_assessment"].startswith(

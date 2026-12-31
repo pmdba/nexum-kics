@@ -1,0 +1,36 @@
+- name: Default target declarations for guarded RHEL 9 tasks
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: Declare command-line multi-user target
+      file:
+        path: /etc/systemd/system/default.target
+        src: /usr/lib/systemd/system/multi-user.target
+        state: link
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Graphical target declaration still needs approval review
+      ansible.builtin.file:
+        dest: /etc/systemd/system/default.target
+        src: /usr/lib/systemd/system/graphical.target
+        state: link
+        force: false
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Dynamic link target is unknown
+      file:
+        name: /etc/systemd/system/default.target
+        src: "{{ boot_target }}"
+        state: link
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Missing link properties are not inferred
+      ansible.builtin.file:
+        path: /etc/systemd/system/default.target
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"

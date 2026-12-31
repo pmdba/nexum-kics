@@ -33,7 +33,7 @@ CxPolicy[result] {
 	is_metadata_module(module)
 	config := task[module]
 	is_object(config)
-	config_path := object.get(config, "path", object.get(config, "destfile", object.get(config, "dest", object.get(config, "name", ""))))
+	config_path := metadata_target_path(config, module)
 	is_string(config_path)
 	not is_template(config_path)
 	some control_id
@@ -123,6 +123,25 @@ is_metadata_module(module) {
 	module == "ansible.builtin.blockinfile"
 } else {
 	module == "blockinfile"
+}
+
+metadata_target_path(config, module) = path {
+	is_file_module(module)
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "name", "")))
+} else = path {
+	module == "ansible.builtin.lineinfile"
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	module == "lineinfile"
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	module == "ansible.builtin.blockinfile"
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	module == "blockinfile"
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	path := object.get(config, "dest", "")
 }
 
 recurse_review(module, config) = status {

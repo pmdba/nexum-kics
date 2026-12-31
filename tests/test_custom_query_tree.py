@@ -97,13 +97,35 @@ from test_rhel9_login_banner_content_review import (
     QUERY_ID as RHEL9_BANNER_QUERY_ID,
     SUFFIX as RHEL9_BANNER_SUFFIX,
 )
+from test_rhel9_default_target_symlink_review import (
+    EXPECTED as RHEL9_DEFAULT_TARGET_EXPECTED,
+    QUERY_ID as RHEL9_DEFAULT_TARGET_QUERY_ID,
+    SUFFIX as RHEL9_DEFAULT_TARGET_SUFFIX,
+)
+from test_rhel9_kernel_boot_argument_review import (
+    EXPECTED as RHEL9_KERNEL_EXPECTED,
+    FILE_SUFFIX as RHEL9_KERNEL_FILE_SUFFIX,
+    QUERY_ID as RHEL9_KERNEL_QUERY_ID,
+    ROLE_SUFFIX as RHEL9_KERNEL_ROLE_SUFFIX,
+)
+from test_rhel9_package_update_intent_review import (
+    EXPECTED as RHEL9_PACKAGE_UPDATE_EXPECTED,
+    QUERY_ID as RHEL9_PACKAGE_UPDATE_QUERY_ID,
+    SEARCH_KEY as RHEL9_PACKAGE_UPDATE_SEARCH_KEY,
+    SUFFIX as RHEL9_PACKAGE_UPDATE_SUFFIX,
+)
+from test_rhel9_kernel_module_disable_review import (
+    CONTROL as RHEL9_KERNEL_MODULE_CONTROL,
+    EXPECTED as RHEL9_KERNEL_MODULE_EXPECTED,
+    QUERY_ID as RHEL9_KERNEL_MODULE_QUERY_ID,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = (
     "checkmarx/kics@sha256:"
     "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
 )
-TREE_COUNTS = {"Terraform": (321, 42), "Ansible": (185, 36)}
+TREE_COUNTS = {"Terraform": (321, 42), "Ansible": (193, 40)}
 NDM_QUERY_EXPECTED = {
     "Terraform": {
         NDM_T_ID: NDM_EXPECTED["terraform"],
@@ -154,6 +176,22 @@ RHEL9_SYSTEMD_QUERY_EXPECTED = {
 RHEL9_BANNER_QUERY_EXPECTED = {
     "Terraform": {},
     "Ansible": {RHEL9_BANNER_QUERY_ID: RHEL9_BANNER_EXPECTED},
+}
+RHEL9_DEFAULT_TARGET_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_DEFAULT_TARGET_QUERY_ID: RHEL9_DEFAULT_TARGET_EXPECTED},
+}
+RHEL9_KERNEL_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_KERNEL_QUERY_ID: RHEL9_KERNEL_EXPECTED},
+}
+RHEL9_PACKAGE_UPDATE_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_PACKAGE_UPDATE_QUERY_ID: RHEL9_PACKAGE_UPDATE_EXPECTED},
+}
+RHEL9_KERNEL_MODULE_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_KERNEL_MODULE_QUERY_ID: RHEL9_KERNEL_MODULE_EXPECTED},
 }
 NIP_QUERY_IDS = {
     "Terraform": {
@@ -278,6 +316,22 @@ def scan(platform, output_dir):
     assert set(RHEL9_BANNER_QUERY_EXPECTED[platform]).issubset(query_ids), (
         platform,
         set(RHEL9_BANNER_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_DEFAULT_TARGET_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_DEFAULT_TARGET_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_KERNEL_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_KERNEL_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_PACKAGE_UPDATE_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_PACKAGE_UPDATE_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_KERNEL_MODULE_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_KERNEL_MODULE_QUERY_EXPECTED[platform]) - set(query_ids),
     )
     if platform == "Terraform":
         query = next(query for query in report["queries"] if query["query_id"] == DPI_QUERY_ID)
@@ -537,6 +591,123 @@ def scan(platform, output_dir):
         assert sorted(banner_actual) == sorted(banner_expected_full), banner_actual
         assert len(banner_query["files"]) == len(banner_expected_full), (
             banner_query["files"]
+        )
+    for target_id, target_expected in RHEL9_DEFAULT_TARGET_QUERY_EXPECTED[platform].items():
+        target_query = next(
+            query for query in report["queries"] if query["query_id"] == target_id
+        )
+        target_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in target_query["files"]
+            if "/redhat/rhel9_default_target_symlink_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        target_expected_full = [
+            (filename, line, key, f"{value}. {RHEL9_DEFAULT_TARGET_SUFFIX}")
+            for filename, line, key, value in target_expected
+        ]
+        assert target_query["severity"] == "INFO"
+        assert sorted(target_actual) == sorted(target_expected_full), target_actual
+        assert len(target_query["files"]) == len(target_expected_full), (
+            target_query["files"]
+        )
+    for kernel_id, kernel_expected in RHEL9_KERNEL_QUERY_EXPECTED[platform].items():
+        kernel_query = next(
+            query for query in report["queries"] if query["query_id"] == kernel_id
+        )
+        kernel_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in kernel_query["files"]
+            if "/redhat/rhel9_kernel_boot_argument_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        kernel_expected_full = [
+            (
+                filename,
+                line,
+                key,
+                f"{value}. "
+                f"{RHEL9_KERNEL_ROLE_SUFFIX if value.startswith('role=') else RHEL9_KERNEL_FILE_SUFFIX}",
+            )
+            for filename, line, key, value in kernel_expected
+        ]
+        assert kernel_query["severity"] == "INFO"
+        assert sorted(kernel_actual) == sorted(kernel_expected_full), kernel_actual
+        assert len(kernel_query["files"]) == len(kernel_expected_full), (
+            kernel_query["files"]
+        )
+    for update_id, update_expected in RHEL9_PACKAGE_UPDATE_QUERY_EXPECTED[platform].items():
+        update_query = next(
+            query for query in report["queries"] if query["query_id"] == update_id
+        )
+        update_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in update_query["files"]
+            if "/redhat/rhel9_package_update_intent_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        update_expected_full = [
+            (
+                filename,
+                line,
+                RHEL9_PACKAGE_UPDATE_SEARCH_KEY,
+                f"{value}. {RHEL9_PACKAGE_UPDATE_SUFFIX}",
+            )
+            for filename, line, _, _, value in update_expected
+        ]
+        assert update_query["severity"] == "INFO"
+        assert sorted(update_actual) == sorted(update_expected_full), update_actual
+        assert len(update_query["files"]) == len(update_expected_full), (
+            update_query["files"]
+        )
+    for module_id, module_expected in RHEL9_KERNEL_MODULE_QUERY_EXPECTED[platform].items():
+        module_query = next(
+            query for query in report["queries"] if query["query_id"] == module_id
+        )
+        module_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in module_query["files"]
+            if "/redhat/rhel9_kernel_module_disable_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        module_expected_full = []
+        for filename, line, _, _, module_name, value, suffix in module_expected:
+            control_id, version = RHEL9_KERNEL_MODULE_CONTROL[module_name]
+            actual_value = f"module={module_name}; {value}"
+            if suffix:
+                actual_value += f". {suffix}"
+            module_expected_full.append(
+                (
+                    filename,
+                    line,
+                    f"{control_id} {version} kernel module configuration review",
+                    actual_value,
+                )
+            )
+        assert module_query["severity"] == "INFO"
+        assert sorted(module_actual) == sorted(module_expected_full), module_actual
+        assert len(module_query["files"]) == len(module_expected_full), (
+            module_query["files"]
         )
     print(
         f"{platform}: {report['files_parsed']} files, "

@@ -4,7 +4,7 @@
   tasks:
     - name: V-258041 PASS_MAX_DAYS
       ansible.builtin.lineinfile:
-        path: /etc/login.defs
+        name: /etc/login.defs
         line: 'PASS_MAX_DAYS 180'
       when:
         - ansible_distribution == 'RedHat'
@@ -28,7 +28,7 @@
 
     - name: V-258056 fail_interval
       ansible.builtin.blockinfile:
-        path: /etc/security/faillock.conf
+        destfile: /etc/security/faillock.conf
         block: 'fail_interval 900'
       when:
         - ansible_distribution == 'RedHat'

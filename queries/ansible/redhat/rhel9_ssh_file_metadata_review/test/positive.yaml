@@ -108,7 +108,7 @@
 
     - name: Private host key mode through lineinfile alias
       ansible.builtin.lineinfile:
-        destfile: /etc/ssh/ssh_host_rsa_key
+        name: /etc/ssh/ssh_host_rsa_key
         mode: '0600'
       when:
         - ansible_distribution == 'RedHat'
@@ -116,7 +116,7 @@
 
     - name: Public host key mode through blockinfile
       blockinfile:
-        dest: /etc/ssh/ssh_host_rsa_key.pub
+        destfile: /etc/ssh/ssh_host_rsa_key.pub
         mode: '0644'
       when:
         - ansible_distribution == 'RedHat'

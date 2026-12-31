@@ -1,0 +1,13 @@
+{
+  "id": "145c6768-62a7-4fd8-9d60-08661cca7dda",
+  "queryName": "RHEL 9 Guarded systemd Default Target Symlink Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review explicit RHEL 9 task-guarded ansible.builtin.file declarations targeting /etc/systemd/system/default.target for V-257781. This is a declared symlink review only; an ISSO-approved graphical target may be permitted, and no approval, effective systemd setting, boot result, task execution, host identity or compliance is inferred.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "5da76b3f",
+  "cloudProvider": "redhat",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

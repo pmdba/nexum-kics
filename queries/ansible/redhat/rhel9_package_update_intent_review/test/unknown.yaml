@@ -1,0 +1,56 @@
+- name: DNF state is templated
+  dnf:
+    name: "*"
+    state: "{{ package_update_state }}"
+    security: "{{ security_filter }}"
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: DNF5 state is null and target is missing
+  ansible.builtin.dnf5:
+    name: null
+    state: null
+    security: null
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: DNF5 null state with wildcard target
+  ansible.builtin.dnf5:
+    name: "*"
+    state: null
+    security: null
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: DNF5 latest state with null target
+  ansible.builtin.dnf5:
+    name: null
+    state: latest
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Generic package backend and target are dynamic
+  package:
+    name: "{{ package_targets }}"
+    state: latest
+    use: "{{ package_backend }}"
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Do not infer update intent from DNF defaults
+  ansible.builtin.dnf:
+    name: "*"
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Do not select an unguarded dynamic DNF task
+  dnf:
+    name: "*"
+    state: "{{ package_update_state }}"
+  when: ansible_distribution == 'RedHat'

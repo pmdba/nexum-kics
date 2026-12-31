@@ -1,0 +1,62 @@
+- name: ATM template output is unknown at the source-specific path
+  ansible.builtin.template:
+    dest: /etc/modprobe.d/atm.conf
+    src: templates/atm.conf.j2
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: CAN copy source content is unknown at the source-specific path
+  ansible.builtin.copy:
+    dest: /etc/modprobe.d/can.conf
+    src: files/can.conf
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: FireWire line contains a dynamic command
+  ansible.builtin.lineinfile:
+    path: /etc/modprobe.d/custom.conf
+    line: install firewire-core {{ disable_command }}
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: SCTP blacklist state and path are dynamic
+  community.general.kernel_blacklist:
+    name: sctp
+    state: "{{ blacklist_state }}"
+    blacklist_file: "{{ blacklist_path }}"
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: TIPC persistent module options are null
+  community.general.modprobe:
+    name: tipc
+    state: absent
+    persistent: null
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Do not infer the control from an unrelated path
+  ansible.builtin.copy:
+    dest: /tmp/atm.conf
+    content: install atm /bin/false
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Do not infer module identity from a templated name
+  community.general.kernel_blacklist:
+    name: "{{ module_name }}"
+    state: present
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Do not review an unguarded rule
+  ansible.builtin.copy:
+    dest: /etc/modprobe.d/tipc.conf
+    content: blacklist tipc

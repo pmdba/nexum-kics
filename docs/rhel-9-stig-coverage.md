@@ -1,6 +1,6 @@
 # Red Hat Enterprise Linux 9 STIG V2R10 coverage
 
-Assessment date: 2026-12-30.
+Assessment date: 2026-12-31.
 
 ## Source and enumeration
 
@@ -80,6 +80,52 @@ for `ansible-core` 2.20, retrieved 2026-12-30:
   [tag 14.1.0](https://raw.githubusercontent.com/ansible-collections/community.general/refs/tags/14.1.0/plugins/modules/ini_file.py).
   The official docs and versioned source were retrieved 2026-12-30; the
   mapping ledger records the schema baseline and source URLs.
+* For V-257781, the official systemd FAQ states that
+  `/etc/systemd/system/default.target` controls the default boot target; it
+  was retrieved 2026-12-31 from [systemd.io/FAQ](https://systemd.io/FAQ/).
+  The `ansible.builtin.file` schema is the versioned
+  [ansible-core 2.20 documentation](https://docs.ansible.com/projects/ansible-core/2.20/collections/ansible/builtin/file_module.html),
+  retrieved 2026-12-31. It documents `path` aliases `dest` and `name`,
+  `state` defaulting to current state if the path exists or `file` otherwise,
+  and `force=false`.
+* For V-257792 through V-257796, the RHEL 9 documentation describes the
+  `redhat.rhel_system_roles.bootloader` role and its task-level
+  `bootloader_settings` input. The versioned upstream role schema at tag 2.3.0
+  (released 2026-11-23; latest stable upstream tag observed 2026-12-31)
+  documents `kernel: ALL`/`DEFAULT`/specific selectors, `options[].name`,
+  `value` and `state`, `bootloader_settings=[]`, and `state=present` by
+  default. Its schema forbids null values and requires YAML `on` values to be
+  quoted strings. The KICS v2.2.3 parser does not preserve scalar quoting, so
+  `pti=on` in role variables is reported unknown even when the parsed value
+  looks like a string. The official RHEL 9 procedure is documented at
+  [Red Hat RHEL 9 system roles](https://docs.redhat.com/ko/documentation/red_hat_enterprise_linux/9/html/managing_monitoring_and_updating_the_kernel/configuring-the-grub-2-boot-loader-by-using-rhel-system-roles_assembly_managing-kernel-command-line-parameters-with-uki);
+  the versioned upstream
+  [role README](https://raw.githubusercontent.com/linux-system-roles/bootloader/2.3.0/README.md),
+  [defaults](https://raw.githubusercontent.com/linux-system-roles/bootloader/2.3.0/defaults/main.yml),
+  [release](https://github.com/linux-system-roles/bootloader/releases/tag/2.3.0)
+  and [tag list](https://github.com/linux-system-roles/bootloader/tags) were
+  retrieved 2026-12-31. Red Hat advisory
+  [RHEA-2026:97602](https://access.redhat.com/errata/RHEA-2026:97602) identifies
+  the separately versioned RHEL package `rhel-system-roles-2.4.2-0.1.el9`
+  (2026-11-10); package and upstream role version streams are not equated, and
+  the advisory does not prove that no newer package exists.
+  * For V-257804 through V-257808, the seven file-writer candidates use the
+    official versioned `ansible-core` 2.20.12 schemas for `lineinfile`,
+    `blockinfile`, `replace`, `copy`, `template`, `assemble`, and `get_url`
+    (retrieved 2026-12-31). The additional candidates are
+    [`community.general.kernel_blacklist`](https://docs.ansible.com/projects/ansible/latest/collections/community/general/kernel_blacklist_module.html)
+    and
+    [`community.general.modprobe`](https://docs.ansible.com/projects/ansible/latest/collections/community/general/modprobe_module.html),
+    version 14.1.0, whose official documentation and versioned upstream source
+    at tag
+    [14.1.0](https://github.com/ansible-collections/community.general/tree/14.1.0/plugins/modules)
+    were retrieved 2026-12-31. `kernel_blacklist` defaults to
+    `state=present` and `/etc/modprobe.d/blacklist-ansible.conf`; its source
+    writes a `blacklist` directive only. `modprobe` defaults to `state=present`,
+    `persistent=disabled`, and empty `params`; persistent removal comments
+    load/options declarations, not the STIG's `install <module> /bin/false`
+    or blacklist lines. The mapping ledger records the per-control versions,
+    properties, defaults, fixtures and unknown handling.
 
 The release announcement identifies stable `ansible-core` 2.20.12 on
 2026-12-01: https://forum.ansible.com/t/new-release-ansible-core-v2-20-12/46861.
@@ -88,7 +134,19 @@ of an installed Ansible runtime.
 
 | Control | Source requirement (short title) | Candidate surface | State |
 |---|---|---|---|
+| V-257778 | RHEL 9 vendor packaged system security patches and updates must be installed and up to date | RHEL-guarded `dnf`, `yum` redirect/alias, `dnf5`, and generic `package` declarations | Implemented partial INFO update-intent review; errata availability, installed state, execution and organizational patch frequency remain unknown |
 | V-257779 | DoW consent banner must display before CLI logon | RHEL-guarded `copy`, `lineinfile`, `blockinfile`, `template`, `assemble`, `get_url`, `replace` for exact `/etc/issue` target | Implemented partial INFO phrase review; full text, file state, approval and local/remote display remain unverified |
+| V-257781 | graphical display manager must not be the default target unless approved | RHEL-guarded `ansible.builtin.file` targeting `/etc/systemd/system/default.target` with literal `src`, `state`, and aliases | Implemented partial INFO symlink review; actual boot target and ISSO approval remain unknown |
+| V-257792 | `vsyscall=none` | RHEL-guarded `/etc/default/grub` writer declarations and task-level Red Hat bootloader role `bootloader_settings` | Implemented partial INFO declaration review; persistent/effective GRUB state and current kernel arguments remain unknown |
+| V-257793 | `page_poison=1` | Same file and role surfaces, separately mapped | Implemented partial INFO declaration review; runtime page-poisoning state remains unknown |
+| V-257794 | `init_on_free=1` | Same file and role surfaces, separately mapped | Implemented partial INFO declaration review; the source check is for `/etc/default/grub`, while the fix also names `grubby` and reboot |
+| V-257795 | `pti=on` | Same file and role surfaces, separately mapped | Implemented partial INFO declaration review; role-value quoting is unknown because KICS loses YAML scalar quoting |
+| V-257796 | `audit=1` | Same file and role surfaces, separately mapped | Implemented partial INFO declaration review; current kernel audit arguments and auditd state remain unknown |
+| V-257804 | ATM kernel module must be disabled | RHEL-guarded file-writer modules plus `community.general.kernel_blacklist` and `community.general.modprobe` | Implemented partial INFO declaration review; effective directives, exceptions and loaded-module state remain unknown |
+| V-257805 | CAN kernel module must be disabled | Same file/module surfaces, separately mapped | Implemented partial INFO declaration review |
+| V-257806 | FireWire kernel module must be disabled | Same file/module surfaces, separately mapped | Implemented partial INFO declaration review |
+| V-257807 | SCTP kernel module must be disabled | Same file/module surfaces, separately mapped | Implemented partial INFO declaration review |
+| V-257808 | TIPC kernel module must be disabled | Same file/module surfaces, separately mapped | Implemented partial INFO declaration review |
 | V-257782 | hardware RNG entropy gatherer service must be active | RHEL-guarded `service` / `systemd_service`, `name=rngd`, `state`, `enabled` | Implemented partial INFO declaration review; runtime active state and FIPS-mode applicability remain unknown |
 | V-257783 | systemd-journald service must be enabled/active | RHEL-guarded `service` / `systemd_service`, `name`, `state`, `enabled` | Implemented INFO declaration review |
 | V-257784 | systemd Ctrl-Alt-Delete burst action must be disabled | RHEL-guarded file-content modules and `community.general.ini_file` targeting `/etc/systemd/system.conf` or literal drop-ins | Implemented partial INFO declaration review; section context, precedence, effective setting and daemon reload remain unknown |
@@ -116,6 +174,20 @@ the source-required present/absent direction without inferring installed
 packages or removal of dependencies. The ledger records every control,
 package, property and schema reference separately.
 
+V-257804–V-257808 have separate source-control mappings in query
+`1927b266-266e-47f5-9dd4-34be9659c1af`. The INFO review recognizes literal
+`install <module> /bin/false` and `blacklist <module>` fragments from guarded
+`lineinfile`, `blockinfile`, `replace`, `copy`, `template`, `assemble`, and
+`get_url` tasks, plus the two versioned `community.general` modules. Exact
+source-specific `/etc/modprobe.d/<module>.conf` paths permit an unknown-content
+signal when the payload is external or templated; other files are selected
+only when literal content mentions that module. A bare blacklist declaration
+does not express the STIG's install override, and the query calls that out
+without asserting a violation. It does not evaluate comments, directive
+syntax, configuration precedence across files, task execution, ISSO exceptions
+or loaded-module state. Dynamic target/module values and tasks without both
+literal RHEL 9 guard conditions remain unselected; loops are not expanded.
+
 V-257782 maps the `rngd` service through the same verified ansible-core 2.20.12
 `service` and `systemd_service` representations. The source check asks whether
 `rngd` is active, while the source fix installs `rng-tools` and enables the
@@ -124,6 +196,17 @@ establish that the service is active, so it remains a documented non-equivalent
 surface rather than a second control predicate. The source's FIPS-mode
 exception specified for RHEL-09-671010 is not evaluated; applicability remains
 unknown.
+
+V-257781 reviews `file` and `ansible.builtin.file` declarations whose literal
+destination resolves exactly to `/etc/systemd/system/default.target`, using
+the documented `path`/`dest`/`name` aliases and reporting literal `src`,
+`state`, and `force`. The official systemd FAQ identifies this symlink as the
+default-boot-target mechanism. A declared `multi-user.target` or
+`graphical.target` link is an INFO signal only: the source expressly permits a
+graphical target when ISSO-approved. The query does not infer a target from
+service state, resolve relative link targets, verify the live symlink, run
+`systemctl get-default`, establish task execution or determine approval.
+Command/shell invocations of `systemctl set-default` remain runtime-only.
 
 V-257779's INFO review selects only literal `/etc/issue` targets in guarded
 Ansible tasks. For literal `copy.content`, `lineinfile.line`, and
@@ -247,10 +330,11 @@ identity or destination/source metadata cannot be safely established.
 * Terraform representation coverage is incomplete. No provider/resource
   identity that proves RHEL 9 was verified. Opaque image IDs, names, userdata
   and guest commands remain excluded absent a defensible explicit target.
-* Ansible representation coverage is incomplete. Eight INFO queries map 111
-  distinct controls (10 service/file/configuration, 30 package, 33 sysctl,
-  19 SSH directives, 14 account-policy settings, 4 SSH file-metadata
-  surfaces, 1 systemd directive)
+* Ansible representation coverage is incomplete. Twelve INFO queries map 123
+  distinct controls (11 service/file/configuration, 5 boot-argument, 30
+  package declarations, 1 package-update intent, 33 sysctl, 19 SSH
+  directives, 14 account-policy settings, 4 SSH file-metadata surfaces, 1
+  systemd directive, 5 kernel-module controls)
   through documented module surfaces and exact task-level literal RHEL 9
   guards. Remaining account-lifecycle, audit,
   crypto-policy, firewall, PAM, file metadata, boot and logging controls,
@@ -279,14 +363,15 @@ for query `77f95706-8c06-4b7e-bf2e-4319e197cb82`, with zero parse and
 query-execution failures. It asserts all 19 mapped controls across
 `lineinfile`, `copy.content`, and `blockinfile`, plus literal mismatch,
 missing/templated lines, wrong/missing guards, dynamic/unrelated paths,
-external source content and exact line attribution.
+external source content, verified `lineinfile`/`blockinfile` path aliases and
+exact line attribution.
 
 The isolated account-policy run parsed two fixtures and produced 18 exact INFO
 findings for query `012a421f-0b92-4386-9729-0c58058b0d37`, with zero parse and
 query-execution failures. It asserts all 14 mapped controls across
 `lineinfile`, `copy.content`, and `blockinfile`, including flag settings,
-literal mismatch, missing/templated values, guard/path selection and line
-attribution.
+literal mismatch, missing/templated values, verified path aliases,
+guard/path selection and line attribution.
 
 The isolated SSH file-metadata run parsed two fixtures and produced 28 exact
 INFO findings for query `81e78b8d-ef0d-4ae7-bea5-4b9089dbc7cf`, with zero parse
@@ -302,21 +387,63 @@ positive and missing-property review signals for `rngd` under V-257782. It
 does not determine the source's FIPS-mode exception or effective service
 state.
 
+The isolated V-257781 symlink review parsed two fixtures and produced 7 exact
+INFO findings for query `145c6768-62a7-4fd8-9d60-08661cca7dda`. It exercises
+file-module FQCN/short names, path aliases, literal and unknown targets,
+documented defaults, loops, unrelated resources and guard selection, with
+zero parse or query-execution failures.
+
+The isolated V-257778 package-update review parsed two fixtures and produced
+8 exact INFO findings for query
+`e0f3dd32-ca09-4bca-8fdc-878121521579`. It covers ansible-core 2.20.12
+`dnf`/`yum` redirect, `dnf5`, and generic `package` task declarations,
+including the documented `pkglist` alias, wildcard and list targets,
+security/download-only values, generic backend selection, default state,
+missing/null/dynamic values, loops and unselected states/managers/guards.
+Unknown state is reported only when a literal `*` target makes broad update
+applicability identifiable; a `latest` declaration with a dynamic target is
+reported with that target unknown, while unknown state and unknown target are
+not guessed. Exact result IDs, messages, search keys, resource types and
+file/line/search-line attribution pass with zero parse or query-execution
+failures.
+
+The isolated V-257792–V-257796 boot-argument review parsed two fixtures and
+produced 53 exact INFO findings for query
+`b18cff52-4740-4993-bfd1-914d0f6dc44e`. It exercises the five controls
+separately across literal GRUB file-writer declarations and guarded Red Hat
+bootloader role inputs, including role `include_role`/`import_role`, `ALL` and
+specific selectors, core module aliases, null/dynamic/external input, task
+loops, wrong/missing guards, and the KICS scalar-quoting limitation for
+`pti=on`. Exact IDs, messages, search keys, resource types, expected-result
+JSON and file/line/search-line attribution pass with zero parse or
+query-execution failures. The role representation is a declaration review,
+not proof that the role is installed or executed, that settings persist in
+`/etc/default/grub`, or that current kernel entries contain the arguments.
+
 The isolated V-257779 run parsed two fixtures and produced 16 exact INFO
 findings for query `b06c9758-8d28-415b-836e-b10e897f101d`. It tests all seven
-reviewed modules, `lineinfile` path aliases, marker counts, unknown content,
-loop handling, path/guard selection and exact result attribution, with zero
-parser or query failures.
+reviewed modules, verified `lineinfile`/`blockinfile`/`replace` path aliases,
+marker counts, unknown content, loop handling, path/guard selection and exact
+result attribution, with zero parser or query failures.
 
 The isolated V-257784 KICS v2.2.3 run parsed both fixtures and produced 13
 exact INFO findings for query
 `a66c96ae-5135-4d61-8809-9097d4503881`, with zero parse failures and zero
 query-execution failures. It asserts exact IDs, messages, search keys and
-task-line attribution across all eight module representations.
+task-line attribution across all eight module representations, including
+verified path aliases for `lineinfile`, `blockinfile`, and `replace`.
+
+The isolated V-257804–V-257808 KICS v2.2.3 run parsed two fixtures and
+produced 12 exact INFO findings for query
+`1927b266-266e-47f5-9dd4-34be9659c1af`, with zero parse failures and zero
+query-execution failures. It asserts each separate control/version search key,
+message and task-line attribution across file writers and both collection
+modules, including aliases, module defaults, null/templated/external unknowns,
+loops and unrelated or unguarded tasks.
 
 The full custom-query-tree run passed: Terraform parsed 321 files, loaded 42
-queries and reported 520 findings; Ansible parsed 185 files, loaded 36
-queries and reported 633 findings. The metadata query's full-tree results
+queries and reported 520 findings; Ansible parsed 193 files, loaded 40
+queries and reported 713 findings. The metadata query's full-tree results
 include 50 additional INFO reviews of metadata omissions on the existing SSH
 directive fixtures; those exact paths, task lines, control keys and messages
 are asserted separately. Both reports had zero failed files and
@@ -324,7 +451,7 @@ zero query-execution failures; exact RHEL fixture findings are asserted in
 addition to scan status. The source-inventory test validates 445 separate
 official control records and all implemented query mappings. Repository query
 metadata was checked for duplicate query IDs and description IDs; none were
-found. The new V-257779 query and description identifiers were also checked
-against all 1,813 metadata files bundled in the pinned KICS image; no
-collision was found. The official archive and embedded XCCDF were previously
-reconciled by hash and source text as recorded above.
+found. The new V-257792–V-257796 and V-257804–V-257808 query and description
+identifiers were also checked against all 1,813 metadata files bundled in the
+pinned KICS image; no collision was found. The official archive and embedded
+XCCDF were previously reconciled by hash and source text as recorded above.

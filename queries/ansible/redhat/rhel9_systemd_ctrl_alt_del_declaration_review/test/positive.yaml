@@ -32,7 +32,7 @@
 
     - name: Review a differing literal in a block
       blockinfile:
-        path: /etc/systemd/system.conf.d/99-local.conf
+        destfile: /etc/systemd/system.conf.d/99-local.conf
         block: |
           [Manager]
           CtrlAltDelBurstAction=reboot
@@ -66,7 +66,7 @@
 
     - name: Replace a literal manager directive
       ansible.builtin.replace:
-        path: /etc/systemd/system.conf
+        name: /etc/systemd/system.conf
         regexp: '^CtrlAltDelBurstAction=.*$'
         replace: CtrlAltDelBurstAction=none
       when:

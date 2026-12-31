@@ -1,0 +1,60 @@
+- name: Review all DNF security updates
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest
+    security: true
+    download_only: false
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Review targeted yum-alias update loop
+  yum:
+    pkglist:
+      - httpd
+      - nginx
+    state: latest
+    security: false
+    download_only: true
+  loop:
+    - first
+    - second
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Review DNF5 wildcard update with omitted options
+  ansible.builtin.dnf5:
+    name: "*"
+    state: latest
+  when: ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'
+
+- name: Review generic package update with explicit backend
+  ansible.builtin.package:
+    name: "*"
+    state: latest
+    use: dnf
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Do not review a non-update package state
+  dnf:
+    name: app-release
+    state: present
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Do not review an unguarded package task
+  dnf:
+    name: "*"
+    state: latest
+
+- name: Do not review an unrelated package manager
+  ansible.builtin.apt:
+    name: "*"
+    state: latest
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'

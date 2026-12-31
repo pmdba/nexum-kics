@@ -55,6 +55,29 @@ get_url_modules := {
 	"get_url": true,
 }
 
+text_module_path(config, module) = path {
+	line_modules[module]
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	block_modules[module]
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	replace_modules[module]
+	path := object.get(config, "path", object.get(config, "dest", object.get(config, "destfile", object.get(config, "name", ""))))
+} else = path {
+	copy_modules[module]
+	path := object.get(config, "dest", "")
+} else = path {
+	template_modules[module]
+	path := object.get(config, "dest", "")
+} else = path {
+	assemble_modules[module]
+	path := object.get(config, "dest", "")
+} else = path {
+	get_url_modules[module]
+	path := object.get(config, "dest", "")
+}
+
 CxPolicy[result] {
 	doc := input.document[i]
 	task := ansible_lib.tasks[doc.id][_]
@@ -64,7 +87,7 @@ CxPolicy[result] {
 	text_modules[module]
 	config := task[module]
 	is_object(config)
-	config_path := object.get(config, "path", object.get(config, "destfile", object.get(config, "dest", object.get(config, "name", ""))))
+	config_path := text_module_path(config, module)
 	is_string(config_path)
 	not is_template(config_path)
 	is_systemd_manager_path(config_path)

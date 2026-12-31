@@ -1,0 +1,32 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 2,
+    "fileName": "unknown.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 10,
+    "fileName": "unknown.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 18,
+    "fileName": "unknown.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 26,
+    "fileName": "unknown.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 35,
+    "fileName": "unknown.yaml"
+  }
+]
