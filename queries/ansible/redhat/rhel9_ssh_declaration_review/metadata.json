@@ -1,0 +1,13 @@
+{
+  "id": "77f95706-8c06-4b7e-bf2e-4319e197cb82",
+  "queryName": "RHEL 9 Guarded SSH Configuration Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review literal SSH daemon directives in ansible.builtin.lineinfile, copy content, and blockinfile declarations under explicit task-level Red Hat distribution and major-version 9 conditions for RHEL 9 STIG V-257981 through V-257986, V-257992 through V-257996, and V-258003 through V-258009 and V-258011. Findings identify declared text only and do not establish effective sshd configuration, banner approval/content, precedence, restart, applicability, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "523e412e",
+  "cloudProvider": "redhat",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

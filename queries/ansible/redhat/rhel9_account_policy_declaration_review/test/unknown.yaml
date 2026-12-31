@@ -1,0 +1,78 @@
+- name: RHEL 9 guarded account policy unknown and unselected cases
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: Wrong literal value remains review signal
+      ansible.builtin.lineinfile:
+        path: /etc/login.defs
+        line: 'PASS_MAX_DAYS 365'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Missing line with setting selector is unknown
+      lineinfile:
+        dest: /etc/security/faillock.conf
+        regexp: '^deny'
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Templated setting value is unknown
+      ansible.builtin.lineinfile:
+        path: /etc/security/pwquality.conf
+        line: 'minlen = {{ minimum_length }}'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Templated copy content is unknown
+      ansible.builtin.copy:
+        dest: /etc/security/pwquality.conf.d/99-custom.conf
+        content: 'lcredit = {{ lower_credit }}'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Missing guard is not selected
+      ansible.builtin.lineinfile:
+        path: /etc/login.defs
+        line: 'PASS_MAX_DAYS 180'
+
+    - name: Wrong major version is not selected
+      ansible.builtin.lineinfile:
+        path: /etc/login.defs
+        line: 'PASS_MAX_DAYS 180'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '8'
+
+    - name: Unrelated path is not selected
+      ansible.builtin.lineinfile:
+        path: /etc/security/other.conf
+        line: 'deny = 3'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Dynamic path is not selected
+      ansible.builtin.lineinfile:
+        path: '{{ account_policy_path }}'
+        line: 'deny = 3'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Unrelated setting is not selected
+      ansible.builtin.lineinfile:
+        path: /etc/security/faillock.conf
+        line: 'silent'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Source file content is not inferred
+      ansible.builtin.copy:
+        dest: /etc/security/faillock.conf
+        src: files/faillock.conf
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'

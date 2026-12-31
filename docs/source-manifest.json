@@ -48,9 +48,14 @@
     "version": "V2R10",
     "release_date": "Release: 10 Benchmark Date: 30 Sep 2026",
     "control_count": 445,
+    "source_catalog_url": "https://www.cyber.mil/stigs/downloads",
     "source_archive_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+    "source_archive_sha256": "a9a212444ac39060c6d6ecd3d8113c4e51ce4094ce50f760aaec792945c3d111",
     "source_xccdf_filename": "U_RHEL_9_STIG_V2R10_Manual-xccdf.xml",
-    "source_xccdf_mirror": "https://github.com/zcook44/checkmate/blob/main/benchmarks/U_RHEL_9_STIG_V2R10_Manual-xccdf.xml"
+    "official_xccdf_sha256": "3fcb716d5ca2bf539460b7baca42c1a6a65e1faff619737b1e88ffb25db87541",
+    "official_archive_retrieved_date": "2026-12-30",
+    "xccdf_status_date": "2026-09-29",
+    "official_archive_status": "Retrieved from the official archive URL on 2026-12-30. The archive and embedded XCCDF SHA-256 hashes are recorded; all 445 XCCDF rules are reconciled to the RHEL inventory."
   },
   "kubernetes": {
     "guide": "Kubernetes STIG",

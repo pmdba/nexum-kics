@@ -1,0 +1,73 @@
+- name: Package declarations with explicit RHEL 9 task guard
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: Review required package declarations
+      ansible.builtin.dnf:
+        name:
+          - subscription-manager
+          - openssl-pkcs11
+          - gnutls-utils
+          - nss-tools
+          - rng-tools
+          - s-nail
+          - firewalld
+          - chrony
+          - libreswan
+          - openssh-clients
+          - usbguard
+          - policycoreutils
+          - policycoreutils-python-utils
+          - sudo
+          - pcsc-lite
+          - opensc
+          - aide
+          - rsyslog
+          - rsyslog-gnutls
+          - audit
+          - audispd-plugins
+          - crypto-policies
+          - postfix
+        state: present
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Review packages required to be absent
+      ansible.builtin.yum:
+        name:
+          - vsftpd
+          - sendmail
+          - nfs-utils
+          - telnet-server
+          - gssproxy
+          - iprutils
+          - tuned
+        state: absent
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Generic package module with explicit state
+      ansible.builtin.package:
+        name: sudo
+        state: present
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Generic short-name package module
+      package:
+        name: vsftpd
+        state: absent
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unrelated package declaration
+      dnf:
+        name: openssh-server
+        state: present
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"

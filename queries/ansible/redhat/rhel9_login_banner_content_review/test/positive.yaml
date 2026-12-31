@@ -1,0 +1,88 @@
+- name: Literal command-line banner declarations
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: Review literal banner content
+      copy:
+        dest: /etc/issue
+        content: |
+          You are accessing a U.S. Government (USG) Information System provided for USG-authorized use only.
+          The USG routinely intercepts and monitors communications.
+          At any time, the USG may inspect and seize data stored on this IS.
+          See User Agreement for details.
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Review one literal banner line
+      lineinfile:
+        path: /etc/issue
+        line: "You are accessing a U.S. Government (USG) Information System"
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Review literal banner block
+      ansible.builtin.blockinfile:
+        path: /etc/issue
+        block: |
+          USG-authorized use only
+          See User Agreement for details.
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Template banner content remains unknown
+      ansible.builtin.template:
+        dest: /etc/issue
+        src: issue.j2
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Assemble banner content remains unknown
+      ansible.builtin.assemble:
+        dest: /etc/issue
+        src: issue.fragments
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Downloaded banner content remains unknown
+      ansible.builtin.get_url:
+        url: "{{ banner_url }}"
+        dest: /etc/issue
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Replacement does not establish effective file text
+      ansible.builtin.replace:
+        path: /etc/issue
+        regexp: "^.*$"
+        replace: "See User Agreement for details."
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Lineinfile dest alias
+      ansible.builtin.lineinfile:
+        dest: /etc/issue
+        line: "USG-authorized use only"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Lineinfile destfile alias
+      lineinfile:
+        destfile: /etc/issue
+        line: "The USG routinely intercepts and monitors communications"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Lineinfile name alias
+      ansible.builtin.lineinfile:
+        name: /etc/issue
+        line: "See User Agreement for details."
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"

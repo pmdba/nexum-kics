@@ -1,0 +1,13 @@
+{
+  "id": "012a421f-0b92-4386-9729-0c58058b0d37",
+  "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review literal password lifetime, faillock, and password-quality declarations in ansible.builtin.lineinfile, copy content, and blockinfile tasks under explicit task-level Red Hat distribution and major-version 9 conditions for RHEL 9 STIG V-258041, V-258054 through V-258057, V-258060, V-258070, V-258102 through V-258104, V-258107, V-258109, V-258111 and V-258112. Findings identify declarations only and do not establish authselect/PAM activation, effective policy, applicability, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "b8986838",
+  "cloudProvider": "redhat",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

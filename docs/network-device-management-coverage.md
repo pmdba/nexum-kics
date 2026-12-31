@@ -473,10 +473,10 @@ checks each new query ID and its fixture findings.
   exact IDs/messages/search keys/line attribution and positive result JSON;
   parse/query failures are zero.
 * Full custom-query-tree scans: passed; Terraform 321 files / 42 queries /
-  520 findings, Ansible 169 files / 28 queries / 392 findings. Both reports
+  520 findings, Ansible 181 files / 34 queries / 542 findings. Both reports
   have zero parse failures and zero query-execution failures. The full-tree
   test checks exact NDM result tuples for all included query IDs.
-* All 70 repository query IDs and description IDs are unique. New SNMP, AAA,
+* All 76 repository query IDs and description IDs are unique. New SNMP, AAA,
   and invalid-logon IDs were checked against all bundled KICS metadata in the
   pinned image; no collision was found.
 

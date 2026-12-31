@@ -1,0 +1,50 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded systemd Ctrl-Alt-Delete Configuration Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Ctrl-Alt-Delete Configuration Review",
+    "severity": "INFO",
+    "line": 14,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Ctrl-Alt-Delete Configuration Review",
+    "severity": "INFO",
+    "line": 24,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Ctrl-Alt-Delete Configuration Review",
+    "severity": "INFO",
+    "line": 34,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Ctrl-Alt-Delete Configuration Review",
+    "severity": "INFO",
+    "line": 44,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Ctrl-Alt-Delete Configuration Review",
+    "severity": "INFO",
+    "line": 52,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Ctrl-Alt-Delete Configuration Review",
+    "severity": "INFO",
+    "line": 60,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded systemd Ctrl-Alt-Delete Configuration Review",
+    "severity": "INFO",
+    "line": 68,
+    "fileName": "positive.yaml"
+  }
+]

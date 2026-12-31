@@ -1,0 +1,13 @@
+{
+  "id": "a66c96ae-5135-4d61-8809-9097d4503881",
+  "queryName": "RHEL 9 Guarded systemd Ctrl-Alt-Delete Configuration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review explicit RHEL 9 task-guarded CtrlAltDelBurstAction declarations at /etc/systemd/system.conf and literal paths under /etc/systemd/system.conf.d/ using supported Ansible configuration modules, including community.general.ini_file. Findings identify task declarations only and do not establish section correctness, effective systemd configuration, drop-in precedence, reload, task execution, host identity or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "1441bb32",
+  "cloudProvider": "redhat",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

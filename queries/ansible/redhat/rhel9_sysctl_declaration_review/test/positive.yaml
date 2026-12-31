@@ -1,0 +1,302 @@
+- name: RHEL 9 guarded sysctl declarations
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: V-257797 kernel.dmesg_restrict
+      ansible.posix.sysctl:
+        key: kernel.dmesg_restrict
+        val: '1'
+        state: present
+        sysctl_file: /etc/sysctl.d/99-rhel9-review.conf
+        reload: false
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257798 kernel.perf_event_paranoid
+      ansible.posix.sysctl:
+        name: kernel.perf_event_paranoid
+        value: '2'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257799 kernel.kexec_load_disabled
+      ansible.posix.sysctl:
+        name: kernel.kexec_load_disabled
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257800 kernel.kptr_restrict
+      ansible.posix.sysctl:
+        name: kernel.kptr_restrict
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257801 fs.protected_hardlinks
+      ansible.posix.sysctl:
+        name: fs.protected_hardlinks
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257802 fs.protected_symlinks
+      ansible.posix.sysctl:
+        name: fs.protected_symlinks
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257803 kernel.core_pattern
+      ansible.posix.sysctl:
+        name: kernel.core_pattern
+        value: '|/bin/false'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257809 kernel.randomize_va_space
+      ansible.posix.sysctl:
+        name: kernel.randomize_va_space
+        value: '2'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257810 kernel.unprivileged_bpf_disabled
+      ansible.posix.sysctl:
+        name: kernel.unprivileged_bpf_disabled
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257811 kernel.yama.ptrace_scope
+      ansible.posix.sysctl:
+        name: kernel.yama.ptrace_scope
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257816 user.max_user_namespaces
+      ansible.posix.sysctl:
+        name: user.max_user_namespaces
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257942 net.core.bpf_jit_harden
+      ansible.posix.sysctl:
+        name: net.core.bpf_jit_harden
+        value: '2'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257957 net.ipv4.tcp_syncookies
+      ansible.posix.sysctl:
+        name: net.ipv4.tcp_syncookies
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257958 net.ipv4.conf.all.accept_redirects
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.all.accept_redirects
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257959 net.ipv4.conf.all.accept_source_route
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.all.accept_source_route
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257960 net.ipv4.conf.all.log_martians
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.all.log_martians
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257961 net.ipv4.conf.default.log_martians
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.default.log_martians
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257962 net.ipv4.conf.all.rp_filter
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.all.rp_filter
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257963 net.ipv4.conf.default.accept_redirects
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.default.accept_redirects
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257964 net.ipv4.conf.default.accept_source_route
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.default.accept_source_route
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257965 net.ipv4.conf.default.rp_filter
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.default.rp_filter
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257966 net.ipv4.icmp_echo_ignore_broadcasts
+      ansible.posix.sysctl:
+        name: net.ipv4.icmp_echo_ignore_broadcasts
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257967 net.ipv4.icmp_ignore_bogus_error_responses
+      ansible.posix.sysctl:
+        name: net.ipv4.icmp_ignore_bogus_error_responses
+        value: '1'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257968 net.ipv4.conf.all.send_redirects
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.all.send_redirects
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257969 net.ipv4.conf.default.send_redirects
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.default.send_redirects
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257970 net.ipv4.conf.all.forwarding
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.all.forwarding
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257971 net.ipv6.conf.all.accept_ra
+      ansible.posix.sysctl:
+        name: net.ipv6.conf.all.accept_ra
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257972 net.ipv6.conf.all.accept_redirects
+      ansible.posix.sysctl:
+        name: net.ipv6.conf.all.accept_redirects
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257973 net.ipv6.conf.all.accept_source_route
+      ansible.posix.sysctl:
+        name: net.ipv6.conf.all.accept_source_route
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257974 net.ipv6.conf.all.forwarding
+      ansible.posix.sysctl:
+        name: net.ipv6.conf.all.forwarding
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257975 net.ipv6.conf.default.accept_ra
+      ansible.posix.sysctl:
+        name: net.ipv6.conf.default.accept_ra
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257976 net.ipv6.conf.default.accept_redirects
+      ansible.posix.sysctl:
+        name: net.ipv6.conf.default.accept_redirects
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257977 net.ipv6.conf.default.accept_source_route
+      ansible.posix.sysctl:
+        name: net.ipv6.conf.default.accept_source_route
+        value: '0'
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'

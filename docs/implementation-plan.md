@@ -1,5 +1,89 @@
 # Implementation plan
 
+## Red Hat Enterprise Linux 9 STIG V2R10
+
+The official Cyber Exchange archive
+`https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip`
+was downloaded on 2026-12-30. Its SHA-256 is
+`a9a212444ac39060c6d6ecd3d8113c4e51ce4094ce50f760aaec792945c3d111`; its
+embedded `U_RHEL_9_STIG_V2R10_Manual-xccdf.xml` SHA-256 is
+`3fcb716d5ca2bf539460b7baca42c1a6a65e1faff619737b1e88ffb25db87541`.
+The XCCDF status date is 2026-09-29, and the archive release label is
+Release 10, Benchmark Date 30 Sep 2026. All 445 rule IDs, versions, severities,
+titles, descriptions, checks, fixes and exact Rule XPaths are reconciled to
+the official archive in the guide-specific source inventory. The archive URL,
+retrieval date and archive/XCCDF hashes are retained in
+[`source-manifest.json`](source-manifest.json); no mirror was needed.
+
+Eight Ansible INFO review queries are implemented for 111 distinct controls:
+service/file/configuration declarations (V-257779, V-257782, V-257783, V-257785, V-257786, V-257818, V-257936, V-257944,
+V-258036, V-258039), 30 package declarations, and 33 `ansible.posix.sysctl`
+declarations (V-257797–V-257803, V-257809–V-257811, V-257816, V-257942,
+V-257957–V-257977), plus 19 SSH directives (V-257981–V-257986,
+V-257992–V-257996, V-258003–V-258009, V-258011), and 14 account-policy
+settings (V-258041, V-258054–V-258057, V-258060, V-258070, V-258102–V-258104,
+V-258107, V-258109, V-258111, V-258112), plus partial SSH file-metadata
+reviews for V-257997, V-257998, V-258000 and V-258001 and a partial
+systemd-manager directive review for V-257784. Service/file, package, SSH,
+account-policy and systemd-manager core schemas are sourced to stable
+`ansible-core` 2.20.12; sysctl is sourced to `ansible.posix` 2.2.2 and its
+versioned upstream module source; the systemd-manager review also verifies
+`community.general.ini_file` 14.1.0 against its official documentation and
+versioned upstream source tag (retrieved 2026-12-30). Exact control-to-query
+mappings, source values, defaults, alias/missing/null/template handling,
+fixture coverage and limitations are recorded per control in
+[`rhel-9-stig-mapping.csv`](rhel-9-stig-mapping.csv).
+
+V-257779 has a guarded `/etc/issue` INFO review for seven ansible-core file
+modules and tested `lineinfile` path aliases. It counts five short phrase
+markers from the official check text without asserting that the notice is
+exact or effective. The official check
+and fix differ in whitespace around `interests--not` / `interests -- not`;
+the query preserves this unresolved source discrepancy and requires manual
+review of approved notice text.
+
+V-257784's query
+`a66c96ae-5135-4d61-8809-9097d4503881` reviews declarations for
+`[Manager] CtrlAltDelBurstAction=none` across `lineinfile`, `copy`,
+`blockinfile`, `template`, `replace`, `assemble`, and `get_url`, plus
+`community.general.ini_file`. Literal target paths and exact task-level RHEL 9
+guards are required. Templated, assembled, downloaded, and dynamic replacement
+content remain unknown; INI section context across file-writing modules,
+effective/drop-in precedence, daemon reload, task execution and runtime state
+are not evaluated. `unarchive` and `ansible.posix.synchronize` were assessed
+but not selected because the task does not safely identify the target file or
+destination metadata.
+
+The SSH metadata review covers `ansible.builtin.file`, `copy`, `template`,
+`assemble`, `get_url`, `lineinfile` and `blockinfile` declarations for its four mapped controls,
+using the versioned `ansible-core` 2.20.12 schemas and exact source-listed
+paths. It reports declarations only; rendered content, task ordering and
+effective file metadata remain unknown. V-257999 was assessed as a runtime
+blocker: an Ansible `command`/`shell` declaration cannot establish the output
+of `rpm --verify openssh-server`, so no result predicate is implemented.
+The `unarchive` and `ansible.posix.synchronize` metadata schemas were assessed
+but not selected: archive members and the synchronize destination host/source
+metadata are not sufficiently identifiable from the task declaration alone.
+
+All eight queries require explicit literal task-level Red Hat distribution
+and major-version-9 conditions in the parsed Ansible task. These conditions do
+not prove host identity or task execution. Reports review declared
+configuration only; they do not establish effective service/package/kernel
+state, applicability, approved exceptions, policy approval or compliance.
+Commands, templates, dynamic expressions, loops/includes and runtime behavior
+are not evaluated beyond literal task fields KICS exposes. Terraform image
+IDs, names, metadata and user data do not establish RHEL 9 identity; no
+Terraform candidate is implemented.
+
+Enumeration is complete, but representation coverage is not. Continue
+systematic provider/module/schema/parser assessment for the remaining controls
+and alternative representations. Account, audit, cryptographic-policy,
+firewall, PAM, file metadata, boot, logging and remaining SSH candidates are
+not yet exhausted; all Terraform representations remain unassessed. Keep
+every source control separate and preserve unsupported, manual/runtime,
+unverified and blocked states. Findings and clean scans are not compliance
+determinations.
+
 ## Network Device Management SRG V5R5
 
 The official NDM V5R5 archive was retrieved and all 99 rule identifiers,
@@ -122,7 +206,7 @@ Terraform 2 files / 7 findings and Ansible 2 files / 9 findings. V-202132
 isolated fixtures passed: Terraform 2 / 5 and Ansible 2 / 6. V-202019
 isolated fixtures passed: Terraform 2 / 6. Full custom-query-tree tests
 passed with zero parse or query failures: Terraform 321 files / 42 queries /
-520 findings; Ansible 169 files / 28 queries / 392
+520 findings; Ansible 185 files / 36 queries / 633
 findings. Exact expected
 findings, including unknown, dynamic, alias and unrelated cases, are checked
 in isolated and full-tree runs. Existing CI discovers the tests and publishes

@@ -54,13 +54,56 @@ from test_ndm_invalid_logon_lockout import (
     EXPECTED as NDM_LOCKOUT_EXPECTED,
     TF_ID as NDM_LOCKOUT_T_ID,
 )
+from test_rhel9_service_declaration_review import (
+    EXPECTED as RHEL9_EXPECTED,
+    FILE_SUFFIX as RHEL9_FILE_SUFFIX,
+    QUERY_ID as RHEL9_QUERY_ID,
+    SUFFIX as RHEL9_SERVICE_SUFFIX,
+)
+from test_rhel9_package_declaration_review import (
+    EXPECTED as RHEL9_PACKAGE_EXPECTED,
+    QUERY_ID as RHEL9_PACKAGE_QUERY_ID,
+    SUFFIX as RHEL9_PACKAGE_SUFFIX,
+)
+from test_rhel9_sysctl_declaration_review import (
+    EXPECTED as RHEL9_SYSCTL_EXPECTED,
+    QUERY_ID as RHEL9_SYSCTL_QUERY_ID,
+    SUFFIX as RHEL9_SYSCTL_SUFFIX,
+)
+from test_rhel9_ssh_declaration_review import (
+    EXPECTED as RHEL9_SSH_EXPECTED,
+    QUERY_ID as RHEL9_SSH_QUERY_ID,
+    SUFFIX as RHEL9_SSH_SUFFIX,
+)
+from test_rhel9_account_policy_declaration_review import (
+    EXPECTED as RHEL9_ACCOUNT_POLICY_EXPECTED,
+    QUERY_ID as RHEL9_ACCOUNT_POLICY_QUERY_ID,
+    SUFFIX as RHEL9_ACCOUNT_POLICY_SUFFIX,
+)
+from test_rhel9_ssh_file_metadata_review import (
+    EXPECTED as RHEL9_SSH_FILE_EXPECTED,
+    SSH_DECLARATION_FIXTURE_EXPECTED as RHEL9_SSH_FILE_CROSS_EXPECTED,
+    QUERY_ID as RHEL9_SSH_FILE_QUERY_ID,
+    SUFFIX as RHEL9_SSH_FILE_SUFFIX,
+)
+from test_rhel9_systemd_ctrl_alt_del_declaration_review import (
+    EXPECTED as RHEL9_SYSTEMD_EXPECTED,
+    INI_SUFFIX as RHEL9_SYSTEMD_INI_SUFFIX,
+    QUERY_ID as RHEL9_SYSTEMD_QUERY_ID,
+    TEXT_SUFFIX as RHEL9_SYSTEMD_TEXT_SUFFIX,
+)
+from test_rhel9_login_banner_content_review import (
+    EXPECTED as RHEL9_BANNER_EXPECTED,
+    QUERY_ID as RHEL9_BANNER_QUERY_ID,
+    SUFFIX as RHEL9_BANNER_SUFFIX,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = (
     "checkmarx/kics@sha256:"
     "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
 )
-TREE_COUNTS = {"Terraform": (321, 42), "Ansible": (169, 28)}
+TREE_COUNTS = {"Terraform": (321, 42), "Ansible": (185, 36)}
 NDM_QUERY_EXPECTED = {
     "Terraform": {
         NDM_T_ID: NDM_EXPECTED["terraform"],
@@ -79,6 +122,38 @@ NDM_QUERY_EXPECTED = {
         NDM_SNMP_A_ID: NDM_SNMP_EXPECTED["ansible"],
         NDM_AAA_A_ID: NDM_AAA_EXPECTED["ansible"],
     },
+}
+RHEL9_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_QUERY_ID: RHEL9_EXPECTED},
+}
+RHEL9_PACKAGE_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_PACKAGE_QUERY_ID: RHEL9_PACKAGE_EXPECTED},
+}
+RHEL9_SYSCTL_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_SYSCTL_QUERY_ID: RHEL9_SYSCTL_EXPECTED},
+}
+RHEL9_SSH_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_SSH_QUERY_ID: RHEL9_SSH_EXPECTED},
+}
+RHEL9_ACCOUNT_POLICY_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_ACCOUNT_POLICY_QUERY_ID: RHEL9_ACCOUNT_POLICY_EXPECTED},
+}
+RHEL9_SSH_FILE_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_SSH_FILE_QUERY_ID: RHEL9_SSH_FILE_EXPECTED},
+}
+RHEL9_SYSTEMD_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_SYSTEMD_QUERY_ID: RHEL9_SYSTEMD_EXPECTED},
+}
+RHEL9_BANNER_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_BANNER_QUERY_ID: RHEL9_BANNER_EXPECTED},
 }
 NIP_QUERY_IDS = {
     "Terraform": {
@@ -172,6 +247,38 @@ def scan(platform, output_dir):
         platform,
         set(NDM_QUERY_EXPECTED[platform]) - set(query_ids),
     )
+    assert set(RHEL9_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_PACKAGE_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_PACKAGE_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_SYSCTL_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_SYSCTL_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_SSH_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_SSH_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_ACCOUNT_POLICY_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_ACCOUNT_POLICY_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_SSH_FILE_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_SSH_FILE_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_SYSTEMD_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_SYSTEMD_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_BANNER_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_BANNER_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
     if platform == "Terraform":
         query = next(query for query in report["queries"] if query["query_id"] == DPI_QUERY_ID)
         actual = [
@@ -223,6 +330,214 @@ def scan(platform, output_dir):
         ]
         assert ndm_query["severity"] == "INFO"
         assert sorted(ndm_actual) == sorted(ndm_expected), ndm_actual
+    for rhel_id, rhel_expected in RHEL9_QUERY_EXPECTED[platform].items():
+        rhel_query = next(
+            query for query in report["queries"] if query["query_id"] == rhel_id
+        )
+        rhel_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in rhel_query["files"]
+            if "/redhat/rhel9_service_declaration_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        rhel_expected_full = [
+            (
+                filename,
+                line,
+                key,
+                f"{value}. "
+                f"{RHEL9_FILE_SUFFIX if 'V-258039' in key else RHEL9_SERVICE_SUFFIX}",
+            )
+            for filename, line, key, value in rhel_expected
+        ]
+        assert rhel_query["severity"] == "INFO"
+        assert sorted(rhel_actual) == sorted(rhel_expected_full), rhel_actual
+    for package_id, package_expected in RHEL9_PACKAGE_QUERY_EXPECTED[platform].items():
+        package_query = next(
+            query for query in report["queries"] if query["query_id"] == package_id
+        )
+        package_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in package_query["files"]
+            if "/redhat/rhel9_package_declaration_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        package_expected_full = [
+            (filename, line, key, f"{value}. {RHEL9_PACKAGE_SUFFIX}")
+            for filename, line, key, value in package_expected
+        ]
+        assert package_query["severity"] == "INFO"
+        assert sorted(package_actual) == sorted(package_expected_full), package_actual
+    for sysctl_id, sysctl_expected in RHEL9_SYSCTL_QUERY_EXPECTED[platform].items():
+        sysctl_query = next(
+            query for query in report["queries"] if query["query_id"] == sysctl_id
+        )
+        sysctl_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in sysctl_query["files"]
+            if "/redhat/rhel9_sysctl_declaration_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        sysctl_expected_full = [
+            (filename, line, key, f"{value}. {RHEL9_SYSCTL_SUFFIX}")
+            for filename, line, key, value in sysctl_expected
+        ]
+        assert sysctl_query["severity"] == "INFO"
+        assert sorted(sysctl_actual) == sorted(sysctl_expected_full), sysctl_actual
+    for ssh_id, ssh_expected in RHEL9_SSH_QUERY_EXPECTED[platform].items():
+        ssh_query = next(
+            query for query in report["queries"] if query["query_id"] == ssh_id
+        )
+        ssh_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in ssh_query["files"]
+            if "/redhat/rhel9_ssh_declaration_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        ssh_expected_full = [
+            (filename, line, key, f"{value}. {RHEL9_SSH_SUFFIX}")
+            for filename, line, key, value in ssh_expected
+        ]
+        assert ssh_query["severity"] == "INFO"
+        assert sorted(ssh_actual) == sorted(ssh_expected_full), ssh_actual
+    for account_id, account_expected in RHEL9_ACCOUNT_POLICY_QUERY_EXPECTED[platform].items():
+        account_query = next(
+            query for query in report["queries"] if query["query_id"] == account_id
+        )
+        account_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in account_query["files"]
+            if "/redhat/rhel9_account_policy_declaration_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        account_expected_full = [
+            (filename, line, key, f"{value}. {RHEL9_ACCOUNT_POLICY_SUFFIX}")
+            for filename, line, key, value in account_expected
+        ]
+        assert account_query["severity"] == "INFO"
+        assert sorted(account_actual) == sorted(account_expected_full), account_actual
+    for ssh_file_id, ssh_file_expected in RHEL9_SSH_FILE_QUERY_EXPECTED[platform].items():
+        ssh_file_query = next(
+            query for query in report["queries"] if query["query_id"] == ssh_file_id
+        )
+        ssh_file_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in ssh_file_query["files"]
+            if "/redhat/rhel9_ssh_file_metadata_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        ssh_file_expected_full = [
+            (filename, line, key, f"{value}. {RHEL9_SSH_FILE_SUFFIX}")
+            for filename, line, key, value in ssh_file_expected
+        ]
+        assert ssh_file_query["severity"] == "INFO"
+        assert sorted(ssh_file_actual) == sorted(ssh_file_expected_full), ssh_file_actual
+        if platform == "Ansible":
+            ssh_file_cross_actual = [
+                (
+                    Path(item["file_name"]).name,
+                    item["line"],
+                    item["search_key"],
+                    item["actual_value"],
+                )
+                for item in ssh_file_query["files"]
+                if "/redhat/rhel9_ssh_declaration_review/test/"
+                in item["file_name"].replace("\\", "/")
+            ]
+            ssh_file_cross_expected_full = [
+                (filename, line, key, f"{value}. {RHEL9_SSH_FILE_SUFFIX}")
+                for filename, line, key, value in RHEL9_SSH_FILE_CROSS_EXPECTED
+            ]
+            assert sorted(ssh_file_cross_actual) == sorted(
+                ssh_file_cross_expected_full
+            ), ssh_file_cross_actual
+            assert len(ssh_file_query["files"]) == (
+                len(ssh_file_expected_full) + len(ssh_file_cross_expected_full)
+            ), ssh_file_query["files"]
+    for systemd_id, systemd_expected in RHEL9_SYSTEMD_QUERY_EXPECTED[platform].items():
+        systemd_query = next(
+            query for query in report["queries"] if query["query_id"] == systemd_id
+        )
+        systemd_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in systemd_query["files"]
+            if "/redhat/rhel9_systemd_ctrl_alt_del_declaration_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        systemd_expected_full = [
+            (
+                filename,
+                line,
+                key,
+                f"{value}. "
+                f"{RHEL9_SYSTEMD_INI_SUFFIX if 'option=CtrlAltDelBurstAction' in value else RHEL9_SYSTEMD_TEXT_SUFFIX}",
+            )
+            for filename, line, key, value, _ in systemd_expected
+        ]
+        assert systemd_query["severity"] == "INFO"
+        assert sorted(systemd_actual) == sorted(systemd_expected_full), systemd_actual
+        assert len(systemd_query["files"]) == len(systemd_expected_full), (
+            systemd_query["files"]
+        )
+    for banner_id, banner_expected in RHEL9_BANNER_QUERY_EXPECTED[platform].items():
+        banner_query = next(
+            query for query in report["queries"] if query["query_id"] == banner_id
+        )
+        banner_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in banner_query["files"]
+            if "/redhat/rhel9_login_banner_content_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        banner_expected_full = [
+            (filename, line, key, f"{value}. {RHEL9_BANNER_SUFFIX}")
+            for filename, line, key, value in banner_expected
+        ]
+        assert banner_query["severity"] == "INFO"
+        assert sorted(banner_actual) == sorted(banner_expected_full), banner_actual
+        assert len(banner_query["files"]) == len(banner_expected_full), (
+            banner_query["files"]
+        )
     print(
         f"{platform}: {report['files_parsed']} files, "
         f"{report['queries_total']} custom queries, "

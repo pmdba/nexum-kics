@@ -1,0 +1,119 @@
+- name: Declarations guarded for RHEL 9
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: Ensure journald is enabled
+      ansible.builtin.systemd_service:
+        name: systemd-journald
+        state: started
+        enabled: true
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Mask debug shell
+      systemd:
+        name: debug-shell.service
+        state: stopped
+        enabled: false
+        masked: true
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Disable and mask kdump
+      ansible.builtin.systemd:
+        name: kdump
+        state: stopped
+        enabled: false
+        masked: true
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Keep firewalld active
+      ansible.builtin.service:
+        name: firewalld
+        state: started
+        enabled: true
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Enable the clock daemon
+      service:
+        name: chronyd
+        state: started
+        enabled: true
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Activate USBGuard
+      ansible.builtin.systemd_service:
+        name: usbguard
+        state: started
+        enabled: true
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Declare both Bluetooth module directives
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/bluetooth.conf
+        content: |
+          install bluetooth /bin/false
+          blacklist bluetooth
+        mode: "0644"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Declare the Bluetooth blacklist line
+      ansible.builtin.lineinfile:
+        path: /etc/modprobe.d/bluetooth.conf
+        line: blacklist bluetooth
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Declare the Bluetooth install directive through module aliases
+      lineinfile:
+        dest: /etc/modprobe.conf
+        value: install bluetooth /bin/false
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unrelated service
+      ansible.builtin.service:
+        name: sshd
+        state: started
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Same target on another distribution
+      ansible.builtin.service:
+        name: firewalld
+        state: started
+      when:
+        - ansible_distribution == "Rocky"
+        - ansible_distribution_major_version == "9"
+
+    - name: Mask the Ctrl-Alt-Delete target
+      ansible.builtin.systemd_service:
+        name: ctrl-alt-del.target
+        state: stopped
+        enabled: false
+        masked: true
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Enable the hardware entropy gatherer service
+      ansible.builtin.systemd_service:
+        name: rngd
+        state: started
+        enabled: true
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"

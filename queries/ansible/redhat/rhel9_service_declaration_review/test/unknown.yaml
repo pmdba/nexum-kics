@@ -1,0 +1,118 @@
+- name: Unknown declarations and selection boundaries
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: Missing unit properties
+      ansible.builtin.systemd_service:
+        name: firewalld
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Null unit properties
+      systemd_service:
+        name: chronyd
+        state: null
+        enabled: null
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Templated unit property
+      ansible.builtin.service:
+        name: usbguard
+        state: "{{ desired_state }}"
+        enabled: "${enable_service}"
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Loop is not expanded
+      ansible.builtin.systemd:
+        name: kdump
+        enabled: false
+      loop:
+        - kdump
+        - another-unit
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unselected because the target name is templated
+      ansible.builtin.systemd_service:
+        name: "{{ unit_name }}"
+        state: started
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unselected because the guard is not an exact RHEL 9 condition
+      ansible.builtin.service:
+        name: firewalld
+        state: started
+      when: "ansible_distribution == 'RedHat' or ansible_distribution_major_version == '9'"
+
+    - name: Incomplete task-level guard does not identify major version 9
+      ansible.builtin.service:
+        name: chronyd
+        state: started
+      when: ansible_distribution == "RedHat"
+
+    - name: Dynamic include is not expanded
+      ansible.builtin.include_tasks: rhel_services.yml
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Bluetooth file with unavailable source content
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/bluetooth.conf
+        src: files/bluetooth.conf
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Bluetooth file with templated content
+      copy:
+        dest: /etc/modprobe.d/bluetooth.conf
+        content: "{{ bluetooth_configuration }}"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Bluetooth directive with null line
+      lineinfile:
+        path: /etc/modprobe.d/bluetooth.conf
+        line: null
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unselected unrelated module configuration
+      ansible.builtin.copy:
+        dest: /etc/modprobe.d/unrelated.conf
+        content: blacklist unrelated
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unselected template configuration
+      ansible.builtin.template:
+        dest: /etc/modprobe.d/bluetooth.conf
+        src: bluetooth.conf.j2
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unassessed blockinfile candidate
+      ansible.builtin.blockinfile:
+        path: /etc/modprobe.d/bluetooth.conf
+        block: blacklist bluetooth
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: rngd service properties are not declared
+      ansible.builtin.systemd_service:
+        name: rngd
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"

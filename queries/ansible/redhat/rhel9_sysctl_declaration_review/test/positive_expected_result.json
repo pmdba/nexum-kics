@@ -1,0 +1,200 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 17,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 26,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 35,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 44,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 53,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 62,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 71,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 80,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 89,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 98,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 107,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 116,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 125,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 134,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 143,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 152,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 161,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 170,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 179,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 188,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 197,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 206,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 215,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 224,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 233,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 242,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 251,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 260,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 269,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 278,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 287,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Sysctl Declaration Review",
+    "severity": "INFO",
+    "line": 296,
+    "fileName": "positive.yaml"
+  }
+]

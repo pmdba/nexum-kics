@@ -1,0 +1,74 @@
+- name: RHEL 9 guarded systemd manager directive declarations
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: Declare burst action in a drop-in
+      ansible.builtin.lineinfile:
+        path: /etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction.conf
+        line: CtrlAltDelBurstAction=none
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Declare manager section in the base configuration
+      ansible.builtin.copy:
+        dest: /etc/systemd/system.conf
+        content: |
+          [Manager]
+          CtrlAltDelBurstAction=none
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Declare exact setting through ini_file
+      community.general.ini_file:
+        path: /etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction.conf
+        section: Manager
+        option: CtrlAltDelBurstAction
+        value: none
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Review a differing literal in a block
+      blockinfile:
+        path: /etc/systemd/system.conf.d/99-local.conf
+        block: |
+          [Manager]
+          CtrlAltDelBurstAction=reboot
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Template content remains unknown
+      ansible.builtin.template:
+        src: templates/system.conf.j2
+        dest: /etc/systemd/system.conf.d/50-template.conf
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Assemble manager configuration from fragments
+      ansible.builtin.assemble:
+        src: files/system.conf.d
+        dest: /etc/systemd/system.conf.d/60-assembled.conf
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Downloaded manager content remains unknown
+      ansible.builtin.get_url:
+        url: https://example.invalid/system.conf
+        dest: /etc/systemd/system.conf.d/70-downloaded.conf
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Replace a literal manager directive
+      ansible.builtin.replace:
+        path: /etc/systemd/system.conf
+        regexp: '^CtrlAltDelBurstAction=.*$'
+        replace: CtrlAltDelBurstAction=none
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'

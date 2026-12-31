@@ -1,0 +1,70 @@
+- name: RHEL 9 guarded SSH unknown and unselected cases
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: Wrong literal value remains review signal
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        line: 'PermitRootLogin yes'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Missing line with parameter selector is unknown
+      lineinfile:
+        dest: /etc/ssh/sshd_config.d/30-auth.conf
+        regexp: '^PermitEmptyPasswords'
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Templated line value is unknown
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        line: 'PermitRootLogin {{ root_login }}'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Templated copy content is unknown
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config
+        content: 'PubkeyAuthentication {{ pubkey_setting }}'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Missing RHEL guard is not selected
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        line: 'PermitRootLogin no'
+
+    - name: Unrelated path is not selected
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/custom.conf
+        line: 'PermitRootLogin no'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Dynamic path is not selected
+      ansible.builtin.lineinfile:
+        path: '{{ ssh_config_path }}'
+        line: 'PermitRootLogin no'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Unrelated directive is not selected
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        line: 'Port 2222'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Source file content is not inferred
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config
+        src: files/sshd_config
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'

@@ -1,0 +1,128 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 15,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 15,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 26,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 34,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 42,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 50,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 58,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 66,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 74,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 82,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 90,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 90,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 100,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 100,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 110,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 118,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 126,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 126,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+    "severity": "INFO",
+    "line": 136,
+    "fileName": "positive.yaml"
+  }
+]
