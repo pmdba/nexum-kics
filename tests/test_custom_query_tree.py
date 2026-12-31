@@ -20,13 +20,66 @@ from test_nip_nat_gateway import (
     T_EXPECTED as NAT_T_EXPECTED,
     T_ID as NAT_T_ID,
 )
+from test_ndm_pre_access_banner import (
+    ANSIBLE_ID as NDM_A_ID,
+    EXPECTED as NDM_EXPECTED,
+    TF_ID as NDM_T_ID,
+)
+from test_ndm_user_authorization import (
+    ANSIBLE_ID as NDM_USER_A_ID,
+    EXPECTED as NDM_USER_EXPECTED,
+    TF_ID as NDM_USER_T_ID,
+)
+from test_ndm_ntp_configuration import (
+    ANSIBLE_ID as NDM_NTP_A_ID,
+    EXPECTED as NDM_NTP_EXPECTED,
+    TF_ID as NDM_NTP_T_ID,
+)
+from test_ndm_remote_log_destinations import (
+    ANSIBLE_ID as NDM_LOG_A_ID,
+    EXPECTED as NDM_LOG_EXPECTED,
+    TF_ID as NDM_LOG_T_ID,
+)
+from test_ndm_snmp_hmac import (
+    ANSIBLE_ID as NDM_SNMP_A_ID,
+    EXPECTED as NDM_SNMP_EXPECTED,
+    TF_ID as NDM_SNMP_T_ID,
+)
+from test_ndm_aaa_authentication import (
+    ANSIBLE_ID as NDM_AAA_A_ID,
+    EXPECTED as NDM_AAA_EXPECTED,
+    TF_ID as NDM_AAA_T_ID,
+)
+from test_ndm_invalid_logon_lockout import (
+    EXPECTED as NDM_LOCKOUT_EXPECTED,
+    TF_ID as NDM_LOCKOUT_T_ID,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = (
     "checkmarx/kics@sha256:"
     "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
 )
-TREE_COUNTS = {"Terraform": (303, 35), "Ansible": (153, 22)}
+TREE_COUNTS = {"Terraform": (321, 42), "Ansible": (169, 28)}
+NDM_QUERY_EXPECTED = {
+    "Terraform": {
+        NDM_T_ID: NDM_EXPECTED["terraform"],
+        NDM_USER_T_ID: NDM_USER_EXPECTED["terraform"],
+        NDM_NTP_T_ID: NDM_NTP_EXPECTED["terraform"],
+        NDM_LOG_T_ID: NDM_LOG_EXPECTED["terraform"],
+        NDM_SNMP_T_ID: NDM_SNMP_EXPECTED["terraform"],
+        NDM_AAA_T_ID: NDM_AAA_EXPECTED["terraform"],
+        NDM_LOCKOUT_T_ID: NDM_LOCKOUT_EXPECTED,
+    },
+    "Ansible": {
+        NDM_A_ID: NDM_EXPECTED["ansible"],
+        NDM_USER_A_ID: NDM_USER_EXPECTED["ansible"],
+        NDM_NTP_A_ID: NDM_NTP_EXPECTED["ansible"],
+        NDM_LOG_A_ID: NDM_LOG_EXPECTED["ansible"],
+        NDM_SNMP_A_ID: NDM_SNMP_EXPECTED["ansible"],
+        NDM_AAA_A_ID: NDM_AAA_EXPECTED["ansible"],
+    },
+}
 NIP_QUERY_IDS = {
     "Terraform": {
         NAT_T_ID,
@@ -115,6 +168,10 @@ def scan(platform, output_dir):
         platform,
         NIP_QUERY_IDS[platform] - set(query_ids),
     )
+    assert set(NDM_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(NDM_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
     if platform == "Terraform":
         query = next(query for query in report["queries"] if query["query_id"] == DPI_QUERY_ID)
         actual = [
@@ -149,6 +206,23 @@ def scan(platform, output_dir):
     ]
     assert query["severity"] == "INFO"
     assert sorted(actual) == sorted(oci_expected), actual
+    for ndm_id, ndm_expected in NDM_QUERY_EXPECTED[platform].items():
+        ndm_query = next(
+            query for query in report["queries"] if query["query_id"] == ndm_id
+        )
+        ndm_actual = [
+            (
+                Path(item["file_name"]).name,
+                item["line"],
+                item["search_key"],
+                item["actual_value"],
+            )
+            for item in ndm_query["files"]
+            if "/cisco/ndm_" in item["file_name"].replace("\\", "/")
+            and "/test/" in item["file_name"].replace("\\", "/")
+        ]
+        assert ndm_query["severity"] == "INFO"
+        assert sorted(ndm_actual) == sorted(ndm_expected), ndm_actual
     print(
         f"{platform}: {report['files_parsed']} files, "
         f"{report['queries_total']} custom queries, "

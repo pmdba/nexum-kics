@@ -1,0 +1,13 @@
+{
+  "id": "c2b431a6-8c0b-445b-88f9-9bc8c60c0716",
+  "queryName": "Cisco NDM NTP Configuration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared IOS, NX-OS and EOS NTP authentication, key and source settings for NDM V-202112, V-264307 and V-264308. This signal does not establish approved cryptography, authoritative time sources, clock synchronization, device applicability or deployed state.",
+  "descriptionUrl": "https://github.com/ansible-collections/cisco.ios/blob/v12.0.0/plugins/modules/ios_ntp_global.py",
+  "platform": "Ansible",
+  "descriptionID": "59e11500",
+  "cloudProvider": "cisco",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

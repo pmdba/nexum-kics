@@ -1,0 +1,10 @@
+- name: Unknown user privilege and dynamic role list
+  cisco.ios.ios_user:
+    name: "{{ username }}"
+    privilege: "{{ requested_privilege }}"
+    aggregate: "{{ local_users }}"
+
+- name: Missing role and privilege
+  cisco.ios.ios_user:
+    name: guest
+    privilege: null

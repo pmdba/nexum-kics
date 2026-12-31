@@ -1,0 +1,13 @@
+{
+  "id": "3fa39e8a-4c7a-4195-aeb2-e9b275fcac90",
+  "queryName": "Cisco NDM Remote Log Destinations Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review literal IOS, NX-OS and EOS remote log destination declarations for NDM V-202127 and V-213467. Counts do not establish audit-record forwarding, central-server status, boundary-device applicability, alert forwarding, operational delivery or deployed state.",
+  "descriptionUrl": "https://github.com/ansible-collections/cisco.ios/blob/v12.0.0/plugins/modules/ios_logging_global.py",
+  "platform": "Ansible",
+  "descriptionID": "0a97d635",
+  "cloudProvider": "cisco",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

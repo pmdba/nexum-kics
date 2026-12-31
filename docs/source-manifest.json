@@ -34,9 +34,14 @@
     "version": "V5R5",
     "release_date": "Release: 5 Benchmark Date: 01 Jul 2026",
     "control_count": 99,
+    "source_catalog_url": "https://www.cyber.mil/stigs/downloads",
     "source_archive_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip",
+    "source_archive_sha256": "d6f4415ed5cb4d4c5e589b3e8060203f43742b490aa30be479c774c6ef292a92",
     "source_xccdf_filename": "U_NDM_SRG_V5R5_Manual-xccdf.xml",
-    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_NDM_SRG_V5R5_Manual-xccdf.xml"
+    "official_xccdf_sha256": "b63793befe19ba4ede75f8ed2155c97942b96571339cb6faa2599c646995b3cb",
+    "official_archive_retrieved_date": "2026-12-30",
+    "xccdf_status_date": "2026-05-23",
+    "official_archive_status": "Retrieved from the official archive URL on 2026-12-30; archive SHA-256 and embedded XCCDF SHA-256 recorded. All 99 rule IDs, versions, severities and titles match the repository inventory."
   },
   "rhel": {
     "guide": "Red Hat Enterprise Linux 9 STIG",

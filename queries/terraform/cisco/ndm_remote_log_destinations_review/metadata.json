@@ -1,0 +1,13 @@
+{
+  "id": "e4d09706-4aaf-4775-b6af-dff21eee14e5",
+  "queryName": "Cisco NDM Remote Log Destinations Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review literal Cisco IOS XE and NX-OS remote log destination declarations for NDM V-202127 and V-213467. Counts do not establish audit-record forwarding, central-server status, boundary-device applicability, alert forwarding, operational delivery or deployed state.",
+  "descriptionUrl": "https://github.com/CiscoDevNet/terraform-provider-iosxe/blob/v1.3.0/docs/resources/logging.md",
+  "platform": "Terraform",
+  "descriptionID": "15a572ec",
+  "cloudProvider": "cisco",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

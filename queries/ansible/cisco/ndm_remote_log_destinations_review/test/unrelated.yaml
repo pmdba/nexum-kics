@@ -1,0 +1,11 @@
+---
+- name: Do not infer structured logging from arbitrary commands
+  hosts: routers
+  tasks:
+    - name: Raw logging command
+      cisco.ios.ios_config:
+        lines:
+          - logging host 192.0.2.99
+    - name: Unrelated task
+      ansible.builtin.debug:
+        msg: "no remote logging module"

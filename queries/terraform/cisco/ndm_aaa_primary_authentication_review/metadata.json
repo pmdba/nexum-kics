@@ -1,0 +1,13 @@
+{
+  "id": "f80f3c7c-4e88-46a4-97a3-6c64a187c48c",
+  "queryName": "Cisco IOS XE NDM AAA Primary Authentication Method Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared IOS XE login method-list primary server-group references for NDM V-202132. A group reference does not establish server membership, use on management lines, effective authentication or boundary-device applicability.",
+  "descriptionUrl": "https://github.com/CiscoDevNet/terraform-provider-iosxe/blob/v1.3.0/docs/resources/aaa_authentication.md",
+  "platform": "Terraform",
+  "descriptionID": "c8de7823",
+  "cloudProvider": "cisco",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

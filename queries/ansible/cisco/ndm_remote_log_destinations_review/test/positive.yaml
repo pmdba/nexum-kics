@@ -1,0 +1,26 @@
+---
+- name: IOS remote log settings
+  hosts: routers
+  tasks:
+    - name: IOS syslog hosts
+      cisco.ios.ios_logging_global:
+        config:
+          hosts:
+            - hostname: 192.0.2.40
+            - host: 192.0.2.41
+
+    - name: NX-OS syslog host
+      nxos_logging_global:
+        config:
+          hosts:
+            - host: 192.0.2.50
+
+    - name: EOS global and VRF syslog hosts
+      arista.eos.eos_logging_global:
+        config:
+          hosts:
+            - name: 192.0.2.60
+          vrfs:
+            - name: management
+              hosts:
+                - name: 192.0.2.61

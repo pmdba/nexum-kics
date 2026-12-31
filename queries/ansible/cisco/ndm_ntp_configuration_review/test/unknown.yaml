@@ -1,0 +1,20 @@
+---
+- name: IOS unknown NTP configuration
+  hosts: routers
+  tasks:
+    - name: Missing NTP settings
+      ios_ntp_global:
+        config: {}
+
+    - name: Templated NX-OS NTP values
+      cisco.nxos.nxos_ntp_global:
+        config:
+          authenticate: "{{ ntp_authentication }}"
+          servers: "{{ ntp_sources }}"
+      loop: "{{ ntp_tasks }}"
+
+    - name: Null EOS NTP values
+      eos_ntp_global:
+        config:
+          authenticate: null
+          servers: null

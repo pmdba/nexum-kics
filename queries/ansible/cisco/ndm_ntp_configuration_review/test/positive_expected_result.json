@@ -1,0 +1,20 @@
+[
+  {
+    "queryName": "Cisco NDM NTP Configuration Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Cisco NDM NTP Configuration Review",
+    "severity": "INFO",
+    "line": 18,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Cisco NDM NTP Configuration Review",
+    "severity": "INFO",
+    "line": 28,
+    "fileName": "positive.yaml"
+  }
+]

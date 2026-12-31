@@ -1,0 +1,13 @@
+{
+  "id": "fc28272f-e930-44f7-94c1-ddf039415558",
+  "queryName": "NX-OS NDM AAA Server Host Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared NX-OS AAA server-host type and address for NDM V-202132. A server-host declaration does not establish primary method order, server-group membership, effective authentication or boundary-device applicability; shared secrets are not reported.",
+  "descriptionUrl": "https://github.com/ansible-collections/cisco.nxos/blob/v14.1.0/docs/cisco.nxos.nxos_aaa_server_host_module.rst",
+  "platform": "Ansible",
+  "descriptionID": "32a19623",
+  "cloudProvider": "cisco",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

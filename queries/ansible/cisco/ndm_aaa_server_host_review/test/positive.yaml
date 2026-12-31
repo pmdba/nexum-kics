@@ -1,0 +1,19 @@
+- name: NX-OS AAA server hosts
+  hosts: switches
+  tasks:
+    - name: Configure primary RADIUS server host
+      cisco.nxos.nxos_aaa_server_host:
+        server_type: radius
+        address: 192.0.2.10
+        key: fixture-secret-not-reported
+
+    - name: Configure secondary TACACS server host
+      nxos_aaa_server_host:
+        server_type: tacacs
+        address: aaa-backup.example.invalid
+        key: fixture-secret-not-reported
+
+    - name: Unrelated generic NX-OS CLI task is not inspected
+      cisco.nxos.nxos_config:
+        lines:
+          - "radius-server host 192.0.2.20 key fixture-secret-not-reported"

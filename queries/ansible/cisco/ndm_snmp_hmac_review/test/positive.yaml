@@ -1,0 +1,57 @@
+- name: SNMPv3 users with IOS SHA-2 auth
+  hosts: routers
+  tasks:
+    - name: IOS SNMP user with SHA-2 authentication
+      cisco.ios.ios_snmp_server:
+        config:
+          users:
+            - username: audit-reader
+              authentication:
+                algorithm: sha-2
+              auth_option: 256
+              auth_password: fixture-secret-not-reported
+
+    - name: NX-OS SNMPv3 auth user
+      nxos_snmp_server:
+        config:
+          users:
+            auth:
+              - user: audit-reader
+                authentication:
+                  algorithm: sha-256
+                password: fixture-secret-not-reported
+
+    - name: EOS SNMP user auth and localized declarations
+      arista.eos.eos_snmp_server:
+        config:
+          users:
+            - username: audit-reader
+              auth:
+                algorithm: hmac-sha-256
+              localized:
+                algorithm: hmac-sha-256
+              auth_password: fixture-secret-not-reported
+
+    - name: Junos USM user auth declaration
+      junipernetworks.junos.junos_snmp_server:
+        config:
+          usm:
+            local_engine:
+              users:
+                - username: audit-reader
+                  authentication_sha: fixture-secret-not-reported
+
+    - name: VyOS trap-target user auth declaration
+      vyos.vyos.vyos_snmp_server:
+        config:
+          trap_target:
+            users:
+              - username: audit-reader
+                authentication:
+                  type: sha
+                  password: fixture-secret-not-reported
+
+    - name: Unrelated raw CLI configuration is not inspected
+      cisco.ios.ios_config:
+        lines:
+          - "snmp-server user audit auth sha fixture-secret-not-reported"

@@ -1,0 +1,22 @@
+- name: NX-OS AAA server host unknown and loop cases
+  hosts: switches
+  tasks:
+    - name: Server type without an address
+      nxos_aaa_server_host:
+        server_type: radius
+
+    - name: Templated server address
+      cisco.nxos.nxos_aaa_server_host:
+        server_type: tacacs
+        address: "{{ aaa_server_address }}"
+
+    - name: Null server address
+      nxos_aaa_server_host:
+        server_type: radius
+        address: null
+
+    - name: AAA host task loop is not expanded
+      nxos_aaa_server_host:
+        server_type: "{{ item.type }}"
+        address: "{{ item.address }}"
+      loop: "{{ aaa_servers }}"

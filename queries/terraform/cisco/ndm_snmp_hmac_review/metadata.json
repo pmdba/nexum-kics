@@ -1,0 +1,13 @@
+{
+  "id": "2aa70fe8-00c5-46a8-84e1-295dcafadb17",
+  "queryName": "Cisco NDM SNMP HMAC Authentication Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared Cisco IOS XE and NX-OS SNMP user authentication algorithm settings for NDM V-202111. Declarations do not establish FIPS validation, cryptographic module mode, applicability or deployed state.",
+  "descriptionUrl": "https://github.com/CiscoDevNet/terraform-provider-iosxe/blob/v1.3.0/docs/resources/snmp_server.md",
+  "platform": "Terraform",
+  "descriptionID": "f625fda0",
+  "cloudProvider": "cisco",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "queryName": "NX-OS NDM AAA Server Host Declaration Review",
+    "severity": "INFO",
+    "line": 5,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "NX-OS NDM AAA Server Host Declaration Review",
+    "severity": "INFO",
+    "line": 11,
+    "fileName": "positive.yaml"
+  }
+]

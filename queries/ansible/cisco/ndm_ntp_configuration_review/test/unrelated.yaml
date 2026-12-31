@@ -1,0 +1,12 @@
+---
+- name: Unrelated task types
+  hosts: routers
+  tasks:
+    - name: Do not infer device NTP from raw commands
+      cisco.ios.ios_config:
+        lines:
+          - ntp authenticate
+          - ntp server 192.0.2.99
+    - name: Non-network-device task
+      ansible.builtin.debug:
+        msg: "not NTP module configuration"

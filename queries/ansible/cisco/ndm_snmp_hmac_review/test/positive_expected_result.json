@@ -1,0 +1,32 @@
+[
+  {
+    "queryName": "Network Device NDM SNMP HMAC Authentication Review",
+    "severity": "INFO",
+    "line": 5,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Network Device NDM SNMP HMAC Authentication Review",
+    "severity": "INFO",
+    "line": 15,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Network Device NDM SNMP HMAC Authentication Review",
+    "severity": "INFO",
+    "line": 25,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Network Device NDM SNMP HMAC Authentication Review",
+    "severity": "INFO",
+    "line": 36,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Network Device NDM SNMP HMAC Authentication Review",
+    "severity": "INFO",
+    "line": 45,
+    "fileName": "positive.yaml"
+  }
+]

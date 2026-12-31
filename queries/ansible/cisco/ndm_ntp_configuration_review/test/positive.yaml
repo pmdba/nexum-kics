@@ -1,0 +1,37 @@
+---
+- name: IOS time synchronization declaration
+  hosts: routers
+  tasks:
+    - name: IOS NTP source with key reference
+      cisco.ios.ios_ntp_global:
+        config:
+          authenticate: true
+          authentication_keys:
+            - id: 4
+              algorithm: sha2
+          servers:
+            - server: 192.0.2.10
+              key_id: 4
+          peers: []
+
+    - name: NX-OS NTP source with key reference
+      nxos_ntp_global:
+        config:
+          authenticate: true
+          authentication_keys:
+            - id: 7
+          servers:
+            - server: 192.0.2.20
+              key_id: 7
+
+    - name: EOS NTP source
+      arista.eos.eos_ntp_global:
+        config:
+          authenticate:
+            enable: true
+          authentication_keys:
+            - id: 9
+              algorithm: sha1
+          servers:
+            - server: 192.0.2.30
+              key_id: 9

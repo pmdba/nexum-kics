@@ -1,0 +1,8 @@
+[
+  {
+    "queryName": "Cisco IOS XE NDM Pre-Access Banner Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "positive.tf"
+  }
+]

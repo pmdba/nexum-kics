@@ -1,0 +1,13 @@
+{
+  "id": "8ac3f77b-636b-49cd-8d3a-566bde99d7b6",
+  "queryName": "Cisco IOS XE NDM Pre-Access Banner Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review a declared Cisco IOS XE login-banner configuration for NDM V-202020. This informational signal does not validate approved text, effective pre-access display, applicability, or deployed state.",
+  "descriptionUrl": "https://github.com/CiscoDevNet/terraform-provider-iosxe/blob/v1.3.0/docs/resources/banner.md",
+  "platform": "Terraform",
+  "descriptionID": "f014b5a2",
+  "cloudProvider": "cisco",
+  "cwe": "693",
+  "riskScore": "0.0"
+}
