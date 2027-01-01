@@ -126,9 +126,10 @@ IMAGE = (
     "checkmarx/kics@sha256:"
     "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
 )
-TREE_COUNTS = {"Terraform": (364, 58), "Ansible": (240, 58)}
+TREE_COUNTS = {"Terraform": (366, 59), "Ansible": (244, 59)}
 DATABASE_QUERY_IDS = {
     "Terraform": {
+        "cb27a23b-c1d9-4288-9952-e8849fd91936",
         "1cdf47ba-d899-4833-94c5-8c63da1bbbd2",
         "fdcb75d6-2f10-5d28-b4b3-1f3afb21f954",
         "04374635-57ce-50e6-8de3-ffcd0dfe52c2",
@@ -140,6 +141,7 @@ DATABASE_QUERY_IDS = {
         "52932f76-4828-55b7-9d40-0dfa96811825",
     },
     "Ansible": {
+        "a972c46b-50a9-4bb7-a8e0-b4bad33cd88b",
         "5c52e979-7c0d-4511-a8a1-93f84f888f4f",
         "cdf9ec7f-50a9-478d-b7a3-3ead3d8ffce0",
         "0f6a234c-d5f9-531e-9fe0-92b881bf3a08",

@@ -26,6 +26,10 @@ MYSQL_SESSION_LIMIT_ID = "cdf9ec7f-50a9-478d-b7a3-3ead3d8ffce0"
 MYSQL_SESSION_LIMIT_TERRAFORM_ID = "1cdf47ba-d899-4833-94c5-8c63da1bbbd2"
 MYSQL_PASSWORD_POLICY_QUERY = "stig_mysql_password_policy_review"
 MYSQL_PASSWORD_POLICY_ID = "5c52e979-7c0d-4511-a8a1-93f84f888f4f"
+POSTGRES_AUDIT_QUERY = "stig_postgresql_audit_class_review"
+POSTGRES_AUDIT_ID = "a972c46b-50a9-4bb7-a8e0-b4bad33cd88b"
+CLOUD_SQL_AUDIT_QUERY = "stig_cloudsql_postgresql_audit_review"
+CLOUD_SQL_AUDIT_ID = "cb27a23b-c1d9-4288-9952-e8849fd91936"
 ENCRYPTION_QUERY = "stig_dbms_at_rest_encryption_review"
 ENCRYPTION_ID = {
     "Terraform": "1b0157e9-a7cb-58bd-a751-33309801f89f",
@@ -328,6 +332,26 @@ def verify_mysql_password_policy_query():
         )
         for line, module, name, variable, value, mode in cases
     }
+    user_cases = {
+        (2, "ansible.mysql.mysql_user", "Account with interval expiration", "present", "interval", "90"),
+        (8, "mysql_user", "Account using global expiration", "present", "default", "unknown (not declared)"),
+        (13, "mysql_user", "Account with expiration disabled", "present", "never", "unknown (not declared)"),
+        (18, "ansible.mysql.mysql_user", "Account requiring immediate expiration", "present", "now", "unknown (not declared)"),
+        (23, "ansible.mysql.mysql_user", "Account with omitted expiration", "present", "unknown (not declared)", "unknown (not declared)"),
+        (27, "mysql_user", "Account with unknown interval", "present", "interval", "unknown (null, template, or non-numeric)"),
+        (33, "ansible.mysql.mysql_user", "Account with null expiration", "present", "unknown (null, template, or invalid)", "unknown (null, template, or non-numeric)"),
+        (39, "mysql_user", "Account with unknown expiration and state", "unknown", "unknown (null, template, or invalid)", "90"),
+        (46, "mysql_user", "Account with null state and missing interval", "unknown", "interval", "unknown (not declared)"),
+    }
+    expected.update(
+        (
+            "users.yaml", line, f"{module}[{name}].password_expire",
+            f"MySQL user task state={state}; password_expire={expiration}; "
+            f"password_expire_interval={interval}. Interval applies only when expiration is interval. "
+            "Engine version, task execution, password applicability, and effective policy are not established.",
+        )
+        for line, module, name, state, expiration, interval in user_cases
+    )
     actual = {
         (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
         for item in query["files"]
@@ -337,6 +361,108 @@ def verify_mysql_password_policy_query():
         assert item["search_line"] == item["line"]
         assert item["expected_value"] == (
             "Review this password policy declaration for V-206555; "
+            "this INFO signal does not establish compliance"
+        )
+
+
+def verify_postgresql_audit_class_query():
+    query, _ = scan("Ansible", POSTGRES_AUDIT_QUERY)
+    assert query["query_id"] == POSTGRES_AUDIT_ID
+    assert query["severity"] == "INFO"
+    cases = {
+        (2, "community.postgresql.postgresql_alter_system", "Declare audit classes", "read, write"),
+        (7, "postgresql_alter_system", "Disable session classes explicitly", "none"),
+        (12, "postgresql_alter_system", "Reset audit classes", "reset (effective value unknown)"),
+        (17, "community.postgresql.postgresql_alter_system", "Unknown audit classes", "unknown (template)"),
+        (22, "postgresql_alter_system", "Missing audit classes", "unknown (not declared)"),
+        (26, "community.postgresql.postgresql_alter_system", "Null audit classes", "unknown (null or non-string)"),
+        (31, "postgresql_alter_system", "Declare classes excluding role", "all, -role"),
+    }
+    expected = {
+        (
+            "positive.yaml", line, f"{module}[{name}].value",
+            f"PostgreSQL pgaudit.log task value={value}. Extension availability, task execution, "
+            "startup activation, required audit events, and effective logging are not established.",
+        )
+        for line, module, name, value in cases
+    }
+    cloud_cases = {
+        (2, "google.cloud.gcp_sql_instance", "PostgreSQL audit flags", "present", "cloudsql.enable_pgaudit", "on"),
+        (2, "google.cloud.gcp_sql_instance", "PostgreSQL audit flags", "present", "pgaudit.log", "all, -role"),
+        (12, "gcp_sql_instance", "Unknown PostgreSQL audit settings", "unknown", "cloudsql.enable_pgaudit", "unknown (settings or database_flags not a declared list)"),
+        (12, "gcp_sql_instance", "Unknown PostgreSQL audit settings", "unknown", "pgaudit.log", "unknown (settings or database_flags not a declared list)"),
+        (18, "gcp_sql_instance", "Duplicate and null flags", "present", "cloudsql.enable_pgaudit", "unknown (null or non-string)"),
+        (18, "gcp_sql_instance", "Duplicate and null flags", "present", "pgaudit.log", "unknown (duplicate flag declarations)"),
+        (30, "gcp_sql_instance", "Missing one audit flag", "present", "cloudsql.enable_pgaudit", "unknown (flag not declared or names unresolved)"),
+        (30, "gcp_sql_instance", "Missing one audit flag", "present", "pgaudit.log", "unknown (template)"),
+        (38, "gcp_sql_instance", "Unresolved flag name", "present", "cloudsql.enable_pgaudit", "unknown (flag names unresolved)"),
+        (38, "gcp_sql_instance", "Unresolved flag name", "present", "pgaudit.log", "unknown (flag names unresolved)"),
+    }
+    expected.update(
+        (
+            "cloud_sql.yaml", line, f"{module}[{name}].settings.database_flags[{flag}]",
+            f"Cloud SQL PostgreSQL task state={state}; {flag}={value}. "
+            "Extension creation, task execution, startup activation, required audit events, "
+            "and effective logging are not established.",
+        )
+        for line, module, name, state, flag, value in cloud_cases
+    )
+    actual = {
+        (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
+        for item in query["files"]
+    }
+    assert actual == expected, (actual, expected)
+    for item in query["files"]:
+        assert item["search_line"] == item["line"]
+        if Path(item["file_name"]).name == "cloud_sql.yaml":
+            prefix = "Review this Cloud SQL audit flag"
+        else:
+            prefix = "Review this pgAudit session logging declaration"
+        assert item["expected_value"] == (
+            f"{prefix} for V-206523, V-206527, V-206616, and V-206624; "
+            "this INFO signal does not establish compliance"
+        )
+
+
+def verify_cloud_sql_terraform_audit_query():
+    query, _ = scan("Terraform", CLOUD_SQL_AUDIT_QUERY)
+    assert query["query_id"] == CLOUD_SQL_AUDIT_ID
+    assert query["severity"] == "INFO"
+    cases = {
+        (1, "postgres_flags", "cloudsql.enable_pgaudit", "on"),
+        (1, "postgres_flags", "pgaudit.log", "all,-role"),
+        (15, "one_flag", "cloudsql.enable_pgaudit", "unknown (flag not declared)"),
+        (15, "one_flag", "pgaudit.log", "unknown (expression or template)"),
+        (25, "no_flags", "cloudsql.enable_pgaudit", "unknown (settings or database_flags not a declared list)"),
+        (25, "no_flags", "pgaudit.log", "unknown (settings or database_flags not a declared list)"),
+        (32, "dynamic_flags", "cloudsql.enable_pgaudit", "unknown (settings or database_flags not a declared list)"),
+        (32, "dynamic_flags", "pgaudit.log", "unknown (settings or database_flags not a declared list)"),
+        (45, "duplicate_flags", "cloudsql.enable_pgaudit", "unknown (flag not declared)"),
+        (45, "duplicate_flags", "pgaudit.log", "unknown (duplicate flag declarations)"),
+        (59, "unknown_name", "cloudsql.enable_pgaudit", "unknown (flag names unresolved)"),
+        (59, "unknown_name", "pgaudit.log", "unknown (flag names unresolved)"),
+        (69, "null_and_missing", "cloudsql.enable_pgaudit", "unknown (not declared)"),
+        (69, "null_and_missing", "pgaudit.log", "unknown (null or non-string)"),
+        (82, "dynamic_settings", "cloudsql.enable_pgaudit", "unknown (settings or database_flags not a declared list)"),
+        (82, "dynamic_settings", "pgaudit.log", "unknown (settings or database_flags not a declared list)"),
+    }
+    expected = {
+        (
+            "positive.tf", line, f"google_sql_database_instance[{name}].settings.database_flags[{flag}]",
+            f"Cloud SQL PostgreSQL {flag}={value}. Extension creation, deployment, "
+            "startup activation, required audit events, and effective logging are not established.",
+        )
+        for line, name, flag, value in cases
+    }
+    actual = {
+        (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
+        for item in query["files"]
+    }
+    assert actual == expected, (actual, expected)
+    for item in query["files"]:
+        assert item["search_line"] == item["line"]
+        assert item["expected_value"] == (
+            "Review this Cloud SQL audit flag for V-206523, V-206527, V-206616, and V-206624; "
             "this INFO signal does not establish compliance"
         )
 
@@ -709,6 +835,8 @@ def main():
     verify_mysql_session_limit_query()
     verify_mysql_terraform_session_limit_query()
     verify_mysql_password_policy_query()
+    verify_postgresql_audit_class_query()
+    verify_cloud_sql_terraform_audit_query()
     verify_encryption_query("Terraform")
     verify_encryption_query("Ansible")
     verify_audit_export_query("Terraform")

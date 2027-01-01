@@ -154,6 +154,16 @@ def main():
     assert "default_password_lifetime" in password_policy["ansible_representations"]
     assert "password_history" in password_policy["ansible_representations"]
     assert "5c52e979-7c0d-4511-a8a1-93f84f888f4f" in password_policy["query_ids"]
+    assert "password_expire_interval" in password_policy["ansible_representations"]
+
+    for control_id in ("V-206523", "V-206527", "V-206616", "V-206624"):
+        audit = mapping_by_control[control_id]
+        assert audit["coverage_status"].startswith("implemented INFO")
+        assert "pgaudit.log" in audit["ansible_representations"]
+        assert "a972c46b-50a9-4bb7-a8e0-b4bad33cd88b" in audit["query_ids"]
+        assert "google_sql_database_instance" in audit["terraform_representations"]
+        assert "gcp_sql_instance" in audit["ansible_representations"]
+        assert "cb27a23b-c1d9-4288-9952-e8849fd91936" in audit["query_ids"]
 
     authentication = mapping_by_control["V-206520"]
     assert authentication["classification"] == "partially checkable"

@@ -1,0 +1,60 @@
+- name: Account with interval expiration
+  ansible.mysql.mysql_user:
+    name: interval_user
+    password_expire: interval
+    password_expire_interval: 90
+
+- name: Account using global expiration
+  mysql_user:
+    name: default_user
+    password_expire: default
+
+- name: Account with expiration disabled
+  mysql_user:
+    name: never_user
+    password_expire: never
+
+- name: Account requiring immediate expiration
+  ansible.mysql.mysql_user:
+    name: now_user
+    password_expire: now
+
+- name: Account with omitted expiration
+  ansible.mysql.mysql_user:
+    name: omitted_user
+
+- name: Account with unknown interval
+  mysql_user:
+    name: templated_interval_user
+    password_expire: interval
+    password_expire_interval: "{{ expiration_days }}"
+
+- name: Account with null expiration
+  ansible.mysql.mysql_user:
+    name: null_user
+    password_expire: null
+    password_expire_interval: null
+
+- name: Account with unknown expiration and state
+  mysql_user:
+    name: unknown_user
+    state: "{{ desired_state }}"
+    password_expire: "{{ expiration }}"
+    password_expire_interval: 90
+
+- name: Account with null state and missing interval
+  mysql_user:
+    name: unknown_state
+    state: null
+    password_expire: interval
+
+- name: Removed account is not selected
+  ansible.mysql.mysql_user:
+    name: deleted_user
+    state: absent
+    password_expire: never
+
+- name: Unrelated PostgreSQL task
+  community.postgresql.postgresql_user:
+    name: other
+    expires: infinity

@@ -93,9 +93,10 @@ are not asserted.
 | V-206519 | PostgreSQL `postgresql_role.connection_limit` and `community.postgresql.postgresql_user.conn_limit`; MySQL `mysql_user.max_user_connections`, `ansible.mysql.mysql_user.resource_limits.MAX_USER_CONNECTIONS`, and `ansible.mysql.mysql_variables` for `max_user_connections`. | Implemented INFO for these declarations only. The organization-defined limit and effective state are external; MySQL zero falls back to the global setting. SQL Server, Oracle, Db2, and other engine equivalents remain unverified. |
 | V-206520 | AWS RDS Terraform `aws_db_instance.iam_database_authentication_enabled` / `aws_rds_cluster.iam_database_authentication_enabled` and Ansible `rds_instance.enable_iam_database_authentication` / `rds_cluster.enable_iam_database_authentication`. | Implemented INFO only as a review of the optional AWS IAM DB-authentication setting. It does not show that all users, groups, roles, and principals use an organization-level mechanism, that accounts are approved, or that DBMS-managed/password authentication is disabled. Supported engines, versions, regions, per-user IAM mappings, and task execution remain external. Other provider/module auth representations remain unverified. |
 | V-206521 | PostgreSQL and MySQL direct privilege declarations and role memberships: Terraform `postgresql_grant`, `postgresql_role.roles`, `postgresql_grant_role`, `mysql_grant`; Ansible `postgresql_privs`, `postgresql_membership`, `postgresql_user.role_attr_flags`, `mysql_user`, and `mysql_role`. The PostgreSQL role booleans `superuser`, `create_database`, and `create_role` are also assessed. | Implemented INFO declaration review. PostgreSQL role booleans are reported when explicitly true or unknown; omitted fields use the provider's documented false default and are not reported. Ansible role flags are reported when non-empty or unknown; the documented empty default is not reported. Missing, null, and expression values remain unknown where assessed; Ansible absent-state grant/user tasks are excluded. Approval, effective/inherited access, runtime state, and other products are not inferred. |
+| V-206523, V-206527, V-206616, V-206624 | Ansible `community.postgresql.postgresql_alter_system` `pgaudit.log` and explicitly identified Cloud SQL PostgreSQL Terraform/Ansible audit flag declarations. pgAudit's `ROLE` class includes `GRANT`/`REVOKE`. | Implemented INFO only; required event coverage, extension loading, startup activation, audit records, task execution and durability remain external. |
 | V-206547 | PostgreSQL Terraform database/schema `owner`; Ansible `postgresql_db.owner`, `postgresql_schema.owner`, and `postgresql_owner.new_owner` with object/reassignment scope. | Implemented INFO declaration review. Approved owner identities, task execution, deployed ownership, and every database object's current owner remain unobservable; non-PostgreSQL representations are not verified. |
 | V-206548 | PostgreSQL `CREATE`, `TRIGGER`, and `ALL` grant tokens; PostgreSQL Terraform `postgresql_schema.policy.create/create_with_grant`; MySQL 8.4 DDL/broad privilege tokens in Terraform and Ansible grants; MySQL role assignments are surfaced as unknown DDL capability when their privileges are not in the same declaration. | Implemented partial INFO candidate filter. Nested schema policy blocks report explicit true and unknown/dynamic values; false and omitted policy flags are not reported. It does not evaluate PostgreSQL role membership, effective privileges, authorized identities, MariaDB/version-specific semantics, or every possible DDL path. Ansible `postgresql_schema` documents ownership but no equivalent privilege-policy field was verified. The shared V-206521 query also lists general privilege/membership declarations. |
-| V-206555 | Ansible `ansible.mysql.mysql_variables` tasks for `default_password_lifetime` and `password_history`. | Implemented INFO for global declarations only; engine/version, password applicability, account overrides, complexity, minimum age, and effective state are not established. |
+| V-206555 | Ansible `ansible.mysql.mysql_variables` tasks for `default_password_lifetime` and `password_history`, plus `ansible.mysql.mysql_user.password_expire/password_expire_interval`. | Implemented INFO for global and account declarations only; engine/version, password applicability, complexity, minimum age, and effective state are not established. |
 | Other controls | The source contains numerous engine-internal audit events, session behavior, password policy, FIPS validation, crypto protection, runtime logging, and organizational-policy requirements. The generic XCCDF does not supply engine-specific parameter names, thresholds, allowlists, or approval evidence. | Individual controls remain classified and assessed in the mapping CSV; unsupported, manual/runtime, and unverified portions are not reported as compliant. |
 
 The inventory and mapping are complete for source enumeration, but
@@ -170,13 +171,81 @@ names and unrelated variables. Test numeric, string, zero, mode, omission,
 null, templating, aliases, and unrelated tasks using the pinned parser. Task
 execution, account-specific overrides, inherited external policies, password
 complexity, minimum age, interactive status, and effective DBMS state remain
-unobservable. Terraform and other collection representations are unverified. Another
-source-backed candidate remains to implement: `ansible.mysql.mysql_user`
+unobservable. Terraform and other collection representations are unverified.
+The implemented per-account representation `ansible.mysql.mysql_user`
 exposes `password_expire` (`never`, `default`, `interval`, `now`) and
 `password_expire_interval` for per-account settings, as documented in the
 [5.2.1 module source](https://github.com/ansible-collections/ansible.mysql/blob/5.2.1/plugins/modules/mysql_user.py).
-Its parser cases, unknown state handling, and effective-policy limitations
-still need fixtures and implementation.
+has pinned-parser fixtures for explicit and unknown values and state; effective
+policy and task execution remain unobservable.
+
+V-206555 per-account implementation (sources rechecked 2026-12-31): reuse the
+existing INFO query for `ansible.mysql.mysql_user` and its short name. Report
+`password_expire` and `password_expire_interval` as declarations, separately
+from task `state`; exclude explicit `state: absent`, and mark an unknown state,
+missing or null expiration fields, and Jinja expressions unknown. An interval
+is meaningful only with `password_expire: interval`; no effective behavior
+is inferred from other combinations. Fixtures cover each documented
+expiration choice, missing/null/template fields, unknown state, absent and
+unrelated tasks, and exact task-level KICS attribution. No password values are
+read or reported.
+
+### V-206523 and V-206527 PostgreSQL session-audit review
+
+The official V-206523 check requires organization-defined audit events; the
+separate V-206527 check concerns session auditing on startup. The
+[pgAudit 19.0 release](https://github.com/pgaudit/pgaudit/releases/tag/19.0),
+the latest stable release checked 2026-12-31, targets PostgreSQL 19. Its
+[versioned documentation](https://github.com/pgaudit/pgaudit/blob/19.0/README.md)
+defines `pgaudit.log` as session-audit statement classes with default `none`,
+requires `shared_preload_libraries`, describes extension setup and states
+logging is best-effort. The
+[`community.postgresql` 5.1.3 alter-system module](https://github.com/ansible-collections/community.postgresql/blob/5.1.3/plugins/modules/postgresql_alter_system.py)
+accepts `param` and `value`, including quoted parameter names, and `_RESET`
+removes the configuration entry. Module defaults do not prove a deployed
+setting, and the extension or its version cannot be inferred from this task.
+
+Implemented INFO query: select only `postgresql_alter_system` tasks whose literal
+`param` is `pgaudit.log` or its SQL-double-quoted form. Report a declared
+class string, reset intent, or unknown missing/null/template/non-string value.
+unknown parameter names are unselected. Fixtures cover both names,
+classes, `none`, reset, missing, null, template, unrelated tasks and exact
+task-level KICS attribution. Neither query result nor its absence proves
+event selection, extension loading, startup activation, successful task
+execution, audit records, their durability, or compliance. These controls
+retain distinct source mappings; other IaC and product surfaces remain
+unverified.
+
+The same pgAudit 19.0 documentation states that its `ROLE` statement class
+includes `GRANT` and `REVOKE`. For the distinct V-206616 (privileges added)
+and V-206624 (privileges removed) controls, extend the same declaration-only
+query and mappings: report the raw class list without guessing effective
+`ROLE` inclusion, which may be affected by `ALL` and subtractive entries.
+Extension activation, actual grant/revoke audit records and coverage of all
+privileges/memberships remain external. V-206618 has a separate applicability
+condition about distinguishing modification from addition/deletion; it is
+not inferred from this declaration.
+
+Cloud SQL PostgreSQL audit implementation (sources checked 2026-12-31):
+[Cloud SQL pgAudit documentation](https://docs.cloud.google.com/sql/docs/postgres/pg-audit)
+specifies both `cloudsql.enable_pgaudit` and `pgaudit.log`, plus a separately
+created database extension. The [Terraform Google provider 8.12.0](https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/sql_database_instance.html.markdown)
+models `google_sql_database_instance.settings.database_flags` entries as
+`name`/`value`; [`google.cloud` 1.16.0](https://docs.ansible.com/projects/ansible/latest/collections/google/cloud/gcp_sql_instance_module.html)
+models `gcp_sql_instance.settings.database_flags` as a list of name/value
+dictionaries. `database_version` must explicitly identify PostgreSQL; missing
+or templated engine identity cannot safely select this candidate. Implemented
+INFO review reports each flag's declaration or unknown for missing, null,
+expression, dynamic, duplicate or unidentifiable flag structures, excluding
+Ansible removal tasks. KICS 2.2.3 represents a single Terraform flag block
+as an object and repeated blocks as an array; Ansible flags are a list.
+Exact fixture tests cover those shapes, missing/null values, expressions,
+dynamic blocks, duplicates, unknown flag names, unrelated engines, and task
+and resource attribution. No omitted flag is assumed to have an effective
+value; unknown engine identity is unselected.
+Do not equate either flag with successful extension creation, startup
+activation, actual statement records, or delivery. Target V-206523,
+V-206527, V-206616 and V-206624 as separate partial mappings only.
 
 ## Implemented mappings and verification
 
@@ -186,9 +255,10 @@ still need fixtures and implementation.
 | V-206519 | `stig_postgresql_role_session_limit_review` (`04374635-57ce-50e6-8de3-ffcd0dfe52c2`); `stig_mysql_user_session_limit_review` (`1cdf47ba-d899-4833-94c5-8c63da1bbbd2`) | `stig_postgresql_role_session_limit_review` (`1a1820aa-c5f6-5f38-b0ad-2da19e3e9600`); `stig_mysql_user_session_limit_review` (`cdf9ec7f-50a9-478d-b7a3-3ead3d8ffce0`) | PostgreSQL/MySQL provider roles and Ansible PostgreSQL and MySQL/MariaDB user/global variable modules |
 | V-206520 | `stig_database_authentication_integration_review` (`8b060588-e2da-57fb-bce1-89d330f848d6`) | `stig_database_authentication_integration_review` (`93d03b61-b14a-5c89-8099-27b3d5459223`) | AWS RDS instance/cluster IAM database-authentication option only; not all users or account management |
 | V-206521 | `stig_database_grant_declaration_review` (`b07cd136-6b36-555c-881b-92f9626c5bbe`) | `stig_database_grant_declaration_review` (`b36d8e0b-d31b-591e-9b54-06266753a33e`) | PostgreSQL direct grants, memberships, role attributes and flags; MySQL privilege grants/role lists (Terraform); PostgreSQL privileges/memberships/user role flags and MySQL user/role grants (Ansible) |
+| V-206523, V-206527, V-206616, V-206624 | `stig_cloudsql_postgresql_audit_review` (`cb27a23b-c1d9-4288-9952-e8849fd91936`) | `stig_postgresql_audit_class_review` (`a972c46b-50a9-4bb7-a8e0-b4bad33cd88b`) | PostgreSQL `pgaudit.log` task and Cloud SQL PostgreSQL flag declarations only; not event coverage or startup activation |
 | V-206547 | `stig_postgresql_owner_declaration_review` (`52d542b3-2a60-5607-821a-00159a0d2396`) | `stig_postgresql_owner_declaration_review` (`6ddb3978-4c76-5d41-8a5c-2d63a87db81f`) | PostgreSQL database/schema owner fields and Ansible owner reassignment tasks |
 | V-206548 | `stig_database_ddl_privilege_review` (`52932f76-4828-55b7-9d40-0dfa96811825`) | `stig_database_ddl_privilege_review` (`92991306-9113-5d0f-97e4-dc729797f0e4`) | PostgreSQL 19 / MySQL 8.4 token candidates in direct grant declarations; PostgreSQL Terraform schema policy `create/create_with_grant`; shared V-206521 queries additionally surface broader grant and membership declarations |
-| V-206555 | Unverified | `stig_mysql_password_policy_review` (`5c52e979-7c0d-4511-a8a1-93f84f888f4f`) | MySQL global lifetime and password history task declarations only |
+| V-206555 | Unverified | `stig_mysql_password_policy_review` (`5c52e979-7c0d-4511-a8a1-93f84f888f4f`) | MySQL global lifetime/history and account expiration task declarations only |
 | V-206570, V-206604, V-206605 | `stig_dbms_at_rest_encryption_review` (`1b0157e9-a7cb-58bd-a751-33309801f89f`) | `stig_dbms_at_rest_encryption_review` (`1634ca5b-488a-5bb0-9eac-681eef650c2f`) | AWS RDS `storage_encrypted`; Azure SQL TDE; Google Cloud SQL CMEK on Terraform and Ansible. Azure Ansible SQL database module has no documented TDE input. |
 | V-206642 | `stig_rds_audit_export_review` (`d9e848b3-a5cc-5b9f-b927-da162192ceee`) | `stig_rds_audit_export_review` (`61a104a8-33f9-540d-ba73-8f64bda884e1`) | AWS RDS instance/cluster log-export declarations |
 
@@ -211,26 +281,43 @@ Latest validation:
 
 | Command | Result |
 |---|---|
-| `python tests\test_database_stig.py` | Passed isolated Terraform/Ansible Database SRG fixtures, including MySQL session-limit and global password-policy declarations; exact findings and report failure counters verified. |
+| `python tests\test_database_stig.py` | Passed isolated Terraform/Ansible Database SRG fixtures, including per-account password expiration, PostgreSQL and Cloud SQL audit declarations; exact findings and report failure counters verified. |
 | `python tests\test_database_stig_inventory.py` | Passed; 142 distinct controls and mapping assertions verified. |
-| `python tests\test_custom_query_tree.py` | Passed full custom-query-tree scans: Terraform 364 files / 58 queries / 758 informational findings; Ansible 240 files / 58 queries / 966 informational findings. Zero parse or query-execution failures. Findings are informational and do not fail this evaluation gate. |
-| Checkov 3.4.20 `--framework ansible` / `--framework terraform` on the new fixtures, separately with `--skip-download` | Both runs exited zero with zero parsing errors, but each reported **zero resources and zero checks**; they do not validate the fixtures. |
+| `python tests\test_custom_query_tree.py` | Passed full custom-query-tree scans: Terraform 366 files / 59 queries / 798 informational findings; Ansible 244 files / 59 queries / 1054 informational findings. Zero parse or query-execution failures. Findings are informational and do not fail this evaluation gate. |
+| Checkov 3.4.20 `--framework terraform` on Cloud SQL Terraform fixtures with `--skip-download` | Exited 1 with findings and a check-execution error: `CKV_GCP_110` raised `KeyError: 'value'` on the deliberate missing-value fixture. This is not a successful scanner run. |
+| Checkov 3.4.20 `--framework ansible` on PostgreSQL audit fixtures with `--skip-download` | Exited 0 but printed no check or resource summary; coverage of the fixtures is not established. |
+| Pylance file syntax checks for the three modified Python tests | Passed. |
 | `ansible-lint` | Unavailable in the current environment; not run. |
 | `git diff --check` | Passed; Git reported only existing LF-to-CRLF normalization warnings. |
 
 These results validate the current implementation and parser coverage, not
-guide-wide representation completeness. Eleven controls have partial INFO
-mappings; 104 controls remain unmapped and 27 remain classified manual/runtime
-in the mapping register. These are control counts, not a measure of static
+guide-wide representation completeness. Fifteen controls have partial INFO
+mappings; 100 additional partially checkable controls and 27 controls classified
+manual/runtime have no query IDs in the mapping register. These are control counts, not a measure of static
 representation completeness. Most controls and other engine,
 provider, collection, and self-hosted representations remain unverified,
 manual/runtime, or unmapped; consult the per-control mapping register before
 interpreting any coverage claim.
 
-Resume with the source-backed V-206555 per-account Ansible expiration
-candidate above. Then assess V-206523 and the other unmapped audit controls
-against product-specific audit configuration schemas and event semantics;
-verify applicable engine/collection versions and parser shapes before
-implementing. Also assess other engines and representations for both newly
-extended controls. No evidence in the present inventory establishes that all
-static candidates have been discovered.
+Resume with PostgreSQL audit configuration in AWS RDS parameter groups:
+[AWS RDS pgAudit setup](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.pgaudit.basic-setup.html)
+documents `shared_preload_libraries` and `pgaudit.log` (default `none`);
+[`hashicorp/aws` 6.75.0 parameter groups](https://github.com/hashicorp/terraform-provider-aws/blob/v6.75.0/website/docs/r/db_parameter_group.html.markdown)
+have `family` and optional `parameter` blocks with required `name`/`value`.
+This is a candidate, not an implemented mapping: verify PostgreSQL family
+identification, cluster and Ansible module schemas, exact KICS parser shapes,
+dynamic and unknown handling, and whether group attachment is observable
+without guessing. Parameter group declarations alone cannot establish
+attachment, extension creation, restart, or effective logging. The
+[`amazon.aws` 12.1.0 documentation](https://docs.ansible.com/projects/ansible/latest/collections/amazon/aws/rds_param_group_module.html)
+states that `rds_param_group` was removed in 10.0.0 and renamed to
+`rds_instance_param_group`; verify the replacement's versioned schema rather
+than assuming the old module still exists. Then assess
+the other unmapped audit controls and all partially mapped controls across
+engines and IaC representations, including static portions of the 27 controls
+currently classified manual/runtime. Run `python tests\test_database_stig.py`,
+`python tests\test_database_stig_inventory.py`, and
+`python tests\test_custom_query_tree.py` after each batch, and rerun available
+scanners independently. Investigate the Checkov fixture error separately;
+do not mask it or mistake findings for execution failure. No evidence in the
+present inventory establishes that all static candidates have been discovered.

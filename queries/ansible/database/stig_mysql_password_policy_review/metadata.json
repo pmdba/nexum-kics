@@ -3,7 +3,7 @@
   "queryName": "MySQL Password Policy Declaration Review",
   "severity": "INFO",
   "category": "Observability",
-  "descriptionText": "Review ansible.mysql.mysql_variables tasks declaring default_password_lifetime or password_history for V-206555. This does not establish the engine version, account-level overrides, authentication applicability, effective policy, password complexity, or compliance.",
+  "descriptionText": "Review ansible.mysql.mysql_variables global lifetime/history and mysql_user account expiration declarations for V-206555. This does not establish the engine version, authentication applicability, effective policy, password complexity, or compliance.",
   "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
   "platform": "Ansible",
   "descriptionID": "5c52e979",

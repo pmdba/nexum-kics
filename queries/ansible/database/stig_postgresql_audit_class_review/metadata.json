@@ -1,0 +1,13 @@
+{
+  "id": "a972c46b-50a9-4bb7-a8e0-b4bad33cd88b",
+  "queryName": "PostgreSQL Session Audit Class Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review PostgreSQL alter-system pgAudit classes and explicitly identified Cloud SQL PostgreSQL audit flags for V-206523, V-206527, V-206616, and V-206624. This is a task-level signal, not proof of audit activation, required events, startup behavior, effective state, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "a972c46b",
+  "cloudProvider": "database",
+  "cwe": "778",
+  "riskScore": "0.0"
+}
