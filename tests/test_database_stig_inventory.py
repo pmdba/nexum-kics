@@ -143,6 +143,17 @@ def main():
     assert session_limit["coverage_status"].startswith("implemented INFO")
     assert "04374635-57ce-50e6-8de3-ffcd0dfe52c2" in session_limit["query_ids"]
     assert "1a1820aa-c5f6-5f38-b0ad-2da19e3e9600" in session_limit["query_ids"]
+    assert "cdf9ec7f-50a9-478d-b7a3-3ead3d8ffce0" in session_limit["query_ids"]
+    assert "1cdf47ba-d899-4833-94c5-8c63da1bbbd2" in session_limit["query_ids"]
+    assert "mysql_user.max_user_connections" in session_limit["terraform_representations"]
+    assert "resource_limits.MAX_USER_CONNECTIONS" in session_limit["ansible_representations"]
+    assert "mysql_variables" in session_limit["ansible_representations"]
+
+    password_policy = mapping_by_control["V-206555"]
+    assert password_policy["coverage_status"].startswith("implemented INFO")
+    assert "default_password_lifetime" in password_policy["ansible_representations"]
+    assert "password_history" in password_policy["ansible_representations"]
+    assert "5c52e979-7c0d-4511-a8a1-93f84f888f4f" in password_policy["query_ids"]
 
     authentication = mapping_by_control["V-206520"]
     assert authentication["classification"] == "partially checkable"

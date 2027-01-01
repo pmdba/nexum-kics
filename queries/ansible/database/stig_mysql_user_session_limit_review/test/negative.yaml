@@ -1,0 +1,15 @@
+- name: Removed account is not selected
+  ansible.mysql.mysql_user:
+    name: removed
+    state: absent
+    resource_limits:
+      MAX_USER_CONNECTIONS: 3
+
+- name: Unrelated PostgreSQL user is not selected
+  community.postgresql.postgresql_user:
+    name: other
+    conn_limit: 5
+
+- name: Unrelated debug task is not selected
+  ansible.builtin.debug:
+    msg: database

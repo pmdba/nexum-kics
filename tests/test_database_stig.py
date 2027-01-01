@@ -21,6 +21,11 @@ SESSION_LIMIT_ID = {
     "Terraform": "04374635-57ce-50e6-8de3-ffcd0dfe52c2",
     "Ansible": "1a1820aa-c5f6-5f38-b0ad-2da19e3e9600",
 }
+MYSQL_SESSION_LIMIT_QUERY = "stig_mysql_user_session_limit_review"
+MYSQL_SESSION_LIMIT_ID = "cdf9ec7f-50a9-478d-b7a3-3ead3d8ffce0"
+MYSQL_SESSION_LIMIT_TERRAFORM_ID = "1cdf47ba-d899-4833-94c5-8c63da1bbbd2"
+MYSQL_PASSWORD_POLICY_QUERY = "stig_mysql_password_policy_review"
+MYSQL_PASSWORD_POLICY_ID = "5c52e979-7c0d-4511-a8a1-93f84f888f4f"
 ENCRYPTION_QUERY = "stig_dbms_at_rest_encryption_review"
 ENCRYPTION_ID = {
     "Terraform": "1b0157e9-a7cb-58bd-a751-33309801f89f",
@@ -201,6 +206,139 @@ def verify_session_limit_query(platform):
     }
     assert actual == expected, (actual, expected)
     assert "failed to parse file content" not in log.lower()
+
+
+def verify_mysql_session_limit_query():
+    query, _ = scan("Ansible", MYSQL_SESSION_LIMIT_QUERY)
+    assert query["query_id"] == MYSQL_SESSION_LIMIT_ID
+    assert query["severity"] == "INFO"
+    expected_cases = {
+        (2, "ansible.mysql.mysql_user", "Explicit MySQL account connection limit", "present", "4"),
+        (8, "mysql_user", "Zero uses global fallback on MySQL", "present", "0"),
+        (14, "ansible.mysql.mysql_user", "Missing limits", "present", "unknown (resource_limits not declared)"),
+        (18, "ansible.mysql.mysql_user", "Missing connection limit", "present", "unknown (MAX_USER_CONNECTIONS not declared)"),
+        (24, "ansible.mysql.mysql_user", "Null connection limit", "present", "unknown (null, template, or non-numeric)"),
+        (30, "mysql_user", "Templated connection limit", "present", "unknown (null, template, or non-numeric)"),
+        (36, "ansible.mysql.mysql_user", "Templated resource limits", "present", "unknown (resource_limits null, template, or non-object)"),
+        (41, "ansible.mysql.mysql_user", "Null resource limits", "present", "unknown (resource_limits null, template, or non-object)"),
+        (46, "mysql_user", "Unknown task state", "unknown", "2"),
+        (53, "ansible.mysql.mysql_user", "Null task state", "unknown", "3"),
+        (60, "ansible.mysql.mysql_user", "Nonnumeric connection limit", "present", "unknown (null, template, or non-numeric)"),
+    }
+    expected = {
+        (
+            "positive.yaml",
+            line,
+            f"{module}[{name}].resource_limits.MAX_USER_CONNECTIONS",
+            f"MySQL or MariaDB user task state={state}; MAX_USER_CONNECTIONS={limit}. "
+            "Task execution, global fallback, engine version, effective account limits, "
+            "and the organization-defined threshold are not established.",
+        )
+        for line, module, name, state, limit in expected_cases
+    }
+    global_cases = {
+        (2, "ansible.mysql.mysql_variables", "Set global connection limit", "8", "global"),
+        (7, "mysql_variables", "Persist zero fallback", "0", "persist"),
+        (13, "ansible.mysql.mysql_variables", "Read current global limit", "not declared (read-only task)", "global"),
+        (17, "ansible.mysql.mysql_variables", "Templated global value and mode", "unknown (template)", "unknown"),
+        (23, "ansible.mysql.mysql_variables", "Null global value", "unknown (null or non-scalar)", "global"),
+        (28, "mysql_variables", "Persist-only global limit", "12", "persist_only"),
+    }
+    expected.update(
+        (
+            "global.yaml",
+            line,
+            f"{module}[{name}].value",
+            f"MySQL max_user_connections task value={value}; mode={mode}. "
+            "Task execution, server identity, effective account limits, "
+            "and the organization-defined threshold are not established.",
+        )
+        for line, module, name, value, mode in global_cases
+    )
+    actual = {
+        (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
+        for item in query["files"]
+    }
+    assert actual == expected, (actual, expected)
+    for item in query["files"]:
+        assert item["search_line"] == item["line"]
+        if item["search_key"].endswith(".value"):
+            assert item["expected_value"] == (
+                "Review the declared MySQL global connection limit for V-206519; "
+                "this INFO signal does not assess an organization-defined threshold"
+            )
+        else:
+            assert item["expected_value"] == (
+                "Review the declared MySQL or MariaDB account connection limit for V-206519; "
+                "this INFO signal does not assess an organization-defined threshold"
+            )
+
+
+def verify_mysql_terraform_session_limit_query():
+    query, _ = scan("Terraform", MYSQL_SESSION_LIMIT_QUERY)
+    assert query["query_id"] == MYSQL_SESSION_LIMIT_TERRAFORM_ID
+    assert query["severity"] == "INFO"
+    cases = {
+        (1, "limited", "5"),
+        (6, "zero", "0"),
+        (11, "omitted", "unknown (not declared; provider documents default 0)"),
+        (15, "expression", "unknown (null, expression, or non-numeric)"),
+        (20, "null_limit", "unknown (null, expression, or non-numeric)"),
+        (25, "dynamic_limit", "unknown (dynamic block)"),
+    }
+    expected = {
+        (
+            "positive.tf", line, f"mysql_user[{name}].max_user_connections",
+            f"MySQL user max_user_connections={value}. Engine version, account applicability, "
+            "global fallback, effective limits, and the organization-defined threshold are not established.",
+        )
+        for line, name, value in cases
+    }
+    actual = {
+        (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
+        for item in query["files"]
+    }
+    assert actual == expected, (actual, expected)
+    for item in query["files"]:
+        assert item["search_line"] == item["line"]
+        assert item["expected_value"] == (
+            "Review the declared MySQL account connection limit for V-206519; "
+            "this INFO signal does not assess an organization-defined threshold"
+        )
+
+
+def verify_mysql_password_policy_query():
+    query, _ = scan("Ansible", MYSQL_PASSWORD_POLICY_QUERY)
+    assert query["query_id"] == MYSQL_PASSWORD_POLICY_ID
+    assert query["severity"] == "INFO"
+    cases = {
+        (2, "ansible.mysql.mysql_variables", "Declare password lifetime", "default_password_lifetime", "180", "persist"),
+        (8, "mysql_variables", "Declare password history", "password_history", "5", "global"),
+        (13, "mysql_variables", "Declare zero lifetime", "default_password_lifetime", "0", "persist_only"),
+        (19, "mysql_variables", "Read current history", "password_history", "not declared (read-only task)", "global"),
+        (23, "ansible.mysql.mysql_variables", "Unknown lifetime value", "default_password_lifetime", "unknown (template)", "unknown"),
+        (29, "ansible.mysql.mysql_variables", "Null history", "password_history", "unknown (null or non-scalar)", "global"),
+    }
+    expected = {
+        (
+            "positive.yaml", line, f"{module}[{name}].value",
+            f"MySQL variable={variable}; value={value}; mode={mode}. "
+            "Engine version, task execution, account overrides, password applicability, "
+            "and effective policy are not established.",
+        )
+        for line, module, name, variable, value, mode in cases
+    }
+    actual = {
+        (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
+        for item in query["files"]
+    }
+    assert actual == expected, (actual, expected)
+    for item in query["files"]:
+        assert item["search_line"] == item["line"]
+        assert item["expected_value"] == (
+            "Review this password policy declaration for V-206555; "
+            "this INFO signal does not establish compliance"
+        )
 
 
 def verify_encryption_query(platform):
@@ -568,6 +706,9 @@ def main():
     verify_version_query("Ansible")
     verify_session_limit_query("Terraform")
     verify_session_limit_query("Ansible")
+    verify_mysql_session_limit_query()
+    verify_mysql_terraform_session_limit_query()
+    verify_mysql_password_policy_query()
     verify_encryption_query("Terraform")
     verify_encryption_query("Ansible")
     verify_audit_export_query("Terraform")

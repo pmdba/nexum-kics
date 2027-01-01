@@ -1,0 +1,63 @@
+- name: Explicit MySQL account connection limit
+  ansible.mysql.mysql_user:
+    name: app
+    resource_limits:
+      MAX_USER_CONNECTIONS: 4
+
+- name: Zero uses global fallback on MySQL
+  mysql_user:
+    name: global
+    resource_limits:
+      MAX_USER_CONNECTIONS: 0
+
+- name: Missing limits
+  ansible.mysql.mysql_user:
+    name: missing
+
+- name: Missing connection limit
+  ansible.mysql.mysql_user:
+    name: other_limit
+    resource_limits:
+      MAX_CONNECTIONS_PER_HOUR: 5
+
+- name: Null connection limit
+  ansible.mysql.mysql_user:
+    name: null_limit
+    resource_limits:
+      MAX_USER_CONNECTIONS: null
+
+- name: Templated connection limit
+  mysql_user:
+    name: templated_limit
+    resource_limits:
+      MAX_USER_CONNECTIONS: "{{ connection_limit }}"
+
+- name: Templated resource limits
+  ansible.mysql.mysql_user:
+    name: templated_parent
+    resource_limits: "{{ limits }}"
+
+- name: Null resource limits
+  ansible.mysql.mysql_user:
+    name: null_parent
+    resource_limits: null
+
+- name: Unknown task state
+  mysql_user:
+    name: unknown_state
+    state: "{{ desired_state }}"
+    resource_limits:
+      MAX_USER_CONNECTIONS: 2
+
+- name: Null task state
+  ansible.mysql.mysql_user:
+    name: null_state
+    state: null
+    resource_limits:
+      MAX_USER_CONNECTIONS: 3
+
+- name: Nonnumeric connection limit
+  ansible.mysql.mysql_user:
+    name: invalid_limit
+    resource_limits:
+      MAX_USER_CONNECTIONS: invalid

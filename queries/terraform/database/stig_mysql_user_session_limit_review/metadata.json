@@ -1,0 +1,13 @@
+{
+  "id": "1cdf47ba-d899-4833-94c5-8c63da1bbbd2",
+  "queryName": "MySQL User Session Limit Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review petoju/mysql mysql_user max_user_connections declarations for V-206519. This is a declared setting only; engine version, account applicability, global fallback, effective limits, and organization-defined thresholds are not established.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Terraform",
+  "descriptionID": "1cdf47ba",
+  "cloudProvider": "database",
+  "cwe": "799",
+  "riskScore": "0.0"
+}

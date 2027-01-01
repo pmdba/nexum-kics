@@ -1,0 +1,31 @@
+- name: Declare password lifetime
+  ansible.mysql.mysql_variables:
+    variable: default_password_lifetime
+    value: 180
+    mode: persist
+
+- name: Declare password history
+  mysql_variables:
+    variable: password_history
+    value: "5"
+
+- name: Declare zero lifetime
+  mysql_variables:
+    variable: default_password_lifetime
+    value: 0
+    mode: persist_only
+
+- name: Read current history
+  mysql_variables:
+    variable: password_history
+
+- name: Unknown lifetime value
+  ansible.mysql.mysql_variables:
+    variable: default_password_lifetime
+    value: "{{ lifetime }}"
+    mode: "{{ mode }}"
+
+- name: Null history
+  ansible.mysql.mysql_variables:
+    variable: password_history
+    value: null

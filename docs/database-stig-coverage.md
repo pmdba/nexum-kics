@@ -90,27 +90,105 @@ are not asserted.
 | V-278969 | A declared managed-database engine/version is inventoried for AWS RDS instances/clusters, Azure PostgreSQL Flexible Server, Google Cloud SQL, and OCI Autonomous Database. Unknown/inherited values are reported unknown; vendor lifecycle is external. | Implemented INFO in Terraform and Ansible; cluster coverage was added after verifying `amazon.aws.rds_cluster.engine_version`. |
 | V-206570, V-206604, V-206605 | AWS RDS `storage_encrypted`; Azure SQL `transparent_data_encryption_enabled`; Google Cloud SQL `encryption_key_name` (Terraform) and `disk_encryption_configuration.kms_key_name` (Ansible). The three source controls remain separate mappings, but share a declaration-only observation. | Implemented INFO across the verified AWS/Azure/GCP surfaces above. AzureRM documents TDE default `true`; Google CMEK requires external key/IAM setup and is not the same as proving default service encryption. The properties do not establish DBMS/table/field protection, integrity, classified-data scope, physical protection, key approval, or effective state. The verified Azure Ansible SQL database module exposes no TDE argument; other providers, modules and self-hosted products remain unverified. |
 | V-206642 | AWS RDS `enabled_cloudwatch_logs_exports` in Terraform and `enable_cloudwatch_logs_exports` (including documented alias) in Ansible instance/cluster tasks. | Implemented INFO log-export observation only; neither audit-event inclusion nor a separate facility, required timing, or delivery is established. Other provider/module surfaces remain unverified. |
-| V-206519 | PostgreSQL role connection limits: `postgresql_role.connection_limit` and `community.postgresql.postgresql_user.conn_limit`. | Implemented INFO for PostgreSQL only. No organization-defined limit is supplied; MySQL/MariaDB, SQL Server, Oracle, Db2, and other engine equivalents remain unverified. |
+| V-206519 | PostgreSQL `postgresql_role.connection_limit` and `community.postgresql.postgresql_user.conn_limit`; MySQL `mysql_user.max_user_connections`, `ansible.mysql.mysql_user.resource_limits.MAX_USER_CONNECTIONS`, and `ansible.mysql.mysql_variables` for `max_user_connections`. | Implemented INFO for these declarations only. The organization-defined limit and effective state are external; MySQL zero falls back to the global setting. SQL Server, Oracle, Db2, and other engine equivalents remain unverified. |
 | V-206520 | AWS RDS Terraform `aws_db_instance.iam_database_authentication_enabled` / `aws_rds_cluster.iam_database_authentication_enabled` and Ansible `rds_instance.enable_iam_database_authentication` / `rds_cluster.enable_iam_database_authentication`. | Implemented INFO only as a review of the optional AWS IAM DB-authentication setting. It does not show that all users, groups, roles, and principals use an organization-level mechanism, that accounts are approved, or that DBMS-managed/password authentication is disabled. Supported engines, versions, regions, per-user IAM mappings, and task execution remain external. Other provider/module auth representations remain unverified. |
 | V-206521 | PostgreSQL and MySQL direct privilege declarations and role memberships: Terraform `postgresql_grant`, `postgresql_role.roles`, `postgresql_grant_role`, `mysql_grant`; Ansible `postgresql_privs`, `postgresql_membership`, `postgresql_user.role_attr_flags`, `mysql_user`, and `mysql_role`. The PostgreSQL role booleans `superuser`, `create_database`, and `create_role` are also assessed. | Implemented INFO declaration review. PostgreSQL role booleans are reported when explicitly true or unknown; omitted fields use the provider's documented false default and are not reported. Ansible role flags are reported when non-empty or unknown; the documented empty default is not reported. Missing, null, and expression values remain unknown where assessed; Ansible absent-state grant/user tasks are excluded. Approval, effective/inherited access, runtime state, and other products are not inferred. |
 | V-206547 | PostgreSQL Terraform database/schema `owner`; Ansible `postgresql_db.owner`, `postgresql_schema.owner`, and `postgresql_owner.new_owner` with object/reassignment scope. | Implemented INFO declaration review. Approved owner identities, task execution, deployed ownership, and every database object's current owner remain unobservable; non-PostgreSQL representations are not verified. |
 | V-206548 | PostgreSQL `CREATE`, `TRIGGER`, and `ALL` grant tokens; PostgreSQL Terraform `postgresql_schema.policy.create/create_with_grant`; MySQL 8.4 DDL/broad privilege tokens in Terraform and Ansible grants; MySQL role assignments are surfaced as unknown DDL capability when their privileges are not in the same declaration. | Implemented partial INFO candidate filter. Nested schema policy blocks report explicit true and unknown/dynamic values; false and omitted policy flags are not reported. It does not evaluate PostgreSQL role membership, effective privileges, authorized identities, MariaDB/version-specific semantics, or every possible DDL path. Ansible `postgresql_schema` documents ownership but no equivalent privilege-policy field was verified. The shared V-206521 query also lists general privilege/membership declarations. |
+| V-206555 | Ansible `ansible.mysql.mysql_variables` tasks for `default_password_lifetime` and `password_history`. | Implemented INFO for global declarations only; engine/version, password applicability, account overrides, complexity, minimum age, and effective state are not established. |
 | Other controls | The source contains numerous engine-internal audit events, session behavior, password policy, FIPS validation, crypto protection, runtime logging, and organizational-policy requirements. The generic XCCDF does not supply engine-specific parameter names, thresholds, allowlists, or approval evidence. | Individual controls remain classified and assessed in the mapping CSV; unsupported, manual/runtime, and unverified portions are not reported as compliant. |
 
 The inventory and mapping are complete for source enumeration, but
 representation coverage is not complete. Query findings are review signals;
 neither a finding nor its absence determines STIG compliance.
 
+### V-206519 MySQL/MariaDB implementation details
+
+The version-pinned [`ansible.mysql` 5.2.1 `mysql_user` source](https://github.com/ansible-collections/ansible.mysql/blob/5.2.1/plugins/modules/mysql_user.py)
+documents `resource_limits.MAX_USER_CONNECTIONS` for MySQL 5.6+ and MariaDB
+10.2+, used with `state=present` (the default). It is distinct from the
+per-hour connection limit. The MySQL 8.4 account-resource documentation
+describes zero as falling back to the global `max_user_connections` value;
+the global value and deployed state are not established by this task.
+Source: [MySQL 8.4 account resource limits](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/user-resources.html);
+sources retrieved 2026-12-31.
+
+Implemented predicate: select only `ansible.mysql.mysql_user` and its short
+module name, excluding explicit `state=absent`; report a declared numeric
+`MAX_USER_CONNECTIONS` or an unknown observation when it, its parent, or
+its task state is missing, null, templated, or otherwise not statically
+interpretable. Distinguish an unknown state from a known present state.
+Fixtures test full and short names, zero, positive, missing, null, template,
+unrelated module, absent state, and multiple tasks with the pinned KICS parser. The
+signal does not establish a required threshold, whether the task executes,
+the value of any global fallback, the engine version, account applicability,
+or the effective limit.
+
+V-206519 Terraform representation, source verified 2026-12-31:
+[`petoju/mysql` 3.0.106 `mysql_user.max_user_connections`](https://github.com/petoju/terraform-provider-mysql/blob/3.0.106/website/docs/r/user.html.markdown)
+declares a simultaneous account connection limit. Its provider documentation
+describes a zero default as unlimited, whereas the MySQL 8.4 server reference
+above states zero falls back to the global setting; report zero as declared,
+not as an effective unlimited limit. Implemented INFO predicate selects only
+`mysql_user`, reports explicit numeric or unknown missing/null/expression/
+dynamic values, and does not infer a login-capable authentication plugin,
+engine, global value, or effective state. Parser fixtures cover explicit,
+zero, missing, null, expression, dynamic and unrelated resources.
+
+Additional V-206519 representation, verified 2026-12-31: the pinned
+[`ansible.mysql` 5.2.1 `mysql_variables` module](https://github.com/ansible-collections/ansible.mysql/blob/5.2.1/plugins/modules/mysql_variables.py)
+selects a named MySQL/MariaDB global variable with `variable` and optional
+`value`. The documented `mode` defaults to `global`, which changes runtime
+but does not survive restart; `persist` and `persist_only` have different
+timing and version constraints. A task without `value` queries rather than
+sets the variable. The MySQL 8.4 account-resource documentation above
+identifies `max_user_connections` as the fallback when an account limit is
+zero; an explicit nonzero account limit can override it. Implemented INFO
+predicate: select literal `variable: max_user_connections` only; report the
+declared value and mode or unknown/read-only state. Templated variable names
+cannot be safely selected. Fixtures cover setting, zero, mode, read-only,
+null, expression, unrelated variable, and aliases. The predicate must not
+join tasks to accounts or infer execution, persistence, server identity, or
+an effective account threshold.
+
+### V-206555 MySQL global password-policy observations
+
+The official check specifies lifetime and password-history requirements as
+well as complexity and account-type distinctions. [MySQL 8.4 password
+management](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/password-management.html)
+documents `default_password_lifetime` and `password_history` global settings;
+individual accounts may override both, and password management for externally
+authenticated accounts can be external. The MySQL 8.4 default lifetime is
+zero, but neither a service default nor the engine version is inferred from
+an Ansible task. The pinned `ansible.mysql` 5.2.1 `mysql_variables` source
+linked above supplies `variable`, optional `value`, and `mode`.
+
+Implemented INFO predicate: select only those two literal global variable names,
+report declared value and mode or unknown/read-only state, and do not claim
+the task's server engine or account applicability. Exclude unknown variable
+names and unrelated variables. Test numeric, string, zero, mode, omission,
+null, templating, aliases, and unrelated tasks using the pinned parser. Task
+execution, account-specific overrides, inherited external policies, password
+complexity, minimum age, interactive status, and effective DBMS state remain
+unobservable. Terraform and other collection representations are unverified. Another
+source-backed candidate remains to implement: `ansible.mysql.mysql_user`
+exposes `password_expire` (`never`, `default`, `interval`, `now`) and
+`password_expire_interval` for per-account settings, as documented in the
+[5.2.1 module source](https://github.com/ansible-collections/ansible.mysql/blob/5.2.1/plugins/modules/mysql_user.py).
+Its parser cases, unknown state handling, and effective-policy limitations
+still need fixtures and implementation.
+
 ## Implemented mappings and verification
 
 | Control(s) | Terraform query | Ansible query | Verified surface |
 |---|---|---|---|
 | V-278969 | `stig_dbms_version_declaration_review` (`fdcb75d6-2f10-5d28-b4b3-1f3afb21f954`) | `stig_dbms_version_declaration_review` (`0f6a234c-d5f9-531e-9fe0-92b881bf3a08`) | AWS RDS instance/cluster, Azure PostgreSQL Flexible Server, Google Cloud SQL, OCI Autonomous Database |
-| V-206519 | `stig_postgresql_role_session_limit_review` (`04374635-57ce-50e6-8de3-ffcd0dfe52c2`) | `stig_postgresql_role_session_limit_review` (`1a1820aa-c5f6-5f38-b0ad-2da19e3e9600`) | PostgreSQL provider role and `community.postgresql` user module only |
+| V-206519 | `stig_postgresql_role_session_limit_review` (`04374635-57ce-50e6-8de3-ffcd0dfe52c2`); `stig_mysql_user_session_limit_review` (`1cdf47ba-d899-4833-94c5-8c63da1bbbd2`) | `stig_postgresql_role_session_limit_review` (`1a1820aa-c5f6-5f38-b0ad-2da19e3e9600`); `stig_mysql_user_session_limit_review` (`cdf9ec7f-50a9-478d-b7a3-3ead3d8ffce0`) | PostgreSQL/MySQL provider roles and Ansible PostgreSQL and MySQL/MariaDB user/global variable modules |
 | V-206520 | `stig_database_authentication_integration_review` (`8b060588-e2da-57fb-bce1-89d330f848d6`) | `stig_database_authentication_integration_review` (`93d03b61-b14a-5c89-8099-27b3d5459223`) | AWS RDS instance/cluster IAM database-authentication option only; not all users or account management |
 | V-206521 | `stig_database_grant_declaration_review` (`b07cd136-6b36-555c-881b-92f9626c5bbe`) | `stig_database_grant_declaration_review` (`b36d8e0b-d31b-591e-9b54-06266753a33e`) | PostgreSQL direct grants, memberships, role attributes and flags; MySQL privilege grants/role lists (Terraform); PostgreSQL privileges/memberships/user role flags and MySQL user/role grants (Ansible) |
 | V-206547 | `stig_postgresql_owner_declaration_review` (`52d542b3-2a60-5607-821a-00159a0d2396`) | `stig_postgresql_owner_declaration_review` (`6ddb3978-4c76-5d41-8a5c-2d63a87db81f`) | PostgreSQL database/schema owner fields and Ansible owner reassignment tasks |
 | V-206548 | `stig_database_ddl_privilege_review` (`52932f76-4828-55b7-9d40-0dfa96811825`) | `stig_database_ddl_privilege_review` (`92991306-9113-5d0f-97e4-dc729797f0e4`) | PostgreSQL 19 / MySQL 8.4 token candidates in direct grant declarations; PostgreSQL Terraform schema policy `create/create_with_grant`; shared V-206521 queries additionally surface broader grant and membership declarations |
+| V-206555 | Unverified | `stig_mysql_password_policy_review` (`5c52e979-7c0d-4511-a8a1-93f84f888f4f`) | MySQL global lifetime and password history task declarations only |
 | V-206570, V-206604, V-206605 | `stig_dbms_at_rest_encryption_review` (`1b0157e9-a7cb-58bd-a751-33309801f89f`) | `stig_dbms_at_rest_encryption_review` (`1634ca5b-488a-5bb0-9eac-681eef650c2f`) | AWS RDS `storage_encrypted`; Azure SQL TDE; Google Cloud SQL CMEK on Terraform and Ansible. Azure Ansible SQL database module has no documented TDE input. |
 | V-206642 | `stig_rds_audit_export_review` (`d9e848b3-a5cc-5b9f-b927-da162192ceee`) | `stig_rds_audit_export_review` (`61a104a8-33f9-540d-ba73-8f64bda884e1`) | AWS RDS instance/cluster log-export declarations |
 
@@ -133,13 +211,26 @@ Latest validation:
 
 | Command | Result |
 |---|---|
-| `python tests\test_database_stig.py` | Passed isolated Terraform/Ansible Database SRG fixtures, including V-206520 IAM-authentication declarations; exact findings and report failure counters verified. |
-| `python tests\test_database_stig_inventory.py` | Passed; 142 distinct controls and mapping assertions verified, including AWS RDS cluster IAM-authentication representation. |
-| `python tests\test_custom_query_tree.py` | Passed full custom-query-tree scans: Terraform 362 files / 57 queries / 752 informational findings; Ansible 235 files / 56 queries / 912 informational findings. Zero parse or query-execution failures. Findings are informational and do not fail this evaluation gate. |
+| `python tests\test_database_stig.py` | Passed isolated Terraform/Ansible Database SRG fixtures, including MySQL session-limit and global password-policy declarations; exact findings and report failure counters verified. |
+| `python tests\test_database_stig_inventory.py` | Passed; 142 distinct controls and mapping assertions verified. |
+| `python tests\test_custom_query_tree.py` | Passed full custom-query-tree scans: Terraform 364 files / 58 queries / 758 informational findings; Ansible 240 files / 58 queries / 966 informational findings. Zero parse or query-execution failures. Findings are informational and do not fail this evaluation gate. |
+| Checkov 3.4.20 `--framework ansible` / `--framework terraform` on the new fixtures, separately with `--skip-download` | Both runs exited zero with zero parsing errors, but each reported **zero resources and zero checks**; they do not validate the fixtures. |
+| `ansible-lint` | Unavailable in the current environment; not run. |
 | `git diff --check` | Passed; Git reported only existing LF-to-CRLF normalization warnings. |
 
 These results validate the current implementation and parser coverage, not
-guide-wide representation completeness. Most controls and other engine,
+guide-wide representation completeness. Eleven controls have partial INFO
+mappings; 104 controls remain unmapped and 27 remain classified manual/runtime
+in the mapping register. These are control counts, not a measure of static
+representation completeness. Most controls and other engine,
 provider, collection, and self-hosted representations remain unverified,
 manual/runtime, or unmapped; consult the per-control mapping register before
 interpreting any coverage claim.
+
+Resume with the source-backed V-206555 per-account Ansible expiration
+candidate above. Then assess V-206523 and the other unmapped audit controls
+against product-specific audit configuration schemas and event semantics;
+verify applicable engine/collection versions and parser shapes before
+implementing. Also assess other engines and representations for both newly
+extended controls. No evidence in the present inventory establishes that all
+static candidates have been discovered.
