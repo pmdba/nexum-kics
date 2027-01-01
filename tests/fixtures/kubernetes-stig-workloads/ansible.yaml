@@ -1,0 +1,203 @@
+- name: Review a Deployment pod template
+  kubernetes.core.k8s:
+    definition:
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: typed-inline-deployment
+        namespace: default
+      spec:
+        selector:
+          matchLabels:
+            app: deployment
+        template:
+          metadata:
+            labels:
+              app: deployment
+          spec:
+            containers:
+              - name: main
+                image: example.invalid/app:1
+                ports:
+                  - containerPort: 8080
+                    hostPort: 443
+                env:
+                  - name: TOKEN
+                    valueFrom:
+                      secretKeyRef:
+                        name: deployment-secret
+                        key: token
+                envFrom:
+                  - secretRef:
+                      name: deployment-env-secret
+
+- name: Review a CronJob pod template
+  k8s:
+    resource_definition:
+      apiVersion: batch/v1
+      kind: CronJob
+      metadata:
+        name: typed-inline-cron-job
+        namespace: kube-system
+      spec:
+        schedule: "0 * * * *"
+        jobTemplate:
+          spec:
+            template:
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: main
+                    image: example.invalid/app:1
+                    ports:
+                      - containerPort: 8080
+                        hostPort: 80
+                    env:
+                      - name: TOKEN
+                        valueFrom:
+                          secretKeyRef:
+                            name: cron-secret
+                            key: token
+
+- name: Review a DaemonSet pod template
+  kubernetes.core.k8s:
+    definition:
+      apiVersion: apps/v1
+      kind: DaemonSet
+      metadata:
+        name: inline-daemonset
+        namespace: application
+      spec:
+        selector:
+          matchLabels:
+            app: daemonset
+        template:
+          metadata:
+            labels:
+              app: daemonset
+          spec:
+            containers:
+              - name: main
+                image: example.invalid/app:1
+                ports:
+                  - containerPort: 8080
+                    hostPort: 80
+                env:
+                  - name: TOKEN
+                    valueFrom:
+                      secretKeyRef:
+                        name: daemonset-secret
+                        key: token
+
+- name: Review a StatefulSet pod template
+  k8s:
+    definition:
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata:
+        name: inline-statefulset
+        namespace: application
+      spec:
+        serviceName: inline-stateful-service
+        selector:
+          matchLabels:
+            app: stateful
+        template:
+          metadata:
+            labels:
+              app: stateful
+          spec:
+            containers:
+              - name: main
+                image: example.invalid/app:1
+                ports:
+                  - containerPort: 8080
+                    hostPort: 81
+                env:
+                  - name: TOKEN
+                    valueFrom:
+                      secretKeyRef:
+                        name: statefulset-secret
+                        key: token
+
+- name: Review a Job pod template
+  kubernetes.core.k8s:
+    definition:
+      apiVersion: batch/v1
+      kind: Job
+      metadata:
+        name: inline-job
+        namespace: application
+      spec:
+        template:
+          spec:
+            restartPolicy: Never
+            containers:
+              - name: main
+                image: example.invalid/app:1
+                ports:
+                  - containerPort: 8080
+                    hostPort: 82
+                env:
+                  - name: TOKEN
+                    valueFrom:
+                      secretKeyRef:
+                        name: job-secret
+                        key: token
+
+- name: Review a ReplicationController pod template
+  k8s:
+    definition:
+      apiVersion: v1
+      kind: ReplicationController
+      metadata:
+        name: inline-replication-controller
+        namespace: application
+      spec:
+        selector:
+          app: replication
+        template:
+          metadata:
+            labels:
+              app: replication
+          spec:
+            containers:
+              - name: main
+                image: example.invalid/app:1
+                ports:
+                  - containerPort: 8080
+                    hostPort: 83
+                env:
+                  - name: TOKEN
+                    valueFrom:
+                      secretKeyRef:
+                        name: replication-secret
+                        key: token
+
+- name: Review an application CronJob pod template
+  k8s:
+    definition:
+      apiVersion: batch/v1
+      kind: CronJob
+      metadata:
+        name: inline-application-cron-job
+        namespace: application
+      spec:
+        schedule: "0 * * * *"
+        jobTemplate:
+          spec:
+            template:
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: main
+                    image: example.invalid/app:1
+                    ports:
+                      - containerPort: 8080
+                        hostPort: 84
+                    env:
+                      - name: TOKEN
+                        valueFrom:
+                          secretKeyRef:
+                            name: application-cron-secret
+                            key: token

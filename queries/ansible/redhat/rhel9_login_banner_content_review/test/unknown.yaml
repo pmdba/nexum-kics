@@ -1,0 +1,78 @@
+- name: Unknown values and unselected banner declarations
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: External source banner content is unknown
+      ansible.builtin.copy:
+        dest: /etc/issue
+        src: files/issue
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Templated banner text is unknown
+      ansible.builtin.copy:
+        dest: /etc/issue
+        content: "{{ banner_text }}"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Null banner text is unknown
+      ansible.builtin.copy:
+        dest: /etc/issue
+        content: null
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Missing line text is not declared
+      ansible.builtin.lineinfile:
+        path: /etc/issue
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Loop is not expanded
+      ansible.builtin.copy:
+        dest: /etc/issue
+        content: "USG-authorized use only"
+      loop:
+        - first
+        - second
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Wrong target is not selected
+      ansible.builtin.copy:
+        dest: /etc/issue.net
+        content: "USG-authorized use only"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Wrong distribution is not selected
+      ansible.builtin.copy:
+        dest: /etc/issue
+        content: "USG-authorized use only"
+      when:
+        - ansible_distribution == "Rocky"
+        - ansible_distribution_major_version == "9"
+
+    - name: Dynamic destination is not selected
+      ansible.builtin.copy:
+        dest: "{{ banner_path }}"
+        content: "USG-authorized use only"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Dynamic replacement text remains unknown
+      ansible.builtin.replace:
+        path: /etc/issue
+        regexp: "^.*$"
+        replace: "{{ banner_text }}"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"

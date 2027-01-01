@@ -1,0 +1,13 @@
+{
+  "id": "0f6a234c-d5f9-531e-9fe0-92b881bf3a08",
+  "queryName": "Database DBMS Version Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review only version declarations in AWS RDS instances and clusters, Azure PostgreSQL Flexible Server, Google Cloud SQL, and OCI Autonomous Database Ansible tasks for V-278969. Missing, null, dynamic and expression values remain unknown; task declarations do not establish execution, the running version, vendor support, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "0f6a234c",
+  "cloudProvider": "cloud",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

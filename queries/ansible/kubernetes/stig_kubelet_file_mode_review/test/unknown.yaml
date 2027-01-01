@@ -1,0 +1,8 @@
+- name: kubelet.conf mode is explicitly null
+  file:
+    path: /etc/kubernetes/kubelet.conf
+    mode: null
+
+- name: kubelet config mode is omitted
+  ansible.builtin.file:
+    path: /var/lib/kubelet/config.yaml

@@ -1,0 +1,13 @@
+{
+  "id": "dc793bb3-8578-4c01-9d9a-94d921238cc0",
+  "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review literal task-level RHEL 9 guarded service declarations for V-257782, V-257783, V-257785, V-257786, V-257818, V-257849, V-257936, V-257944, V-258036 and V-258152, and copy/lineinfile declarations for V-258039. These informational signals do not establish host identity, task execution, effective state, approved exceptions or compliance; templates and runtime commands are not evaluated.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "38739567",
+  "cloudProvider": "redhat",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

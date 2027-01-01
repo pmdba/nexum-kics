@@ -1,0 +1,155 @@
+- name: RHEL 9 guarded SSH configuration declarations
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: V-257981 Banner
+      ansible.builtin.lineinfile:
+        name: /etc/ssh/sshd_config
+        line: 'Banner /etc/issue'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257982 LogLevel
+      lineinfile:
+        dest: /etc/ssh/sshd_config.d/50-rhel9-review-1.conf
+        value: 'LogLevel=VERBOSE'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257983 PubkeyAuthentication
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config
+        content: "PubkeyAuthentication yes"
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257984 PermitEmptyPasswords
+      ansible.builtin.blockinfile:
+        destfile: /etc/ssh/sshd_config.d/50-rhel9-review-3.conf
+        block: 'PermitEmptyPasswords no'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257985 PermitRootLogin
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        line: 'PermitRootLogin no'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257986 UsePAM
+      lineinfile:
+        dest: /etc/ssh/sshd_config.d/50-rhel9-review-5.conf
+        value: 'UsePAM=yes'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257992 HostbasedAuthentication
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config
+        content: "HostbasedAuthentication no"
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257993 PermitUserEnvironment
+      ansible.builtin.blockinfile:
+        path: /etc/ssh/sshd_config.d/50-rhel9-review-7.conf
+        block: 'PermitUserEnvironment no'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257994 RekeyLimit
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        line: 'RekeyLimit 1G 1h'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257995 ClientAliveCountMax
+      lineinfile:
+        dest: /etc/ssh/sshd_config.d/50-rhel9-review-9.conf
+        value: 'ClientAliveCountMax=1'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-257996 ClientAliveInterval
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config
+        content: "ClientAliveInterval 600"
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258003 GSSAPIAuthentication
+      ansible.builtin.blockinfile:
+        path: /etc/ssh/sshd_config.d/50-rhel9-review-11.conf
+        block: 'GSSAPIAuthentication no'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258004 KerberosAuthentication
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        line: 'KerberosAuthentication no'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258005 IgnoreRhosts
+      lineinfile:
+        dest: /etc/ssh/sshd_config.d/50-rhel9-review-13.conf
+        value: 'IgnoreRhosts=yes'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258006 IgnoreUserKnownHosts
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config
+        content: "IgnoreUserKnownHosts yes"
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258007 X11forwarding
+      ansible.builtin.blockinfile:
+        path: /etc/ssh/sshd_config.d/50-rhel9-review-15.conf
+        block: 'X11forwarding no'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258008 StrictModes
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        line: 'StrictModes yes'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258009 PrintLastLog
+      lineinfile:
+        dest: /etc/ssh/sshd_config.d/50-rhel9-review-17.conf
+        value: 'PrintLastLog=yes'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258011 X11UseLocalhost
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config
+        content: "X11UseLocalhost yes"
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'

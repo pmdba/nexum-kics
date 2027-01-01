@@ -1,0 +1,67 @@
+- name: Package unknowns and unselected declarations
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: DNF default is not silently treated as a declared state
+      ansible.builtin.dnf:
+        name: sudo
+        autoremove: true
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Null package state
+      ansible.builtin.package:
+        name: telnet-server
+        state: null
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Templated package state
+      yum:
+        pkg: sendmail
+        state: "{{ package_state }}"
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Package list plus loop is not expanded
+      ansible.builtin.dnf:
+        name:
+          - vsftpd
+          - unrelated-package
+        state: absent
+      loop:
+        - package-a
+        - package-b
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unselected dynamic package name
+      ansible.builtin.dnf:
+        name: "{{ package_name }}"
+        state: absent
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unselected package without exact target guard
+      ansible.builtin.package:
+        name: sudo
+        state: present
+
+    - name: Unselected package with another distribution guard
+      ansible.builtin.package:
+        name: sudo
+        state: present
+      when:
+        - ansible_distribution == "Rocky"
+        - ansible_distribution_major_version == "9"
+
+    - name: Unselected comma-separated package string
+      ansible.builtin.dnf:
+        name: "sendmail,vsftpd"
+        state: absent
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"

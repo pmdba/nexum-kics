@@ -1,0 +1,67 @@
+- name: Unknown symlink values and selection boundaries
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: Null source remains unknown
+      ansible.builtin.file:
+        path: /etc/systemd/system/default.target
+        src: null
+        state: link
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Null state and expression source remain unknown
+      file:
+        dest: /etc/systemd/system/default.target
+        src: "${DEFAULT_TARGET}"
+        state: null
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Loop is not expanded
+      ansible.builtin.file:
+        path: /etc/systemd/system/default.target
+        src: /usr/lib/systemd/system/multi-user.target
+        state: link
+      loop:
+        - multi-user.target
+        - graphical.target
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Dynamic target path is not selected
+      ansible.builtin.file:
+        path: "{{ default_target_path }}"
+        src: /usr/lib/systemd/system/multi-user.target
+        state: link
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Different systemd symlink is not selected
+      ansible.builtin.file:
+        path: /etc/systemd/system/graphical.target
+        src: /usr/lib/systemd/system/graphical.target
+        state: link
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Missing RHEL 9 guard is not selected
+      ansible.builtin.file:
+        path: /etc/systemd/system/default.target
+        src: /usr/lib/systemd/system/multi-user.target
+        state: link
+      when:
+        - ansible_distribution == "RedHat"
+
+    - name: Service target declaration does not set the default target
+      ansible.builtin.systemd_service:
+        name: graphical.target
+        state: started
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"

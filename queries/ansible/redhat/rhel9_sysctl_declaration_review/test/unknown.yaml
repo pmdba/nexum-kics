@@ -1,0 +1,86 @@
+- name: RHEL 9 guarded unknown and unselected sysctl declarations
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: Missing value and state remain unknown
+      ansible.posix.sysctl:
+        name: kernel.dmesg_restrict
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Null value remains unknown
+      ansible.posix.sysctl:
+        name: kernel.perf_event_paranoid
+        value: null
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Template value remains unknown
+      ansible.posix.sysctl:
+        name: kernel.kexec_load_disabled
+        value: "{{ configured_kexec_value }}"
+        state: present
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Loop is not expanded and null fields remain unknown
+      ansible.posix.sysctl:
+        name: kernel.kptr_restrict
+        value: '1'
+        state: null
+        sysctl_file: null
+        sysctl_set: "{{ apply_live_setting }}"
+        reload: null
+      loop: "{{ sysctl_values }}"
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Dynamic sysctl name is not selected
+      ansible.posix.sysctl:
+        name: "{{ sysctl_parameter }}"
+        value: '1'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Unrelated sysctl is not selected
+      ansible.posix.sysctl:
+        name: net.ipv4.ip_forward
+        value: '0'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Missing operating system guard is not selected
+      ansible.posix.sysctl:
+        name: kernel.dmesg_restrict
+        value: '1'
+
+    - name: Wrong major version guard is not selected
+      ansible.posix.sysctl:
+        name: kernel.dmesg_restrict
+        value: '1'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '8'
+
+    - name: Literal conflicting value remains a review signal only
+      ansible.posix.sysctl:
+        name: net.ipv4.conf.all.forwarding
+        value: '1'
+        state: present
+        sysctl_set: true
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Null module configuration is not selected
+      ansible.posix.sysctl: null
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'

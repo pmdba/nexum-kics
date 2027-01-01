@@ -1,0 +1,7 @@
+[
+  {"queryName":"Kubernetes STIG V-242383 Declared Namespace Review","severity":"INFO","line":11,"fileName":"positive.yaml"},
+  {"queryName":"Kubernetes STIG V-242383 Declared Namespace Review","severity":"INFO","line":19,"fileName":"positive.yaml"},
+  {"queryName":"Kubernetes STIG V-242383 Declared Namespace Review","severity":"INFO","line":26,"fileName":"unknown.yaml"},
+  {"queryName":"Kubernetes STIG V-242383 Declared Namespace Review","severity":"INFO","line":26,"fileName":"unknown.yaml"},
+  {"queryName":"Kubernetes STIG V-242383 Declared Namespace Review","severity":"INFO","line":13,"fileName":"unknown.yaml"}
+]

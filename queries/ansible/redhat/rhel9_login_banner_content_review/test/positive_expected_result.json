@@ -1,0 +1,62 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 18,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 24,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 34,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 42,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 50,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 58,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 67,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 75,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+    "severity": "INFO",
+    "line": 83,
+    "fileName": "positive.yaml"
+  }
+]

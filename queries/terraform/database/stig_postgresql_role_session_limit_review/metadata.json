@@ -1,0 +1,13 @@
+{
+  "id": "04374635-57ce-50e6-8de3-ffcd0dfe52c2",
+  "queryName": "PostgreSQL Role Session Limit Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review only the declared per-role connection_limit on cyrilgdn/postgresql postgresql_role resources for V-206519. PostgreSQL provider version 1.27.0 documents a default of -1 (no limit); roles without login=true are not selected unless login applicability is unknown. The organization-defined threshold, effective state, and other DBMS engines are not assessed.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Terraform",
+  "descriptionID": "04374635",
+  "cloudProvider": "database",
+  "cwe": "799",
+  "riskScore": "0.0"
+}

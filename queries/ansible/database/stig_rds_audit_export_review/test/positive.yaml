@@ -1,0 +1,35 @@
+- name: PostgreSQL RDS audit export
+  amazon.aws.rds_instance:
+    state: present
+    engine: postgres
+    enable_cloudwatch_logs_exports:
+      - postgresql
+
+- name: Aurora MySQL exports by alias
+  rds_cluster:
+    state: present
+    engine: aurora-mysql
+    cloudwatch_log_exports: [audit, error]
+
+- name: RDS exports contain an expression
+  rds_instance:
+    state: present
+    engine: mysql
+    enable_cloudwatch_logs_exports: "{{ rds_log_types }}"
+
+- name: Aurora PostgreSQL exports omitted
+  amazon.aws.rds_cluster:
+    state: present
+    engine: aurora-postgresql
+
+- name: Null exports
+  amazon.aws.rds_instance:
+    state: present
+    engine: postgres
+    enable_cloudwatch_logs_exports: null
+
+- name: Export list has an unexpected number
+  amazon.aws.rds_instance:
+    state: present
+    engine: postgres
+    enable_cloudwatch_logs_exports: [1]

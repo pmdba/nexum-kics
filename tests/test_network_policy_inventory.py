@@ -76,10 +76,9 @@ def main():
     assert source["current_official_release_status"].startswith("Verified")
     assert source["official_archive_status"].startswith("Retrieved")
 
-    inventory = [
-        row for row in read_csv(ROOT / "docs/control-inventory.csv")
-        if row["guide"] == source["guide"]
-    ]
+    aggregate = read_csv(ROOT / "docs/control-inventory.csv")
+    assert all(None not in row and all(value is not None for value in row.values()) for row in aggregate)
+    inventory = [row for row in aggregate if row["guide"] == source["guide"]]
     mapping = read_csv(ROOT / "docs/network-policy-mapping.csv")
     assert len(inventory) == len(mapping) == source["control_count"]
     assert len({row["control_id"] for row in inventory}) == source["control_count"]

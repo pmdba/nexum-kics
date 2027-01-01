@@ -1,5 +1,186 @@
 # Implementation plan
 
+## Kubernetes STIG V2R6
+
+The official archive and its embedded XCCDF were retrieved on 2026-12-31 and
+verified; hashes, status date, release label, and all 92 full rule records are
+in [`source-manifest.json`](source-manifest.json) and
+[`kubernetes-stig-inventory.csv`](kubernetes-stig-inventory.csv). The
+initial per-control provider/module matrix is
+[`kubernetes-stig-mapping.csv`](kubernetes-stig-mapping.csv).
+
+Before implementation, the pinned Linux/AMD64 KICS v2.2.3 image was inspected
+and tested. The current stable schemas assessed are HashiCorp Kubernetes
+provider 3.6.0 and `kubernetes.core` 6.6.0. KICS parsed Terraform typed Pod
+and dynamic `kubernetes_manifest` inputs separately from Ansible's inline
+`kubernetes.core.k8s` task definition; it does not make an external source or
+template equivalent to inline parsed manifest data. The six initial
+partially-checkable candidates and their requirements, expected predicates,
+unknown handling, and unobservable state are detailed in
+[`Kubernetes coverage`](kubernetes-stig-coverage.md).
+
+Implementation proceeds only for source-backed, parser-verified
+representations. Existing KICS checks are reused only when the predicate
+matches; findings remain review signals where applicability, authorization,
+bindings, or runtime behavior cannot be established. The mapping must be
+updated after each batch, and it must retain explicit unresolved provider,
+Ansible host-module, and cloud-managed-cluster representation gaps.
+
+## Red Hat Enterprise Linux 9 STIG V2R10
+
+The official Cyber Exchange archive
+`https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip`
+was downloaded on 2026-12-30. Its SHA-256 is
+`a9a212444ac39060c6d6ecd3d8113c4e51ce4094ce50f760aaec792945c3d111`; its
+embedded `U_RHEL_9_STIG_V2R10_Manual-xccdf.xml` SHA-256 is
+`3fcb716d5ca2bf539460b7baca42c1a6a65e1faff619737b1e88ffb25db87541`.
+The XCCDF status date is 2026-09-29, and the archive release label is
+Release 10, Benchmark Date 30 Sep 2026. All 445 rule IDs, versions, severities,
+titles, descriptions, checks, fixes and exact Rule XPaths are reconciled to
+the official archive in the guide-specific source inventory. The archive URL,
+retrieval date and archive/XCCDF hashes are retained in
+[`source-manifest.json`](source-manifest.json); no mirror was needed.
+
+Twelve Ansible INFO review queries are implemented for 123 distinct controls:
+service/file/configuration declarations (V-257779, V-257781, V-257782, V-257783, V-257785, V-257786, V-257818, V-257936, V-257944,
+V-258036, V-258039), package-update intent for V-257778, boot-argument
+declarations for V-257792–V-257796, 30 package declarations, and 33
+`ansible.posix.sysctl`
+declarations (V-257797–V-257803, V-257809–V-257811, V-257816, V-257942,
+V-257957–V-257977), plus 19 SSH directives (V-257981–V-257986,
+V-257992–V-257996, V-258003–V-258009, V-258011), and 14 account-policy
+settings (V-258041, V-258054–V-258057, V-258060, V-258070, V-258102–V-258104,
+V-258107, V-258109, V-258111, V-258112), plus partial SSH file-metadata
+reviews for V-257997, V-257998, V-258000 and V-258001 and a partial
+systemd-manager directive review for V-257784, plus five kernel-module
+controls V-257804–V-257808. Service/file, package, SSH,
+account-policy and systemd-manager core schemas are sourced to stable
+`ansible-core` 2.20.12; sysctl is sourced to `ansible.posix` 2.2.2 and its
+versioned upstream module source; the systemd-manager review also verifies
+`community.general.ini_file` 14.1.0 against its official documentation and
+versioned upstream source tag (retrieved 2026-12-30). Exact control-to-query
+mappings, source values, defaults, alias/missing/null/template handling,
+fixture coverage and limitations are recorded per control in
+[`rhel-9-stig-mapping.csv`](rhel-9-stig-mapping.csv).
+
+V-257778's query `e0f3dd32-ca09-4bca-8fdc-878121521579` reviews
+RHEL-guarded `ansible.builtin.dnf`, the documented `yum` redirect, `dnf5`,
+and generic `package` declarations. Versioned ansible-core 2.20.12 schemas
+for all four surfaces were retrieved 2026-12-31. The DNF/DNF5 schemas document
+`name` alias `pkglist`, default `[]`; state default `None` and effective
+`present` unless autoremove is true; `security=false`; and
+`download_only=false`. A wildcard `name: '*'` with `state: latest` invokes
+`dnf -y update`, while `security=true` filters to updates marked security
+related only when state is latest. The yum page redirects to DNF. DNF5
+documents RHEL as a supported platform. Generic `package` requires name and
+state, defaults `use` to `auto`, and supports `latest` only when the selected
+backend does. The query reports declarations, not available or installed
+updates. Unknown state is selected only when a literal wildcard target
+establishes broad-update relevance; unknown target values remain unknown when
+state is literally latest, and simultaneous unknown state/target is left
+unselected rather than guessed. Errata comparison, `dnf history`, install
+success, IAVA exceptions and organizational update frequency require runtime
+or external evidence. Exact URLs, defaults, fixtures and per-field handling
+are recorded in the mapping ledger.
+
+V-257779 has a guarded `/etc/issue` INFO review for seven ansible-core file
+modules and tested `lineinfile`, `blockinfile`, and `replace` path aliases. It
+counts five short phrase markers from the official check text without
+asserting that the notice is exact or effective. The official check
+and fix differ in whitespace around `interests--not` / `interests -- not`;
+the query preserves this unresolved source discrepancy and requires manual
+review of approved notice text.
+
+V-257781 has a guarded `ansible.builtin.file` review for the explicit
+`/etc/systemd/system/default.target` path, including `path`/`dest`/`name`
+aliases and declared symlink source/state. The source allows a graphical
+target when ISSO-approved; the query does not make an approval or boot-state
+determination. The versioned ansible-core 2.20 file schema and official
+systemd FAQ source were retrieved 2026-12-31.
+
+V-257792–V-257796 have separate source-control mappings in query
+`b18cff52-4740-4993-bfd1-914d0f6dc44e` for `vsyscall=none`,
+`page_poison=1`, `init_on_free=1`, `pti=on`, and `audit=1`. The INFO query
+reviews exact `/etc/default/grub` declarations from supported literal file
+writers and guarded task-level `include_role`/`import_role` calls to
+`redhat.rhel_system_roles.bootloader` or the explicit upstream role name.
+Official ansible-core 2.20.12 schemas were retrieved 2026-12-31. Red Hat RHEL 9
+role documentation, upstream bootloader role tag 2.3.0 (released 2026-11-23),
+and RHEL package advisory RHEA-2026:97602 are recorded separately in the
+mapping ledger; the package version `2.4.2-0.1.el9` is not equated with the
+upstream role tag. The upstream role documents `bootloader_settings=[]`,
+`kernel` selectors `ALL`/`DEFAULT`/specific, and option `state=present` by
+default; null `value` is invalid. KICS exposes nested task variables but loses
+YAML quoting, so role `pti=on` remains unknown. File text and role inputs are
+declarations only: the source checks current `grubby` state separately from
+persistent `/etc/default/grub` text, and KICS does not observe role execution,
+generated GRUB, reboot or runtime kernel arguments.
+
+V-257804–V-257808 have separate INFO mappings in query
+`1927b266-266e-47f5-9dd4-34be9659c1af`. The implementation reviews guarded
+literal `install <module> /bin/false` and `blacklist <module>` file fragments
+from seven `ansible-core` 2.20.12 writer modules, plus
+`community.general.kernel_blacklist` and `community.general.modprobe` 14.1.0.
+The official module docs, versioned collection source, defaults, parser cases,
+and per-control unknown handling are recorded in the mapping ledger. Neither
+collection module writes both STIG directives: `kernel_blacklist` declares a
+blacklist only, and persistent `modprobe` removal comments load/options lines.
+These are informational configuration reviews, not compliance results.
+Comments, file precedence, rendered/external content, actual host identity,
+task execution, ISSO exceptions and loaded-module state remain unobservable.
+
+V-257784's query
+`a66c96ae-5135-4d61-8809-9097d4503881` reviews declarations for
+`[Manager] CtrlAltDelBurstAction=none` across `lineinfile`, `copy`,
+`blockinfile`, `template`, `replace`, `assemble`, and `get_url`, plus
+`community.general.ini_file`. Literal target paths and exact task-level RHEL 9
+guards are required. Templated, assembled, downloaded, and dynamic replacement
+content remain unknown; INI section context across file-writing modules,
+effective/drop-in precedence, daemon reload, task execution and runtime state
+are not evaluated. Versioned module aliases for `lineinfile`, `blockinfile`,
+and `replace` are exercised in fixtures. `unarchive` and
+`ansible.posix.synchronize` were assessed
+but not selected because the task does not safely identify the target file or
+destination metadata.
+
+The SSH metadata review covers `ansible.builtin.file`, `copy`, `template`,
+`assemble`, `get_url`, `lineinfile` and `blockinfile` declarations for its four mapped controls,
+using the versioned `ansible-core` 2.20.12 schemas and exact source-listed
+paths. It reports declarations only; rendered content, task ordering and
+effective file metadata remain unknown. V-257999 was assessed as a runtime
+blocker: an Ansible `command`/`shell` declaration cannot establish the output
+of `rpm --verify openssh-server`, so no result predicate is implemented.
+The `unarchive` and `ansible.posix.synchronize` metadata schemas were assessed
+but not selected: archive members and the synchronize destination host/source
+metadata are not sufficiently identifiable from the task declaration alone.
+
+All twelve queries require explicit literal task-level Red Hat distribution
+and major-version-9 conditions in the parsed Ansible task. These conditions do
+not prove host identity or task execution. Reports review declared
+configuration only; they do not establish effective service/package/kernel
+state, applicability, approved exceptions, policy approval or compliance.
+Commands, templates, dynamic expressions, loops/includes and runtime behavior
+are not evaluated beyond literal task fields KICS exposes. Terraform image
+IDs, names, metadata and user data do not establish RHEL 9 identity; no
+Terraform candidate is implemented.
+
+Enumeration is complete, but representation coverage is not. Continue
+systematic provider/module/schema/parser assessment for the remaining controls
+and alternative representations. Account, audit, cryptographic-policy,
+firewall, PAM, file metadata, boot, logging and remaining SSH candidates are
+not yet exhausted; all Terraform representations remain unassessed. Keep
+every source control separate and preserve unsupported, manual/runtime,
+unverified and blocked states. Findings and clean scans are not compliance
+determinations.
+
+Latest integrated validation used the pinned KICS v2.2.3 image: Terraform
+parsed 321 files with 42 custom queries and 520 findings; Ansible parsed 193
+files with 40 custom queries and 713 findings. Both reports were produced with
+zero parse failures and zero query-execution failures. The new
+V-257804–V-257808 isolated fixtures parsed 2 files and asserted 12 exact INFO
+findings. The RHEL inventory validator confirmed all 445 official source
+records and per-control mappings.
+
 ## Network Device Management SRG V5R5
 
 The official NDM V5R5 archive was retrieved and all 99 rule identifiers,
@@ -122,7 +303,7 @@ Terraform 2 files / 7 findings and Ansible 2 files / 9 findings. V-202132
 isolated fixtures passed: Terraform 2 / 5 and Ansible 2 / 6. V-202019
 isolated fixtures passed: Terraform 2 / 6. Full custom-query-tree tests
 passed with zero parse or query failures: Terraform 321 files / 42 queries /
-520 findings; Ansible 169 files / 28 queries / 392
+520 findings; Ansible 187 files / 37 queries / 640
 findings. Exact expected
 findings, including unknown, dynamic, alias and unrelated cases, are checked
 in isolated and full-tree runs. Existing CI discovers the tests and publishes
@@ -409,53 +590,15 @@ an entire control is enforced in metadata.
 The GCP, Azure, AWS and OCI queries use this layout. Their custom discovery and fixtures
 are exercised with the pinned image by the test scripts above.
 
-## Candidate A1 — Ansible kube-proxy file mode
+## Superseded Kubernetes candidate A1 — kube-proxy file mode
 
-**Status: design candidate only, not verified or ready to implement.** Trace:
-[Kubernetes V-242447, V2R6](https://www.stigviewer.com/stigs/kubernetes/2026-02-12/finding/V-242447).
-Its full requirement and applicability must be verified against the complete
-guide. No other control is claimed by this candidate.
-
-* Target only `ansible.builtin.file` (and short alias `file` if confirmed by
-  fixtures), `path`/documented aliases, `state`, and `mode`, for
-  [ansible-core 2.18.0](https://github.com/ansible/ansible/blob/v2.18.0/lib/ansible/modules/file.py).
-  Its [mode documentation](https://github.com/ansible/ansible/blob/v2.18.0/lib/ansible/plugins/doc_fragments/files.py)
-  says omitted mode preserves an existing object's mode or uses umask for a new
-  object. This is not evidence that the actual running kube-proxy uses that
-  path. Terraform has no proposed equivalent: no resource/property or provider
-  version has been validated for managing this host file.
-* Selection requires an explicitly supplied, literal kube-proxy kubeconfig
-  path whose relationship to `--kubeconfig` is independently established.
-  Never guess a fixed path or infer identity from a task name; do not flag
-  unrelated `file` tasks. If a trustworthy scope mechanism cannot be
-  implemented and tested without creating misleading results, defer A1.
-* For a selected task with a supported literal, quoted octal mode, a mode
-  granting permissions outside `0644` is a candidate violation; a mode with
-  no extra permission bits is a negative case. Check special bits separately;
-  confirm the guide's interpretation of “more restrictive” before coding.
-  `state: absent`, links, directories, task sequencing, and later overrides
-  require explicit design; do not misclassify removal or a link as an ordinary
-  managed file.
-* Missing `mode` is **unknown**, not automatically a violation or compliant:
-  the effective value depends on pre-existing state or umask. Templated,
-  symbolic, numeric/YAML-coerced, malformed, or otherwise unsupported modes,
-  and unresolved path, state or task condition, are **unknown**. An unknown
-  must be surfaced separately as review-needed, not silently counted as a
-  pass or presented as a definite violation. If the KICS reporting mechanism
-  cannot represent this reliably without flagging unrelated resources, defer
-  the check and record the coverage gap.
-* Proposed fixtures: selected literal path with `mode: '0666'` (positive),
-  `mode: '0644'` and `mode: '0600'` (negative), extra special bits, missing
-  mode, template expression, symbolic mode, numeric input, unknown path or
-  state, absent state, link, unrelated path/module, and conflicting tasks.
-  Assert report category, exact count, file, and line for each case. The
-  unknown cases need separate expected review results or an explicit
-  externally reported coverage limitation, never a success-shaped fallback.
-  Include playbook and task-file input forms and the supported alias forms.
-
-Even a negative fixture means only that this task declares a bounded mode.
-It does not prove the target exists, is selected by the running process, is
-the effective file after all tasks, or has approved runtime permissions.
+The earlier exploratory V-242447 kube-proxy file-mode candidate is superseded
+by the complete V2R6 source inventory and per-control assessment in
+[`kubernetes-stig-coverage.md`](kubernetes-stig-coverage.md). No verified
+Terraform or Ansible representation tying an automation task to the running
+kube-proxy configuration was established, so this candidate is not
+implemented. Its old STIGViewer citation and proposed mode predicate are not
+authoritative source or coverage claims.
 
 ## Incremental delivery
 
@@ -473,10 +616,8 @@ the effective file after all tasks, or has approved runtime permissions.
    fabricating resource mappings. Verify source controls and API semantics for
    each candidate.
 3. Validate image pin and custom discovery using a minimal isolated probe.
-   Decide whether A1's explicit path selection and unknown reporting are
-   feasible. If so, implement A1 with its positive, negative and edge fixtures;
-   otherwise record why it is deferred. Check bundled queries first and
-   explain any overlap, without suppressing results.
+   Check bundled queries first and explain any semantic mismatch without
+   suppressing or merging results.
 4. Add one narrowly scoped, verified Terraform predicate and one genuinely
    supported Ansible predicate at a time, independently mapped to controls.
    Require exact provider/module version evidence, defaults, expression
@@ -532,6 +673,3 @@ stricter fixture suite independently fails on mismatched expectations.
   approved values, and runtime evidence without implying static compliance?
 * How should unknowns and unsupported constructs be surfaced in KICS reports
   and coverage summaries while keeping them distinct from violations?
-* For A1, can the selected kube-proxy path be safely associated with the
-  running process, and what interpretation of `0644 or more restrictive`
-  and special bits is approved?

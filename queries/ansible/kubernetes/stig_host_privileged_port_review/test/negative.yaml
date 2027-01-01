@@ -1,0 +1,32 @@
+- name: Non-privileged host port
+  hosts: localhost
+  tasks:
+    - name: Pod with port above privileged range
+      kubernetes.core.k8s:
+        resource_definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: high-port
+            namespace: application
+          spec:
+            containers:
+              - name: app
+                image: example.invalid/app
+                ports:
+                  - containerPort: 8080
+                    hostPort: 1024
+    - name: Pod without a declared host port
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: no-host-port
+            namespace: application
+          spec:
+            containers:
+              - name: app
+                image: example.invalid/app
+                ports:
+                  - containerPort: 8080

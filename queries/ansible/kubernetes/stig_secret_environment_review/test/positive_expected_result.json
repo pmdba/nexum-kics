@@ -1,0 +1,7 @@
+[
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":18,"fileName":"positive.yaml"},
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":22,"fileName":"positive.yaml"},
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":18,"fileName":"unknown.yaml"},
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":32,"fileName":"unknown.yaml"},
+  {"queryName":"Kubernetes STIG V-242415 Secret Environment Review","severity":"INFO","line":23,"fileName":"unknown.yaml"}
+]

@@ -1,0 +1,13 @@
+{
+  "id": "92991306-9113-5d0f-97e4-dc729797f0e4",
+  "queryName": "Database DDL Privilege Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review explicit DDL-capable or broad privilege tokens in PostgreSQL 19 and MySQL grant declarations for V-206548. Token identification is only a declaration-level review and does not determine object scope, effective privileges, inherited role access, authorization, deployment, or all possible DDL paths. Unknown inputs remain unknown; known static values without a listed token are not reported.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "92991306",
+  "cloudProvider": "database",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "6a292453-2b9c-4810-8d70-242453000002",
+  "queryName": "Kubernetes Kubelet File Owner Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review Ansible file-metadata task declarations targeting the exact Kubernetes kubelet.conf or kubelet config.yaml paths named by STIG V-242453 and V-242457. Supports file/copy/template/assemble/get_url/lineinfile/blockinfile short and ansible.builtin names. This identifies declarations only; host applicability, effective ownership, task execution, and compliance are not established.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "6a292453",
+  "cloudProvider": "kubernetes",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,13 @@
+- name: Other PostgreSQL parameter
+  community.postgresql.postgresql_alter_system:
+    param: log_statement
+    value: all
+
+- name: Unknown parameter name
+  postgresql_alter_system:
+    param: "{{ parameter_name }}"
+    value: all
+
+- name: Unrelated task
+  ansible.builtin.debug:
+    msg: pgaudit.log

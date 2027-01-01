@@ -12,10 +12,42 @@ mappings, versions, tests and limitations are documented in
 The Network Device Management SRG source reconciliation and query coverage
 are documented in
 [NDM coverage](docs/network-device-management-coverage.md).
+The Red Hat Enterprise Linux 9 STIG V2R10 official-source reconciliation and
+per-control implementation assessment are documented in
+[RHEL 9 coverage](docs/rhel-9-stig-coverage.md), with the
+[complete source inventory](docs/rhel-9-stig-inventory.csv) and
+[control-to-representation ledger](docs/rhel-9-stig-mapping.csv).
+The official Kubernetes STIG V2R6 source inventory and per-control
+Terraform/Ansible coverage assessment are documented in
+[Kubernetes coverage](docs/kubernetes-stig-coverage.md), with the
+[complete inventory](docs/kubernetes-stig-inventory.csv) and
+[representation matrix](docs/kubernetes-stig-mapping.csv).
+The Database Security Requirements Guide V4R6 official-source reconciliation
+and per-control provider/module assessment are documented in
+[Database SRG coverage](docs/database-stig-coverage.md), with the
+[complete inventory](docs/database-stig-inventory.csv) and
+[control mapping](docs/database-stig-mapping.csv).
 
 Validate the Network Infrastructure Policy inventory with
 `python3 tests/test_network_policy_inventory.py`.
+Validate the RHEL 9 V2R10 source inventory and mapping ledger with
+`python3 tests/test_rhel9_inventory.py`; optionally pass
+`--official-archive <zip>` to verify all source text against the downloaded
+official archive. Run the RHEL 9 guarded service/Bluetooth fixtures with
+`python3 tests/test_rhel9_service_declaration_review.py` and the package
+declaration fixtures with
+`python3 tests/test_rhel9_package_declaration_review.py`.
 Pass `--official-archive <zip>` to reconcile it against a downloaded official archive.
+Validate the Kubernetes STIG V2R6 inventory and mapping with
+`python3 tests/test_kubernetes_stig_inventory.py`; optionally pass
+`--official-archive <zip>` to reconcile all 92 rules against the official XCCDF.
+Run its isolated Terraform and Ansible KICS fixtures with
+`python3 tests/test_kubernetes_stig.py`.
+Validate the Database SRG V4R6 inventory and mapping with
+`python3 tests/test_database_stig_inventory.py`; optionally pass
+`--official-archive <zip>` to reconcile all 142 controls against the official
+archive. Run the isolated Terraform and Ansible Database query fixtures with
+`python3 tests/test_database_stig.py`.
 Run complete Terraform and Ansible custom-query-tree scans with
 `python3 tests/test_custom_query_tree.py`; pass `--output-dir reports` to retain
 JSON reports for publication.

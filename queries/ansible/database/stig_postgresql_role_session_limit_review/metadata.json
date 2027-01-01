@@ -1,0 +1,13 @@
+{
+  "id": "1a1820aa-c5f6-5f38-b0ad-2da19e3e9600",
+  "queryName": "PostgreSQL Role Session Limit Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review only the declared conn_limit property of community.postgresql.postgresql_user tasks for V-206519. This module is PostgreSQL-specific; missing values remain unknown, and the query excludes explicit state=absent tasks. Task execution, effective role state, the organization-defined limit, and other DBMS engines are not assessed.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "1a1820aa",
+  "cloudProvider": "database",
+  "cwe": "799",
+  "riskScore": "0.0"
+}

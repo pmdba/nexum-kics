@@ -1,0 +1,13 @@
+{
+  "id": "6a292417-2b9c-4810-8d70-242417000002",
+  "queryName": "Kubernetes STIG V-242417 System Namespace Pod Review",
+  "severity": "INFO",
+  "category": "Access Control",
+  "descriptionText": "Review declared Pods in source-listed Kubernetes system namespaces under V-242417. This does not identify user functionality or determine compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "24241702",
+  "cloudProvider": "kubernetes",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

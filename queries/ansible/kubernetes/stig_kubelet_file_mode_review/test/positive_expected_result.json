@@ -1,0 +1,26 @@
+[
+  {
+    "queryName": "Kubernetes Kubelet File Mode Review",
+    "severity": "INFO",
+    "line": 2,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Kubernetes Kubelet File Mode Review",
+    "severity": "INFO",
+    "line": 7,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "Kubernetes Kubelet File Mode Review",
+    "severity": "INFO",
+    "line": 2,
+    "fileName": "unknown.yaml"
+  },
+  {
+    "queryName": "Kubernetes Kubelet File Mode Review",
+    "severity": "INFO",
+    "line": 7,
+    "fileName": "unknown.yaml"
+  }
+]

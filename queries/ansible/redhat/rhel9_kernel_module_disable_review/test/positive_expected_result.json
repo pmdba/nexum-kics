@@ -1,0 +1,44 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 2,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 10,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 19,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 29,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 37,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 46,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Kernel Module Disable Declaration Review",
+    "severity": "INFO",
+    "line": 54,
+    "fileName": "positive.yaml"
+  }
+]

@@ -1,0 +1,22 @@
+- name: PostgreSQL account with an explicit limit
+  community.postgresql.postgresql_user:
+    name: app_user
+    state: present
+    conn_limit: 20
+
+- name: PostgreSQL account with an unknown limit
+  postgresql_user:
+    name: legacy_user
+    state: present
+    conn_limit: "{{ user_conn_limit }}"
+
+- name: PostgreSQL account with an omitted limit
+  community.postgresql.postgresql_user:
+    name: defaulted_user
+    state: present
+
+- name: PostgreSQL account with a null limit
+  community.postgresql.postgresql_user:
+    name: account_with_null_limit
+    state: present
+    conn_limit: null

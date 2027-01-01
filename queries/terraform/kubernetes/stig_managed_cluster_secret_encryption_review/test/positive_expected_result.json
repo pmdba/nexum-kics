@@ -1,0 +1,50 @@
+[
+  {
+    "queryName": "Kubernetes Managed Cluster Secret Encryption Review",
+    "severity": "INFO",
+    "line": 8,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Kubernetes Managed Cluster Secret Encryption Review",
+    "severity": "INFO",
+    "line": 20,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Kubernetes Managed Cluster Secret Encryption Review",
+    "severity": "INFO",
+    "line": 39,
+    "fileName": "positive.tf"
+  },
+  {
+    "queryName": "Kubernetes Managed Cluster Secret Encryption Review",
+    "severity": "INFO",
+    "line": 1,
+    "fileName": "unknown.tf"
+  },
+  {
+    "queryName": "Kubernetes Managed Cluster Secret Encryption Review",
+    "severity": "INFO",
+    "line": 10,
+    "fileName": "unknown.tf"
+  },
+  {
+    "queryName": "Kubernetes Managed Cluster Secret Encryption Review",
+    "severity": "INFO",
+    "line": 32,
+    "fileName": "unknown.tf"
+  },
+  {
+    "queryName": "Kubernetes Managed Cluster Secret Encryption Review",
+    "severity": "INFO",
+    "line": 40,
+    "fileName": "unknown.tf"
+  },
+  {
+    "queryName": "Kubernetes Managed Cluster Secret Encryption Review",
+    "severity": "INFO",
+    "line": 52,
+    "fileName": "unknown.tf"
+  }
+]

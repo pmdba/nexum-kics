@@ -1,0 +1,20 @@
+- name: Review legacy PodSecurityPolicy
+  hosts: localhost
+  tasks:
+    - name: Declared legacy policy
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: policy/v1beta1
+          kind: PodSecurityPolicy
+          metadata:
+            name: legacy-policy
+          spec:
+            runAsUser:
+              rule: MustRunAsNonRoot
+            supplementalGroups:
+              rule: MustRunAs
+              ranges:
+                - min: 1
+                  max: 100
+            fsGroup:
+              rule: MustRunAs

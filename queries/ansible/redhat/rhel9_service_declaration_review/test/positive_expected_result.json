@@ -1,0 +1,80 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 103,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 15,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 23,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 33,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 42,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 51,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 60,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 71,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 79,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 113,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 122,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 131,
+    "fileName": "positive.yaml"
+  }
+]

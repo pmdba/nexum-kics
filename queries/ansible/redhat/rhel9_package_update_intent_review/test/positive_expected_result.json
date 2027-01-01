@@ -1,0 +1,26 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded Package Update Intent Review",
+    "severity": "INFO",
+    "line": 2,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Package Update Intent Review",
+    "severity": "INFO",
+    "line": 12,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Package Update Intent Review",
+    "severity": "INFO",
+    "line": 27,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Package Update Intent Review",
+    "severity": "INFO",
+    "line": 33,
+    "fileName": "positive.yaml"
+  }
+]

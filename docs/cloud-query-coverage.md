@@ -14,6 +14,9 @@ The Cloud SRG V1R2 control text was read from the
 The official Cyber Exchange archive is still inaccessible and has not been
 reconciled against the mirror. Treat all mappings as provisional until that
 verification is possible.
+On 2026-12-31 the recorded official archive URL returned HTTP 404 to a
+HEAD request. This does not establish that the guide has no other official
+download location; the Cyber Exchange catalog must still be reconciled.
 
 ## Mapping
 

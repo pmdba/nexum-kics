@@ -1,0 +1,86 @@
+[
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 6,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 14,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 22,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 30,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 38,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 46,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 54,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 62,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 70,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 78,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 86,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 94,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 102,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Account Policy Declaration Review",
+    "severity": "INFO",
+    "line": 110,
+    "fileName": "positive.yaml"
+  }
+]

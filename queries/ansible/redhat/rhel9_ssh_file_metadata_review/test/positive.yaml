@@ -1,0 +1,143 @@
+- name: RHEL 9 guarded SSH file metadata declarations
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: SSH config ownership declarations
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config
+        owner: root
+        group: root
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: SSH config directory ownership declarations
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config.d
+        owner: root
+        group: root
+        state: directory
+        recurse: true
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Private host key mode ssh_host_dsa_key
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_dsa_key
+        mode: '0600'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Private host key mode ssh_host_ecdsa_key
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_ecdsa_key
+        mode: '0600'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Private host key mode ssh_host_ed25519_key
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_ed25519_key
+        mode: '0600'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Private host key mode ssh_host_rsa_key
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_rsa_key
+        mode: '0600'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Public host key mode ssh_host_dsa_key.pub
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_dsa_key.pub
+        mode: '0644'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Public host key mode ssh_host_ecdsa_key.pub
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_ecdsa_key.pub
+        mode: '0644'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Public host key mode ssh_host_ed25519_key.pub
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_ed25519_key.pub
+        mode: '0644'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Public host key mode ssh_host_rsa_key.pub
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_rsa_key.pub
+        mode: '0644'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: SSH config ownership through copy
+      ansible.builtin.copy:
+        src: files/sshd_config
+        dest: /etc/ssh/sshd_config
+        owner: root
+        group: root
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: SSH config ownership through template
+      template:
+        src: templates/sshd_config.j2
+        dest: /etc/ssh/sshd_config
+        owner: root
+        group: root
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Private host key mode through lineinfile alias
+      ansible.builtin.lineinfile:
+        name: /etc/ssh/ssh_host_rsa_key
+        mode: '0600'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Public host key mode through blockinfile
+      blockinfile:
+        destfile: /etc/ssh/ssh_host_rsa_key.pub
+        mode: '0644'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: SSH config ownership through assemble
+      ansible.builtin.assemble:
+        src: files/sshd_config_fragments
+        dest: /etc/ssh/sshd_config
+        owner: root
+        group: root
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Private host key mode through get_url
+      ansible.builtin.get_url:
+        url: https://example.invalid/ssh_host_rsa_key
+        dest: /etc/ssh/ssh_host_rsa_key
+        mode: '0600'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+

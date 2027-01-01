@@ -1,0 +1,9 @@
+- name: Delete an RDS cluster
+  amazon.aws.rds_cluster:
+    state: absent
+    enable_cloudwatch_logs_exports:
+      - postgresql
+
+- name: Unrelated CloudWatch log group
+  amazon.aws.cloudwatchlogs_log_group:
+    log_group_name: unrelated-database-logs

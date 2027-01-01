@@ -1,0 +1,32 @@
+- name: AWS PostgreSQL RDS
+  amazon.aws.rds_instance:
+    state: present
+    engine: postgres
+    engine_version: "16.4"
+
+- name: Azure PostgreSQL Flexible Server
+  azure.azcollection.azure_rm_postgresqlflexibleserver:
+    state: present
+    version: 16
+
+- name: Google Cloud SQL MySQL
+  google.cloud.gcp_sql_instance:
+    state: present
+    database_version: MYSQL_8_4
+
+- name: OCI Autonomous Oracle
+  oracle.oci.oci_database_autonomous_database:
+    state: present
+    db_version: "19c"
+
+- name: AWS deletion task is unselected
+  amazon.aws.rds_instance:
+    state: absent
+    engine: postgres
+    engine_version: "16.4"
+
+- name: Aurora PostgreSQL cluster version
+  amazon.aws.rds_cluster:
+    state: present
+    engine: aurora-postgresql
+    engine_version: "16.4"

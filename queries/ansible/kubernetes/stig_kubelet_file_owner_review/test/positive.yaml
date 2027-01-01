@@ -1,0 +1,11 @@
+- name: kubelet.conf owner and group
+  ansible.builtin.file:
+    path: /etc/kubernetes/kubelet.conf
+    owner: root
+    group: root
+
+- name: kubelet config owner through destination alias
+  copy:
+    dest: /var/lib/kubelet/config.yaml
+    owner: "{{ kubelet_owner }}"
+    group: root

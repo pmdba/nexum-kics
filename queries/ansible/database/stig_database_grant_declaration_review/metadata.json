@@ -1,0 +1,13 @@
+{
+  "id": "b36d8e0b-d31b-591e-9b54-06266753a33e",
+  "queryName": "Database Grant Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared privileges, memberships, and PostgreSQL role attributes on community.postgresql.postgresql_privs/postgresql_membership/postgresql_user and ansible.mysql.mysql_user/mysql_role tasks for V-206521 and V-206548. PostgreSQL role_attr_flags are surfaced when non-empty or unknown; the module documents an empty-string default, which is not reported. V-206548 receives only a general declaration review: the query does not classify DDL-capable privileges or authorized roles. PostgreSQL priv/privs and MySQL priv/members values are surfaced as declared; missing, null, dynamic and expression values remain unknown where assessed. Tasks explicitly setting state=absent are excluded. The query does not determine policy approval, task execution, effective or inherited privileges, deployed state, default-role activation, or coverage of other database products.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "b36d8e0b",
+  "cloudProvider": "database",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

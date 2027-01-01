@@ -1,0 +1,13 @@
+{
+  "id": "b06c9758-8d28-415b-836e-b10e897f101d",
+  "queryName": "RHEL 9 Guarded CLI Login Banner Content Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review explicit RHEL 9 task-guarded declarations targeting /etc/issue across supported Ansible content modules for V-257779. Literal source-check phrase matches are review signals only; this query does not establish exact text, file contents, approval, task execution, host identity or compliance. Templates, assembled files and downloads remain unknown.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "f227ac05",
+  "cloudProvider": "redhat",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

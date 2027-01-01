@@ -1,0 +1,13 @@
+{
+  "id": "6a292415-2b9c-4810-8d70-242415000001",
+  "queryName": "Kubernetes STIG V-242415 Secret Environment Review",
+  "severity": "INFO",
+  "category": "Access Control",
+  "descriptionText": "Review explicit Kubernetes Secret references in Terraform Pod and workload environment declarations under V-242415. External content, runtime values, approval, and compliance are not evaluated.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip",
+  "platform": "Terraform",
+  "descriptionID": "24241501",
+  "cloudProvider": "kubernetes",
+  "cwe": "522",
+  "riskScore": "0.0"
+}

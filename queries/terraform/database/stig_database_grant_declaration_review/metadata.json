@@ -1,0 +1,13 @@
+{
+  "id": "b07cd136-6b36-555c-881b-92f9626c5bbe",
+  "queryName": "Database Grant Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared privileges, memberships, and PostgreSQL role attributes on cyrilgdn/postgresql postgresql_grant/postgresql_grant_role/postgresql_role and petoju/mysql mysql_grant resources for V-206521 and V-206548. The PostgreSQL role superuser, create_database, and create_role fields are surfaced when true or unknown; documented false defaults for omitted fields are not reported. V-206548 receives only a general declaration review: the query does not classify DDL-capable privileges or authorized roles. Explicit empty lists are surfaced as empty declarations; missing, null, dynamic and expression values remain unknown where assessed. The query does not determine policy approval, effective or inherited privileges, deployed state, or coverage of other database products.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Terraform",
+  "descriptionID": "b07cd136",
+  "cloudProvider": "database",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

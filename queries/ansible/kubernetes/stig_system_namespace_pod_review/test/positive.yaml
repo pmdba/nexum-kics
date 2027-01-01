@@ -1,0 +1,11 @@
+- name: Review system namespace Pods
+  hosts: localhost
+  tasks:
+    - name: Pod in kube-system
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: system-pod
+            namespace: kube-system

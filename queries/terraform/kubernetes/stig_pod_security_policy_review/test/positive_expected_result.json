@@ -1,0 +1,4 @@
+[
+  {"queryName":"Kubernetes STIG V-242437 Legacy Pod Security Policy Review","severity":"INFO","line":6,"fileName":"positive.tf"},
+  {"queryName":"Kubernetes STIG V-242437 Legacy Pod Security Policy Review","severity":"INFO","line":6,"fileName":"unknown.tf"}
+]

@@ -1,0 +1,13 @@
+{
+  "id": "6a292383-2b9c-4810-8d70-242383000002",
+  "queryName": "Kubernetes STIG V-242383 Declared Namespace Review",
+  "severity": "INFO",
+  "category": "Access Control",
+  "descriptionText": "Review declared Kubernetes resource namespaces against V-242383. This informational signal does not establish user ownership, live cluster contents, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "24238302",
+  "cloudProvider": "kubernetes",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,22 @@
+- name: Role with unresolved rule data
+  hosts: localhost
+  tasks:
+    - name: Unknown Role rules
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: rbac.authorization.k8s.io/v1
+          kind: Role
+          metadata:
+            name: unknown-reader
+          rules: "{{ unresolved_rules }}"
+    - name: Unknown verb set
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: rbac.authorization.k8s.io/v1
+          kind: Role
+          metadata:
+            name: unknown-verbs
+          rules:
+            - apiGroups: [""]
+              resources: [secrets]
+              verbs: null

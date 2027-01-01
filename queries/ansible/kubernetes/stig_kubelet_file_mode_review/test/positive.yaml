@@ -1,0 +1,9 @@
+- name: kubelet.conf mode
+  ansible.builtin.file:
+    name: /etc/kubernetes/kubelet.conf
+    mode: '0644'
+
+- name: kubelet config mode through template destination
+  template:
+    dest: /var/lib/kubelet/config.yaml
+    mode: "{{ kubelet_config_mode }}"

@@ -1,0 +1,4 @@
+[
+  {"queryName":"Kubernetes STIG V-242437 Legacy Pod Security Policy Review","severity":"INFO","line":11,"fileName":"positive.yaml"},
+  {"queryName":"Kubernetes STIG V-242437 Legacy Pod Security Policy Review","severity":"INFO","line":11,"fileName":"unknown.yaml"}
+]

@@ -1,0 +1,4 @@
+[
+  {"queryName":"Kubernetes STIG V-242417 System Namespace Pod Review","severity":"INFO","line":5,"fileName":"positive.tf"},
+  {"queryName":"Kubernetes STIG V-242417 System Namespace Pod Review","severity":"INFO","line":12,"fileName":"positive.tf"}
+]

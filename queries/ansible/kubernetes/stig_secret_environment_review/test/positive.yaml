@@ -1,0 +1,23 @@
+- name: Review Secret environment references
+  hosts: localhost
+  tasks:
+    - name: Secret-backed environment variables
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: app-pod
+          spec:
+            containers:
+              - name: app
+                image: example.invalid/app
+                env:
+                  - name: PASSWORD
+                    valueFrom:
+                      secretKeyRef:
+                        name: app-secret
+                        key: password
+                envFrom:
+                  - secretRef:
+                      name: shared-secret

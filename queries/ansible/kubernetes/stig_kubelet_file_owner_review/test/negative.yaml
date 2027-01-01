@@ -1,0 +1,11 @@
+- name: unrelated file
+  ansible.builtin.file:
+    path: /etc/other-service/settings.yaml
+    owner: root
+    group: root
+
+- name: unresolved destination is not selected
+  ansible.builtin.file:
+    path: "{{ kubelet_config_path }}"
+    owner: root
+    group: root

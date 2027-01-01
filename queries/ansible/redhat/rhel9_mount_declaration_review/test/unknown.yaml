@@ -1,0 +1,111 @@
+- name: Unknown declarations and selection boundaries
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: Omitted options
+      ansible.posix.mount:
+        path: /boot
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Null and templated options
+      ansible.posix.mount:
+        path: /tmp
+        opts: null
+        state: "{{ desired_state }}"
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Conflicting options with a loop
+      ansible.posix.mount:
+        path: /var/log
+        opts: "nodev,dev,nosuid,suid,noexec,exec,password=not-a-secret"
+        state: remounted
+      loop:
+        - one
+        - two
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Templated options with alternate fstab
+      ansible.posix.mount:
+        name: /var/tmp
+        opts: "{{ mount_options }}"
+        state: present
+        fstab: /alternate/fstab
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Explicit unmount
+      ansible.posix.mount:
+        path: /home
+        opts: nosuid
+        state: unmounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Remove fstab entry
+      ansible.posix.mount:
+        path: /boot/efi
+        state: absent_from_fstab
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Unknown NFS path and state
+      ansible.posix.mount:
+        path: "{{ target }}"
+        fstype: nfs
+        opts: noexec
+        state: null
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Missing path and unknown filesystem type
+      ansible.posix.mount:
+        fstype: "{{ filesystem_type }}"
+        opts: nodev
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Unrelated mount
+      ansible.posix.mount:
+        path: /unrelated
+        fstype: xfs
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Unverified short module name
+      mount:
+        path: /tmp
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Non-RHEL target
+      ansible.posix.mount:
+        path: /tmp
+        state: mounted
+      when: "ansible_distribution == 'Rocky' and ansible_distribution_major_version == '9'"
+
+    - name: Explicit mount removal
+      ansible.posix.mount:
+        path: /dev/shm
+        opts: nodev,nosuid,noexec
+        state: absent
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Missing state and non-string options
+      ansible.posix.mount:
+        path: /var
+        opts: false
+        fstab: null
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Explicit opposite option
+      ansible.posix.mount:
+        path: /boot
+        opts: dev,suid
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Conflicting path aliases are unselected
+      ansible.posix.mount:
+        path: /tmp
+        name: /var
+        state: present
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"

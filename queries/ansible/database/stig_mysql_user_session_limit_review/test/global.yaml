@@ -1,0 +1,41 @@
+- name: Set global connection limit
+  ansible.mysql.mysql_variables:
+    variable: max_user_connections
+    value: 8
+
+- name: Persist zero fallback
+  mysql_variables:
+    variable: max_user_connections
+    value: "0"
+    mode: persist
+
+- name: Read current global limit
+  ansible.mysql.mysql_variables:
+    variable: max_user_connections
+
+- name: Templated global value and mode
+  ansible.mysql.mysql_variables:
+    variable: max_user_connections
+    value: "{{ configured_limit }}"
+    mode: "{{ configured_mode }}"
+
+- name: Null global value
+  ansible.mysql.mysql_variables:
+    variable: max_user_connections
+    value: null
+
+- name: Persist-only global limit
+  mysql_variables:
+    variable: max_user_connections
+    value: 12
+    mode: persist_only
+
+- name: Other variable is not selected
+  mysql_variables:
+    variable: max_connections
+    value: 10
+
+- name: Unknown variable name is not selected
+  mysql_variables:
+    variable: "{{ variable_name }}"
+    value: 3

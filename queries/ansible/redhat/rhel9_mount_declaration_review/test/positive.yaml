@@ -1,0 +1,75 @@
+- name: Guarded mount declarations
+  hosts: candidates
+  gather_facts: false
+  tasks:
+    - name: Home mount
+      ansible.posix.mount:
+        path: /home
+        opts: rw,nodev,nosuid,noexec
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Boot mount
+      ansible.posix.mount:
+        path: /boot
+        opts: rw,nodev,nosuid
+        state: present
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: EFI mount
+      ansible.posix.mount:
+        name: /boot/efi
+        fstype: vfat
+        opts: nosuid
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Shared memory mount
+      ansible.posix.mount:
+        path: /dev/shm
+        opts: nodev,nosuid,noexec
+        state: ephemeral
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Temporary mount
+      ansible.posix.mount:
+        path: /tmp
+        opts: rw,nodev,noexec,nosuid
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Variable data mount
+      ansible.posix.mount:
+        path: /var
+        opts: nodev
+        state: present
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Log mount
+      ansible.posix.mount:
+        path: /var/log
+        opts: nodev,noexec,nosuid
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Audit log mount
+      ansible.posix.mount:
+        path: /var/log/audit
+        opts: nodev,noexec,nosuid
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Variable temporary mount
+      ansible.posix.mount:
+        path: /var/tmp
+        opts: nodev,noexec,nosuid
+        state: mounted
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: NFS mount
+      ansible.posix.mount:
+        path: /srv/shared
+        fstype: nfs4
+        opts: nodev,noexec,nosuid,password=not-a-secret
+        state: present
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"

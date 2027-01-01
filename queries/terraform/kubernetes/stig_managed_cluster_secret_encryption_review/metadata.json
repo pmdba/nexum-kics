@@ -1,0 +1,13 @@
+{
+  "id": "6a274882-2b9c-4810-8d70-274882000001",
+  "queryName": "Kubernetes Managed Cluster Secret Encryption Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review only declared secret-at-rest encryption settings on aws_eks_cluster (AWS encryption_config.resources), google_container_cluster (GKE database_encryption.state), and azurerm_kubernetes_cluster (AKS key_management_service.key_vault_key_id) against V-274882. These provider surfaces do not establish Kubernetes API-server encryption-provider ordering, cluster applicability, effective encryption, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip",
+  "platform": "Terraform",
+  "descriptionID": "6a274882",
+  "cloudProvider": "cloud",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "5c52e979-7c0d-4511-a8a1-93f84f888f4f",
+  "queryName": "MySQL Password Policy Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review ansible.mysql.mysql_variables global lifetime/history and mysql_user account expiration declarations for V-206555. This does not establish the engine version, authentication applicability, effective policy, password complexity, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "5c52e979",
+  "cloudProvider": "database",
+  "cwe": "521",
+  "riskScore": "0.0"
+}

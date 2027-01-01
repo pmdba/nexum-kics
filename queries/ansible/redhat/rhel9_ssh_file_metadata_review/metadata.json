@@ -1,0 +1,13 @@
+{
+  "id": "81e78b8d-ef0d-4ae7-bea5-4b9089dbc7cf",
+  "queryName": "RHEL 9 Guarded SSH File Metadata Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review ansible.builtin.file, copy, template, assemble, get_url, lineinfile and blockinfile owner, group, and mode declarations under explicit task-level Red Hat distribution and major-version 9 conditions for RHEL 9 STIG V-257997, V-257998, V-258000 and V-258001. Only exact source-listed SSH configuration paths and key file paths are selected. Findings identify task declarations, not resulting file metadata, complete wildcard coverage, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "14cc5e60",
+  "cloudProvider": "redhat",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

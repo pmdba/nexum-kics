@@ -1,0 +1,13 @@
+- name: Incomplete legacy policy
+  hosts: localhost
+  tasks:
+    - name: Unknown policy fields
+      k8s:
+        resource_definition:
+          apiVersion: policy/v1beta1
+          kind: PodSecurityPolicy
+          metadata:
+            name: incomplete-policy
+          spec:
+            runAsUser: "{{ policy_run_as_user }}"
+            supplementalGroups: null

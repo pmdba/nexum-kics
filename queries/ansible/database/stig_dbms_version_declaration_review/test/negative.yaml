@@ -1,0 +1,3 @@
+- name: An unrelated task is unselected
+  ansible.builtin.debug:
+    msg: "not a database"

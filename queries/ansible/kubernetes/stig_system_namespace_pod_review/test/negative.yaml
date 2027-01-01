@@ -1,0 +1,11 @@
+- name: Pod in unrelated namespace
+  hosts: localhost
+  tasks:
+    - name: Application Pod
+      kubernetes.core.k8s:
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: app-pod
+            namespace: application

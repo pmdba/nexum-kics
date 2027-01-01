@@ -1,0 +1,13 @@
+{
+  "id": "cdf9ec7f-50a9-478d-b7a3-3ead3d8ffce0",
+  "queryName": "MySQL User Session Limit Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review ansible.mysql.mysql_user resource_limits.MAX_USER_CONNECTIONS and mysql_variables max_user_connections declarations for V-206519. These are task-level observations only; execution, effective account limits, global fallback, engine version, and organization-defined thresholds require external evidence.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "cdf9ec7f",
+  "cloudProvider": "database",
+  "cwe": "799",
+  "riskScore": "0.0"
+}

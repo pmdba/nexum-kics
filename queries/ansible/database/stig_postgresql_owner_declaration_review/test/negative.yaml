@@ -1,0 +1,3 @@
+- name: Unrelated PostgreSQL database query
+  community.postgresql.postgresql_query:
+    query: SELECT 1

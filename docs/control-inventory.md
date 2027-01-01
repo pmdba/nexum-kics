@@ -3,17 +3,18 @@
 Assessment date: 2026-12-30.
 
 The machine-readable inventory is [`control-inventory.csv`](control-inventory.csv).
-It contains 854 enumerated controls from all six XCCDF documents: 680 classified
-as partially checkable and 174 as manual/runtime. The CSV does not contain
+It contains 854 enumerated controls from all six XCCDF documents: 649 classified
+as partially checkable and 205 as manual/runtime. The CSV does not contain
 statically checkable entries: no Terraform resource/provider or Ansible
 module/property was verified from the source text for a complete static
 finding.
 
-**Source status:** The Network Infrastructure Policy and Network Device
-Management archives have been retrieved and reconciled as described below.
-The other guides' official archives have not been reconciled here; their rows
-were enumerated from public XCCDF copies. Source verification does not
-establish complete implementation coverage for any guide.
+**Source status:** Official archives were retrieved and reconciled for Network
+Infrastructure Policy, Network Device Management, RHEL 9, Kubernetes and
+Database. Cloud remains provisional against the pinned mirror. Source
+verification does not establish complete implementation coverage for any guide.
+Classifications do not establish that manual/runtime controls have no
+statically observable portion; representation assessment is incomplete.
 
 For the Network Device Management Security Requirements Guide V5R5, the
 official archive URL was retrieved on 2026-12-30.
@@ -60,16 +61,65 @@ reconciled, and pinned mirror provenance where mirrors were needed:
 
 | Guide | Version/release | Enumerated controls | Official source target | XCCDF used for enumeration |
 |---|---|---:|---|---|
-| Cloud Computing Mission Owner Network Security Requirements Guide | V1R2, Benchmark date 2024-12-20 | 9 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml) |
+| Cloud Computing Mission Owner Network Security Requirements Guide | V1R2, Benchmark date 2025-01-30 | 9 | [Official archive target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2.zip) | [Pinned XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/48113e8742138b4e6f0ac6d0c2e4919a535a97ad/cyber.trackr.live/resources/data/stig/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml), provisional |
 | Network Infrastructure Policy STIG | V10R7, Benchmark date 2024-10-24 | 67 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Network_Infrastructure_Policy_V10R7_STIG.zip) | [Pinned XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/2cc594781a66d762afd599fc031adc770feadad0/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml), byte-identical to official |
 | Network Device Management Security Requirements Guide | V5R5, Benchmark date 2026-07-01 | 99 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip) | XCCDF embedded in the official archive; SHA-256 recorded in [`source-manifest.json`](source-manifest.json) |
-| Red Hat Enterprise Linux 9 STIG | V2R10, Benchmark date 2026-09-30 | 445 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) | [XCCDF mirror](https://github.com/zcook44/checkmate/blob/main/benchmarks/U_RHEL_9_STIG_V2R10_Manual-xccdf.xml) |
-| Kubernetes STIG | V2R6, Benchmark date 2026-04-01 | 92 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Kubernetes_STIG_V2R6_Manual-xccdf.xml) |
-| Database Security Requirements Guide | V4R6, Benchmark date 2026-09-30 | 142 | [Official archive URL](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip) | [XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Database_SRG_V4R6_Manual-xccdf.xml) |
+| Red Hat Enterprise Linux 9 STIG | V2R10, Benchmark date 2026-09-30 | 445 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) | Embedded XCCDF; hashes in [`source-manifest.json`](source-manifest.json) |
+| Kubernetes STIG | V2R6, Release 6, Benchmark date 2026-04-01 | 92 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | Embedded XCCDF; archive and XCCDF SHA-256 recorded in [`source-manifest.json`](source-manifest.json) |
+| Database Security Requirements Guide | V4R6, Benchmark date 2026-09-30 | 142 | [Verified official archive](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip) | Embedded XCCDF; hashes in [`source-manifest.json`](source-manifest.json) |
 
 The release date in the CSV is the XCCDF status date or benchmark plain-text
 release field. Official archive reconciliation is recorded per guide in the
 source manifest and guide coverage documents.
+
+## Continuation status
+
+At this checkpoint, 204 distinct controls have partial INFO mappings, none has
+full static coverage, and 650 have no query mapping. The 650 comprise 445
+currently classified partially checkable and 205 classified manual/runtime;
+the latter classification does not exclude undiscovered static portions.
+Counts by guide are Cloud 9 mapped / 0 unmapped, Network Infrastructure
+Policy 5 / 62, Network Device Management 10 / 89, RHEL 9 154 / 291,
+Kubernetes 11 / 81, and Database 15 / 127. All mapped controls have
+additional unobservable or unassessed portions.
+
+The guarded mount candidate documented in
+[`rhel-9-stig-coverage.md`](rhel-9-stig-coverage.md) now has 29 partial INFO
+mappings; its remaining representations are not exhausted. Continue through
+the unmapped controls in each guide's mapping register, including those
+currently classified manual/runtime. For RHEL and Kubernetes select rows
+with empty Terraform and Ansible query IDs; for Database select empty
+`query_ids`; for Network Infrastructure Policy use both mapping-status
+columns. Network Device Management has seven assessed-but-unmapped controls
+and 81 controls without a control-specific provider/module assessment, plus
+one manual/runtime control. V-202051's account-declaration candidate and
+specific parser/fixture next steps are recorded in
+[`network-device-management-coverage.md`](network-device-management-coverage.md).
+The Cloud guide still needs official archive
+reconciliation; its recorded archive URL returned HTTP 404 on 2026-12-31.
+Do not treat these queues as proof that all representations have been found.
+
+Latest validation: `python tests\test_rhel9_mount_declaration_review.py`
+passed 57 exact isolated findings and checked query/description IDs against
+repository and bundled metadata; `python tests\test_rhel9_inventory.py`
+and `python tests\test_kubernetes_stig_inventory.py` passed. The full
+`python tests\test_custom_query_tree.py` run reported Terraform 366 files /
+59 queries / 798 findings and Ansible 246 files / 60 queries / 1117 findings,
+with zero parse or query-execution failures. Pylance syntax-check requests
+timed out; the modified Python tests themselves executed successfully.
+`python tests\test_network_policy_inventory.py` also verifies that all
+aggregate inventory records have the correct CSV field count, and
+`python tests\test_ndm_user_authorization.py` passed its existing isolated
+Terraform and Ansible fixtures.
+Re-run these commands after the next batch; findings are informational.
+
+The Kubernetes V2R6 archive was retrieved and reconciled on 2026-12-31.
+All 92 controls, versions, severities and titles are transcribed from the
+official embedded XCCDF; the dedicated
+[Kubernetes source inventory](kubernetes-stig-inventory.csv) includes full
+descriptions, check/fix text and XCCDF rule locations. See the
+[Kubernetes coverage assessment](kubernetes-stig-coverage.md) and
+[Terraform/Ansible representation matrix](kubernetes-stig-mapping.csv).
 
 ## CSV fields
 
@@ -116,7 +166,7 @@ official zip before implementation.
 | V-251338 | An Intrusion Detection and Prevention System (IDPS) must be deployed to monitor all unencrypted traffic entering and leaving the enclave. | [Pinned XCCDF mirror](https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/2cc594781a66d762afd599fc031adc770feadad0/cyber.trackr.live/resources/data/stig/U_Network_Infrastructure_Policy_STIG_V10R7_Manual-xccdf.xml) | Partially checkable |
 | V-202074 | The network device must terminate all network connections associated with a device management session at the end of the session, or the session must be terminated after five minutes of inactivity except to fulfill documented and validated mission requirements. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_NDM_V5R5_SRG.zip) | Partially checkable; a vendor-specific timeout declaration may be observable, while mission exceptions and effective session termination remain manual/runtime. |
 | V-258039 | RHEL 9 Bluetooth must be disabled. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip) | Partially checkable |
-| V-242421 | Kubernetes Controller Manager must have the SSL Certificate Authority set. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | Partially checkable |
+| V-242421 | Kubernetes Controller Manager must have the SSL Certificate Authority set. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | Manual/runtime in the current mapping; static representations remain to be assessed. |
 | V-242447 | The Kubernetes Kube Proxy kubeconfig must have file permissions set to 644 or more restrictive. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip) | Partially checkable |
 | V-206521 | The DBMS must enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies. | [Official target](https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip) | Manual/runtime |
 

@@ -1,0 +1,37 @@
+- name: Azure SQL database module has no TDE input in the verified collection schema
+  azure.azcollection.azure_rm_sqldatabase:
+    resource_group: example
+    server_name: sql-server
+    name: app
+    state: present
+
+- name: Cloud SQL with an explicit CMEK
+  google.cloud.gcp_sql_instance:
+    name: encrypted-db
+    database_version: POSTGRES_16
+    disk_encryption_configuration:
+      kms_key_name: projects/example/locations/us/keyRings/db/cryptoKeys/data
+
+- name: Cloud SQL with no declared CMEK
+  gcp_sql_instance:
+    name: managed-key-db
+    database_version: MYSQL_8_0
+
+- name: Cloud SQL CMEK is templated
+  gcp_sql_instance:
+    name: template-key-db
+    disk_encryption_configuration:
+      kms_key_name: "{{ cloud_sql_key }}"
+
+- name: Cloud SQL CMEK is explicitly null
+  google.cloud.gcp_sql_instance:
+    name: null-key-db
+    disk_encryption_configuration:
+      kms_key_name: null
+
+- name: Removed Cloud SQL instance is not a desired encryption declaration
+  google.cloud.gcp_sql_instance:
+    name: removed-db
+    state: absent
+    disk_encryption_configuration:
+      kms_key_name: projects/example/locations/us/keyRings/db/cryptoKeys/data

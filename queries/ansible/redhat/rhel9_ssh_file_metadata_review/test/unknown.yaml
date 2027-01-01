@@ -1,0 +1,74 @@
+- name: RHEL 9 guarded SSH metadata unknown and unselected cases
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: Null group remains unknown
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config.d
+        owner: root
+        group: null
+        state: directory
+        recurse: true
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Missing owner remains undeclared
+      file:
+        path: /etc/ssh/sshd_config
+        group: root
+      when: "ansible_distribution == 'RedHat' and ansible_distribution_major_version == '9'"
+
+    - name: Null private mode remains unknown
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_rsa_key
+        mode: null
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Templated public mode remains unknown
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_rsa_key.pub
+        mode: '{{ ssh_public_mode }}'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Loop is not expanded
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_rsa_key
+        mode: '0640'
+      loop: '{{ private_keys }}'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Wildcard is not expanded
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_*_key
+        mode: '0600'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Dynamic path is not selected
+      ansible.builtin.file:
+        path: '{{ ssh_key_path }}'
+        mode: '0600'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Unrelated file is not selected
+      ansible.builtin.file:
+        path: /etc/ssh/authorized_keys
+        mode: '0600'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Missing guard is not selected
+      ansible.builtin.file:
+        path: /etc/ssh/ssh_host_rsa_key
+        mode: '0600'

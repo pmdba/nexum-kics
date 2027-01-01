@@ -1,0 +1,115 @@
+- name: RHEL 9 guarded account policy declarations
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: V-258041 PASS_MAX_DAYS
+      ansible.builtin.lineinfile:
+        name: /etc/login.defs
+        line: 'PASS_MAX_DAYS 180'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258054 deny
+      lineinfile:
+        dest: /etc/security/faillock.conf
+        value: 'deny=3'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258055 even_deny_root
+      ansible.builtin.copy:
+        dest: /etc/security/faillock.conf
+        content: "even_deny_root"
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258056 fail_interval
+      ansible.builtin.blockinfile:
+        destfile: /etc/security/faillock.conf
+        block: 'fail_interval 900'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258057 unlock_time
+      ansible.builtin.lineinfile:
+        path: /etc/security/faillock.conf
+        line: 'unlock_time 0'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258060 dir
+      lineinfile:
+        dest: /etc/security/faillock.conf
+        value: 'dir=/var/log/faillock'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258070 audit
+      ansible.builtin.copy:
+        dest: /etc/security/faillock.conf
+        content: "audit"
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258102 lcredit
+      ansible.builtin.blockinfile:
+        path: /etc/security/pwquality.conf
+        block: 'lcredit -1'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258103 dcredit
+      ansible.builtin.lineinfile:
+        path: /etc/security/pwquality.conf.d/50-rhel9.conf
+        line: 'dcredit -1'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258104 PASS_MIN_DAYS
+      lineinfile:
+        dest: /etc/login.defs
+        value: 'PASS_MIN_DAYS=1'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258107 minlen
+      ansible.builtin.copy:
+        dest: /etc/security/pwquality.conf.d/50-rhel9.conf
+        content: "minlen 15"
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258109 ocredit
+      ansible.builtin.blockinfile:
+        path: /etc/security/pwquality.conf
+        block: 'ocredit -1'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258111 ucredit
+      ansible.builtin.lineinfile:
+        path: /etc/security/pwquality.conf.d/50-rhel9.conf
+        line: 'ucredit -1'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: V-258112 difok
+      lineinfile:
+        dest: /etc/security/pwquality.conf
+        value: 'difok=8'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'

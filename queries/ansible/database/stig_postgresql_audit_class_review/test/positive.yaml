@@ -1,0 +1,33 @@
+- name: Declare audit classes
+  community.postgresql.postgresql_alter_system:
+    param: pgaudit.log
+    value: "read, write"
+
+- name: Disable session classes explicitly
+  postgresql_alter_system:
+    param: '"pgaudit.log"'
+    value: none
+
+- name: Reset audit classes
+  postgresql_alter_system:
+    param: pgaudit.log
+    value: _RESET
+
+- name: Unknown audit classes
+  community.postgresql.postgresql_alter_system:
+    param: pgaudit.log
+    value: "{{ audit_classes }}"
+
+- name: Missing audit classes
+  postgresql_alter_system:
+    param: pgaudit.log
+
+- name: Null audit classes
+  community.postgresql.postgresql_alter_system:
+    param: pgaudit.log
+    value: null
+
+- name: Declare classes excluding role
+  postgresql_alter_system:
+    param: pgaudit.log
+    value: "all, -role"

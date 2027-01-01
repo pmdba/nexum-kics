@@ -1,0 +1,13 @@
+{
+  "id": "6a274884-2b9c-4810-8d70-274884000002",
+  "queryName": "Kubernetes STIG V-274884 Secret Read RBAC Review",
+  "severity": "INFO",
+  "category": "Access Control",
+  "descriptionText": "Review declared Role and ClusterRole Secret read rules under V-274884. Bindings, effective authorization, need-to-know evidence, and approval are not evaluated.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "27488402",
+  "cloudProvider": "kubernetes",
+  "cwe": "862",
+  "riskScore": "0.0"
+}

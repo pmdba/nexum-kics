@@ -1,0 +1,12 @@
+- name: Absent system Pod is not a deployed declaration
+  hosts: localhost
+  tasks:
+    - name: Delete a system Pod
+      kubernetes.core.k8s:
+        state: absent
+        definition:
+          apiVersion: v1
+          kind: Pod
+          metadata:
+            name: system-pod
+            namespace: kube-system

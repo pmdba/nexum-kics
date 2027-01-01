@@ -1,0 +1,79 @@
+- name: Review ATM install override declaration
+  ansible.builtin.lineinfile:
+    name: /etc/modprobe.d/atm.conf
+    line: install atm /bin/false
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Review an ATM removal-state declaration
+  ansible.builtin.lineinfile:
+    path: /etc/modprobe.d/atm.conf
+    line: blacklist atm
+    state: absent
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Review CAN directives in a shared config file
+  ansible.builtin.copy:
+    dest: /etc/modprobe.d/custom.conf
+    content: |
+      blacklist can
+      install can /bin/false
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Review FireWire blacklist declaration
+  ansible.builtin.blockinfile:
+    destfile: /etc/modprobe.conf
+    block: blacklist firewire-core
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Review SCTP replacement fragment
+  replace:
+    path: /etc/modprobe.d/custom.conf
+    regexp: '^# disable SCTP$'
+    replace: blacklist sctp
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Review the community blacklist module
+  community.general.kernel_blacklist:
+    name: tipc
+    state: present
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Review community modprobe persistent removal intent
+  community.general.modprobe:
+    name: sctp
+    state: absent
+    persistent: absent
+  loop:
+    - one
+    - two
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Do not select another module's unrelated config
+  ansible.builtin.lineinfile:
+    path: /etc/modprobe.d/other.conf
+    line: blacklist unrelated_module
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '9'
+
+- name: Do not select a wrong-guarded module rule
+  ansible.builtin.lineinfile:
+    path: /etc/modprobe.d/atm.conf
+    line: blacklist atm
+  when:
+    - ansible_distribution == 'RedHat'
+    - ansible_distribution_major_version == '8'

@@ -1,0 +1,83 @@
+- name: RHEL 9 guarded systemd manager directive unknown and unselected cases
+  hosts: review-targets
+  gather_facts: false
+  tasks:
+    - name: Null line remains unknown
+      ansible.builtin.lineinfile:
+        path: /etc/systemd/system.conf
+        line: null
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: External copy source remains unknown
+      ansible.builtin.copy:
+        dest: /etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction.conf
+        src: files/system.conf
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Templated ini value remains unknown
+      community.general.ini_file:
+        path: /etc/systemd/system.conf
+        section: Manager
+        option: CtrlAltDelBurstAction
+        value: '{{ burst_action }}'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Values array is reported as unknown
+      community.general.ini_file:
+        path: /etc/systemd/system.conf
+        section: Manager
+        option: CtrlAltDelBurstAction
+        values:
+          - none
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Dynamic path is not selected
+      ansible.builtin.lineinfile:
+        path: '{{ systemd_manager_conf }}'
+        line: CtrlAltDelBurstAction=none
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Unrelated file is not selected
+      ansible.builtin.lineinfile:
+        path: /etc/systemd/system.conf.d/other.conf
+        line: CtrlAltDelBurstAction=none
+      when:
+        - ansible_distribution == 'Rocky'
+        - ansible_distribution_major_version == '9'
+
+    - name: Unit drop-in is not manager configuration
+      ansible.builtin.lineinfile:
+        path: /etc/systemd/system/ctrl-alt-del.target.d/override.conf
+        line: CtrlAltDelBurstAction=none
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Unrelated ini option is not selected
+      community.general.ini_file:
+        path: /etc/systemd/system.conf
+        section: Manager
+        option: DefaultTimeoutStartSec
+        value: 30s
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'
+
+    - name: Dynamic replacement remains unknown
+      ansible.builtin.replace:
+        path: /etc/systemd/system.conf
+        regexp: '^CtrlAltDelBurstAction=.*$'
+        replace: '{{ burst_action }}'
+      when:
+        - ansible_distribution == 'RedHat'
+        - ansible_distribution_major_version == '9'

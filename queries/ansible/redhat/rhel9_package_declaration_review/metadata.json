@@ -1,0 +1,13 @@
+{
+  "id": "5f14a886-e937-4b73-af49-ce7d05b6dd5b",
+  "queryName": "RHEL 9 Guarded Package Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review literal package declarations under explicit task-level Red Hat distribution and major-version 9 conditions for RHEL 9 STIG V-257825 through V-257834 where applicable, V-257838 through V-257842, V-257935, V-257943, V-257954, V-257980, V-258035, V-258081 through V-258083, V-258124, V-258126, V-258134, V-258140, V-258141, V-258151, V-258175, V-258234 and V-272488. This INFO signal does not establish host identity, installed package state, organizational applicability, accepted exceptions or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "f6caadf4",
+  "cloudProvider": "redhat",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cb27a23b-c1d9-4288-9952-e8849fd91936",
+  "queryName": "Cloud SQL PostgreSQL Audit Flag Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review explicitly identified Cloud SQL PostgreSQL pgAudit flags for V-206523, V-206527, V-206616, and V-206624. The declarations do not establish extension creation, audit activation, required events, startup behavior, effective state, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Terraform",
+  "descriptionID": "cb27a23b",
+  "cloudProvider": "gcp",
+  "cwe": "778",
+  "riskScore": "0.0"
+}

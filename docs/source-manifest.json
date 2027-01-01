@@ -6,7 +6,9 @@
     "control_count": 9,
     "source_archive_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2.zip",
     "source_xccdf_filename": "U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml",
-    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml"
+    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/48113e8742138b4e6f0ac6d0c2e4919a535a97ad/cyber.trackr.live/resources/data/stig/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml",
+    "source_xccdf_commit": "48113e8742138b4e6f0ac6d0c2e4919a535a97ad",
+    "official_archive_status": "The recorded archive URL returned HTTP 404 to a HEAD request on 2026-12-31. Official archive reconciliation remains incomplete; the pinned mirror and all mappings are provisional."
   },
   "network_policy": {
     "guide": "Network Infrastructure Policy STIG",
@@ -48,9 +50,14 @@
     "version": "V2R10",
     "release_date": "Release: 10 Benchmark Date: 30 Sep 2026",
     "control_count": 445,
+    "source_catalog_url": "https://www.cyber.mil/stigs/downloads",
     "source_archive_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+    "source_archive_sha256": "a9a212444ac39060c6d6ecd3d8113c4e51ce4094ce50f760aaec792945c3d111",
     "source_xccdf_filename": "U_RHEL_9_STIG_V2R10_Manual-xccdf.xml",
-    "source_xccdf_mirror": "https://github.com/zcook44/checkmate/blob/main/benchmarks/U_RHEL_9_STIG_V2R10_Manual-xccdf.xml"
+    "official_xccdf_sha256": "3fcb716d5ca2bf539460b7baca42c1a6a65e1faff619737b1e88ffb25db87541",
+    "official_archive_retrieved_date": "2026-12-30",
+    "xccdf_status_date": "2026-09-29",
+    "official_archive_status": "Retrieved from the official archive URL on 2026-12-30. The archive and embedded XCCDF SHA-256 hashes are recorded; all 445 XCCDF rules are reconciled to the RHEL inventory."
   },
   "kubernetes": {
     "guide": "Kubernetes STIG",
@@ -59,15 +66,25 @@
     "control_count": 92,
     "source_archive_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Kubernetes_V2R6_STIG.zip",
     "source_xccdf_filename": "U_Kubernetes_STIG_V2R6_Manual-xccdf.xml",
-    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Kubernetes_STIG_V2R6_Manual-xccdf.xml"
+    "official_archive_sha256": "2e66cc46e19889f337b40a7827745146c40c7b532529c03d826ba7462419876a",
+    "official_xccdf_sha256": "0ca995078bd987a153f5a3238d0812b331883809d11547882bf0cedf0b110e50",
+    "official_archive_retrieved_date": "2026-12-31",
+    "xccdf_status": "accepted",
+    "xccdf_status_date": "2026-02-12",
+    "official_archive_status": "Retrieved from the Cyber Exchange catalog archive URL on 2026-12-31. The embedded XCCDF hash and all 92 rule IDs, versions, severities, and titles were reconciled; one malformed nonbreaking-space title was normalized in the existing inventory. Full requirements, checks, and fixes are transcribed from this official XCCDF."
   },
   "database": {
     "guide": "Database Security Requirements Guide",
     "version": "V4R6",
     "release_date": "Release: 6 Benchmark Date: 30 Sep 2026",
     "control_count": 142,
+    "source_catalog_url": "https://www.cyber.mil/stigs/downloads",
     "source_archive_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
     "source_xccdf_filename": "U_Database_SRG_V4R6_Manual-xccdf.xml",
-    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Database_SRG_V4R6_Manual-xccdf.xml"
+    "source_archive_sha256": "bdf25263c41554ff276b7aa0704850ec442bdefd6283ddc5ab2c9ad7b3330bb0",
+    "official_xccdf_sha256": "e10f071573d6a9259e5467d8cea8945d79a43e5fc3a88372027aa5b4d3fda545",
+    "official_archive_retrieved_date": "2026-12-31",
+    "xccdf_status": "accepted",
+    "official_archive_status": "Retrieved directly from the Cyber Exchange catalog archive URL on 2026-12-31. The embedded XCCDF hash and all 142 rule IDs, versions, severities, titles, checks, and fixes were reconciled against the source-backed inventory."
   }
 }

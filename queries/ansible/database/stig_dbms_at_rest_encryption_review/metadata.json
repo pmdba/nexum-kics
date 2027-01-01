@@ -1,0 +1,13 @@
+{
+  "id": "1634ca5b-488a-5bb0-9eac-681eef650c2f",
+  "queryName": "Database At-Rest Encryption Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared at-rest encryption settings on amazon.aws 12.1.0 RDS instance/cluster tasks and google.cloud 1.16.0 gcp_sql_instance disk_encryption_configuration.kms_key_name. AWS storage_encrypted and Google CMEK inputs are product-specific observations; missing, null, and templated values remain unknown. The verified azure.azcollection 4.3.0 azure_rm_sqldatabase module does not expose a TDE argument, so it is not queried. Mapped separately to Database SRG V-206570, V-206604, and V-206605. This INFO observation does not establish task execution, DBMS-level protection, defined data scope, integrity, approved keys, physical safeguards, effective state, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "1634ca5b",
+  "cloudProvider": "database",
+  "cwe": "311",
+  "riskScore": "0.0"
+}

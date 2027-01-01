@@ -1,0 +1,13 @@
+{
+  "id": "8b060588-e2da-57fb-bce1-89d330f848d6",
+  "queryName": "Database Authentication Integration Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review only iam_database_authentication_enabled on hashicorp/aws 6.75.0 aws_db_instance and aws_rds_cluster resources for V-206520. This setting identifies an AWS IAM database-authentication option, not organization-wide authentication for all users or proof that DBMS-managed accounts/password authentication are disabled. AWS documents IAM authentication disabled by default on creation; omitted configuration and effective state are not treated as an assessment of deployed behavior.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Terraform",
+  "descriptionID": "8b060588",
+  "cloudProvider": "database",
+  "cwe": "287",
+  "riskScore": "0.0"
+}

@@ -1,0 +1,6 @@
+[
+  {"queryName":"Kubernetes STIG V-242383 Declared Namespace Review","severity":"INFO","line":5,"fileName":"positive.tf"},
+  {"queryName":"Kubernetes STIG V-242383 Declared Namespace Review","severity":"INFO","line":12,"fileName":"positive.tf"},
+  {"queryName":"Kubernetes STIG V-242383 Declared Namespace Review","severity":"INFO","line":9,"fileName":"unknown.tf"},
+  {"queryName":"Kubernetes STIG V-242383 Declared Namespace Review","severity":"INFO","line":13,"fileName":"unknown.tf"}
+]

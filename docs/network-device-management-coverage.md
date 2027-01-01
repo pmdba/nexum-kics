@@ -38,10 +38,50 @@ V-202019 has an implemented Terraform attempt-threshold review; its
 V-202054 and V-202055 have source/schema assessments but no verified static
 mapping.
 V-202013–V-202016 have control-specific source/schema reviews but no verified
-event-selector query. The other 82 controls have not yet received a
+event-selector query. V-202051 has a source/schema assessment and an
+unimplemented local-account declaration candidate, described below. The other
+81 controls have not yet received a
 control-specific provider/module assessment. Representation
 coverage remains incomplete for all controls. No Terraform or Ansible
 configuration is deployed or executed by these checks.
+
+## Assessed candidate: V-202051 local accounts
+
+The official archive was retrieved again and its recorded SHA-256 verified on
+2026-12-31. `U_NDM_SRG_V5R5_Manual-xccdf.xml#Rule[@id='SV-202051r1051115_rule']`
+is `SRG-APP-000148-NDM-000346`, medium. Its full requirement is: "The
+network device must be configured with only one local account to be used as
+the account of last resort in the event the authentication server is
+unavailable." The check calls for reviewing whether a last-resort account is
+configured, whether default administrative and vendor accounts are disabled,
+removed or renamed where possible, and whether the credentials are in a
+sealed envelope in a safe; it identifies absence of one last-resort account
+as a finding. The fix is: "Configure the device to only allow one local
+account for use as the account of last resort."
+
+| Candidate | Verified versioned schema | Intended observation and unresolved behavior |
+|---|---|---|
+| Terraform `iosxe_username.name` | Cisco IOS XE provider `v1.3.0`, [resource schema](https://github.com/CiscoDevNet/terraform-provider-iosxe/blob/v1.3.0/docs/resources/username.md), retrieved 2026-12-31; `name` required, `device` optional. | A local-user resource is a reviewable declaration, not proof of its purpose or the device's total users. Missing/null/expressions and `count`/`for_each` require explicit unknown handling; device targeting and other declarations cannot safely be assumed to share a device. |
+| Ansible `cisco.ios.ios_user`, `ios_user` | `cisco.ios v12.0.0`, [module source](https://github.com/ansible-collections/cisco.ios/blob/v12.0.0/plugins/modules/ios_user.py), retrieved 2026-12-31; individual `name` or mutually exclusive `aggregate` (aliases `users`, `collection`), `state` defaults to `present`, `purge` defaults to `false` and excludes the `admin` user. Aggregate entries also have a `state`. | Review declarations and whether state/list membership is known; do not treat an `absent` declaration as an existing account, expand templates or loops, infer device inventory, or equate `purge` with a known effective account set. |
+
+The existing V-202017 queries select these modules/resources and report
+privilege/role, but their messages and predicates do not review last-resort
+use or account-list state and cannot yet be mapped to V-202051. On 2026-12-31
+`python tests\test_ndm_user_authorization.py` passed six Terraform and four
+Ansible exact findings, including existing unknown/alias fixtures. Payloads
+from the pinned KICS image confirm resource-level `name`, literal `for_each`
+expressions rendered as `${...}`, Ansible module dictionaries and null values
+in these fixtures; they do not establish all parser shapes needed for a new
+account query.
+This candidate is **unimplemented**, not a coverage claim. Next, inspect the
+pinned KICS payload for literal, null, template, aggregate/alias, per-entry
+state, absent, purge, loop and multiple-device fixtures; design and test a
+separate INFO account-declaration review that never discloses credentials,
+asserts account purpose or counts effective accounts. Check bundled and
+repository IDs before adding metadata. Last-resort designation, runtime AAA
+fallback, complete effective account inventory, device scope, vendor default
+status and physical credential custody require external evidence. Other
+device providers and collections remain unassessed.
 
 ## Verified candidate representation: V-202017
 
@@ -473,10 +513,10 @@ checks each new query ID and its fixture findings.
   exact IDs/messages/search keys/line attribution and positive result JSON;
   parse/query failures are zero.
 * Full custom-query-tree scans: passed; Terraform 321 files / 42 queries /
-  520 findings, Ansible 169 files / 28 queries / 392 findings. Both reports
+  520 findings, Ansible 181 files / 34 queries / 542 findings. Both reports
   have zero parse failures and zero query-execution failures. The full-tree
   test checks exact NDM result tuples for all included query IDs.
-* All 70 repository query IDs and description IDs are unique. New SNMP, AAA,
+* All 76 repository query IDs and description IDs are unique. New SNMP, AAA,
   and invalid-logon IDs were checked against all bundled KICS metadata in the
   pinned image; no collision was found.
 
