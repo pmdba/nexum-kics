@@ -14,6 +14,16 @@ IMAGE = (
 
 EXPECTED = {
     "Terraform": {
+        "6a274882-2b9c-4810-8d70-274882000001": [
+            ("positive.tf", 8, "aws_eks_cluster[eks_secret_encryption].encryption_config.resources", "EKS encryption_config declares resources including secrets. Provider-specific configuration does not establish Kubernetes API-server encryption-provider ordering, deployment applicability, or effective encryption."),
+            ("positive.tf", 20, "google_container_cluster[gke_secret_encryption].database_encryption.state", "GKE database_encryption state is declared as ENCRYPTED. Provider-specific configuration does not establish Kubernetes API-server encryption-provider ordering, deployment applicability, or effective encryption."),
+            ("positive.tf", 39, "azurerm_kubernetes_cluster[aks_secret_encryption].key_management_service.key_vault_key_id", "AKS key_management_service declares a Key Vault key identifier. Provider-specific configuration does not establish Kubernetes API-server encryption-provider ordering, deployment applicability, or effective encryption."),
+            ("unknown.tf", 1, "aws_eks_cluster[encryption_not_declared].encryption_config", "encryption_config is not declared; defaults and effective encryption are unknown. Provider-specific configuration does not establish Kubernetes API-server encryption-provider ordering, deployment applicability, or effective encryption."),
+            ("unknown.tf", 10, "google_container_cluster[dynamic_encryption].dynamic.database_encryption", "dynamic database_encryption is declared; evaluated state is unknown. Provider-specific configuration does not establish Kubernetes API-server encryption-provider ordering, deployment applicability, or effective encryption."),
+            ("unknown.tf", 32, "azurerm_kubernetes_cluster[unknown_key].key_management_service.key_vault_key_id", "AKS key_management_service key identifier is unknown. Provider-specific configuration does not establish Kubernetes API-server encryption-provider ordering, deployment applicability, or effective encryption."),
+            ("unknown.tf", 40, "aws_eks_cluster[null_encryption_resources].encryption_config.resources", "EKS encryption_config resources are unknown. Provider-specific configuration does not establish Kubernetes API-server encryption-provider ordering, deployment applicability, or effective encryption."),
+            ("unknown.tf", 52, "google_container_cluster[null_encryption_state].database_encryption.state", "GKE database_encryption state is unknown. Provider-specific configuration does not establish Kubernetes API-server encryption-provider ordering, deployment applicability, or effective encryption."),
+        ],
         "6a292383-2b9c-4810-8d70-242383000001": [
             ("positive.tf", 5, "kubernetes_manifest[default_pod].manifest.metadata.namespace", "kind=Pod; namespace=default. User ownership and live cluster contents are not established."),
             ("positive.tf", 12, "kubernetes_pod[kube_public].metadata.namespace", "kind=Pod; namespace=kube-public. User ownership and live cluster contents are not established."),
@@ -82,6 +92,18 @@ EXPECTED = {
             ("unknown.yaml", 11, "kubernetes.core.k8s.definition.rules", "kind=Role; rules are unknown because the declared value is not a statically visible object or array; task state=default present. Bindings and effective authorization are not evaluated."),
             ("unknown.yaml", 20, "kubernetes.core.k8s.definition.rules[0]", "kind=Role; Secret read rule status=unknown (verb set); task state=default present. Bindings, effective access, organizational justification, and task execution are not evaluated."),
         ],
+        "6a292453-2b9c-4810-8d70-242453000002": [
+            ("positive.yaml", 2, "V-242453 /etc/kubernetes/kubelet.conf owner/group review", "path=/etc/kubernetes/kubelet.conf; declared owner=declared root; declared group=declared root. Host applicability, resulting file metadata, task execution, and compliance are not established."),
+            ("positive.yaml", 8, "V-242457 /var/lib/kubelet/config.yaml owner/group review", "path=/var/lib/kubelet/config.yaml; declared owner=unknown; declared group=declared root. Host applicability, resulting file metadata, task execution, and compliance are not established."),
+            ("unknown.yaml", 2, "V-242453 /etc/kubernetes/kubelet.conf owner/group review", "path=/etc/kubernetes/kubelet.conf; declared owner=unknown; declared group=not declared; effective value unknown. Host applicability, resulting file metadata, task execution, and compliance are not established."),
+            ("unknown.yaml", 7, "V-242457 /var/lib/kubelet/config.yaml owner/group review", "path=/var/lib/kubelet/config.yaml; declared owner=not declared; effective value unknown; declared group=not declared; effective value unknown. Host applicability, resulting file metadata, task execution, and compliance are not established."),
+        ],
+        "6a292452-2b9c-4810-8d70-242452000002": [
+            ("positive.yaml", 2, "V-242452 /etc/kubernetes/kubelet.conf mode review", "path=/etc/kubernetes/kubelet.conf; declared mode=declared 0644. Missing mode, module defaults, resulting permissions, host applicability, task execution, and compliance are not inferred."),
+            ("positive.yaml", 7, "V-242456 /var/lib/kubelet/config.yaml mode review", "path=/var/lib/kubelet/config.yaml; declared mode=unknown. Missing mode, module defaults, resulting permissions, host applicability, task execution, and compliance are not inferred."),
+            ("unknown.yaml", 2, "V-242452 /etc/kubernetes/kubelet.conf mode review", "path=/etc/kubernetes/kubelet.conf; declared mode=unknown. Missing mode, module defaults, resulting permissions, host applicability, task execution, and compliance are not inferred."),
+            ("unknown.yaml", 7, "V-242456 /var/lib/kubelet/config.yaml mode review", "path=/var/lib/kubelet/config.yaml; declared mode=not declared; effective mode unknown. Missing mode, module defaults, resulting permissions, host applicability, task execution, and compliance are not inferred."),
+        ],
     },
 }
 
@@ -118,6 +140,166 @@ def scan(platform, query_dir):
                 f"{completed.stdout}\n{completed.stderr}"
             )
         return report
+
+
+def scan_workload_fixture(platform, query_dir, fixture_name):
+    with tempfile.TemporaryDirectory(prefix="kics-kubernetes-workloads-") as output:
+        fixture_path = ROOT / "tests" / "fixtures" / "kubernetes-stig-workloads" / fixture_name
+        command = [
+            "docker", "run", "--rm", "--network", "none",
+            "-v", f"{ROOT / 'queries'}:/queries:ro",
+            "-v", f"{fixture_path}:/fixture/{fixture_name}:ro",
+            "-v", f"{output}:/output",
+            IMAGE, "scan",
+            "-p", "/fixture",
+            "-q", f"/queries/{platform.lower()}/kubernetes/{query_dir}",
+            "-t", platform,
+            "-o", "/output",
+            "--report-formats", "json",
+            "--disable-secrets",
+            "--ignore-on-exit", "results",
+            "--no-progress",
+            "--ci",
+        ]
+        completed = subprocess.run(command, capture_output=True, text=True)
+        report_path = Path(output) / "results.json"
+        assert report_path.is_file(), (completed.stdout, completed.stderr)
+        report = json.loads(report_path.read_text())
+        assert completed.returncode == 0, (completed.stdout, completed.stderr)
+        assert report["kics_version"] == "v2.2.3", report["kics_version"]
+        assert report["queries_total"] == 1, report
+        assert report["queries_failed_to_execute"] == 0, report
+        assert report["files_failed_to_scan"] == 0, report
+        assert report["files_parsed"] == 1, report
+        return report["queries"][0]
+
+
+def verify_typed_workloads():
+    terraform_results = {
+        "kubernetes_deployment[default_deployment].spec.template.spec.container.port.host_port": (
+            16, "443", "default",
+        ),
+        "kubernetes_daemonset[application_daemonset].spec.template.spec.container.port.host_port": (
+            53, "80", "application",
+        ),
+        "kubernetes_stateful_set[application_stateful_set].spec.template.spec.container.port.host_port": (
+            86, "84", "application",
+        ),
+        "kubernetes_job[application_job].spec.template.spec.container.port.host_port": (
+            118, "81", "application",
+        ),
+        "kubernetes_cron_job[application_cron_job].spec.job_template.spec.template.spec.container.port.host_port": (
+            154, "82", "application",
+        ),
+        "kubernetes_replication_controller[default_replication_controller].spec.template.spec.container.port.host_port": (
+            188, "83", "default",
+        ),
+    }
+    query = scan_workload_fixture(
+        "Terraform", "stig_host_privileged_port_review", "terraform.tf"
+    )
+    assert query["query_id"] == "6a292414-2b9c-4810-8d70-242414000001"
+    expected_host_message = (
+        "The source defines privileged ports as below 1024; user-Pod scope "
+        "and runtime binding are not established."
+    )
+    assert {
+        (item["line"], item["search_key"], item["actual_value"])
+        for item in query["files"]
+    } == {
+        (
+            line,
+            key,
+            f"hostPort={port} (below 1024); namespace={namespace}. {expected_host_message}",
+        )
+        for key, (line, port, namespace) in terraform_results.items()
+    }
+    terraform_secret_query = scan_workload_fixture(
+        "Terraform", "stig_secret_environment_review", "terraform.tf"
+    )
+    assert terraform_secret_query["query_id"] == "6a292415-2b9c-4810-8d70-242415000001"
+    assert {
+        item["search_key"].split("[", 1)[0]
+        for item in terraform_secret_query["files"]
+    } == {
+        "kubernetes_deployment",
+        "kubernetes_daemonset",
+        "kubernetes_stateful_set",
+        "kubernetes_job",
+        "kubernetes_cron_job",
+        "kubernetes_replication_controller",
+    }
+    terraform_system_query = scan_workload_fixture(
+        "Terraform", "stig_system_namespace_pod_review", "terraform.tf"
+    )
+    assert terraform_system_query["query_id"] == "6a292417-2b9c-4810-8d70-242417000001"
+    assert {
+        (item["line"], item["search_key"], item["actual_value"])
+        for item in terraform_system_query["files"]
+    } == {
+        (208, "kubernetes_stateful_set[system_stateful_set].metadata.namespace",
+         "kind=StatefulSet; namespace=kube-node-lease. The template does not establish a running Pod or user-vs-management functionality."),
+        (228, "kubernetes_job[system_public_job].metadata.namespace",
+         "kind=Job; namespace=kube-public. The template does not establish a running Pod or user-vs-management functionality."),
+        (247, "kubernetes_cron_job[system_cron_job].metadata.namespace",
+         "kind=CronJob; namespace=kube-system. The template does not establish a running Pod or user-vs-management functionality."),
+    }
+    terraform_user_query = scan_workload_fixture(
+        "Terraform", "stig_user_namespace_review", "terraform.tf"
+    )
+    assert terraform_user_query["query_id"] == "6a292383-2b9c-4810-8d70-242383000001"
+    assert {
+        (item["line"], item["search_key"], item["actual_value"])
+        for item in terraform_user_query["files"]
+    } == {
+        (4, "kubernetes_deployment[default_deployment].metadata.namespace",
+         "kind=Deployment; namespace=default. User ownership and live cluster contents are not established."),
+        (176, "kubernetes_replication_controller[default_replication_controller].metadata.namespace",
+         "kind=ReplicationController; namespace=default. User ownership and live cluster contents are not established."),
+        (208, "kubernetes_stateful_set[system_stateful_set].metadata.namespace",
+         "kind=StatefulSet; namespace=kube-node-lease. User ownership and live cluster contents are not established."),
+        (228, "kubernetes_job[system_public_job].metadata.namespace",
+         "kind=Job; namespace=kube-public. User ownership and live cluster contents are not established."),
+    }
+    ansible_query = scan_workload_fixture(
+        "Ansible", "stig_host_privileged_port_review", "ansible.yaml"
+    )
+    assert ansible_query["query_id"] == "6a292414-2b9c-4810-8d70-242414000002"
+    assert {
+        item["actual_value"].split(";")[0].replace("kind=", "", 1)
+        for item in ansible_query["files"]
+    } == {
+        "Deployment", "DaemonSet", "StatefulSet", "Job", "CronJob",
+        "ReplicationController",
+    }
+    assert all(item["line"] == 64 for item in ansible_query["files"]), (
+        "KICS Ansible task-level attribution is the task line, not nested property line"
+    )
+    ansible_secret_query = scan_workload_fixture(
+        "Ansible", "stig_secret_environment_review", "ansible.yaml"
+    )
+    assert ansible_secret_query["query_id"] == "6a292415-2b9c-4810-8d70-242415000002"
+    assert {
+        name
+        for name in (
+            "deployment-secret",
+            "cron-secret",
+            "daemonset-secret",
+            "statefulset-secret",
+            "job-secret",
+            "replication-secret",
+            "application-cron-secret",
+        )
+        if any(name in item["actual_value"] for item in ansible_secret_query["files"])
+    } == {
+        "deployment-secret",
+        "cron-secret",
+        "daemonset-secret",
+        "statefulset-secret",
+        "job-secret",
+        "replication-secret",
+        "application-cron-secret",
+    }
 
 
 def verify_bundled_query_reference():
@@ -231,8 +413,9 @@ def main():
                 and item["severity"] == "INFO"
                 for item in expected_results
             ), expected_results
+    verify_typed_workloads()
     verify_bundled_query_reference()
-    print("Kubernetes STIG isolated Terraform and Ansible fixtures passed (12 queries).")
+    print("Kubernetes STIG isolated Terraform and Ansible fixtures passed (15 queries plus shared typed workloads).")
 
 
 if __name__ == "__main__":

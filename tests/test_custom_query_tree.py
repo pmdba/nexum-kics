@@ -126,7 +126,7 @@ IMAGE = (
     "checkmarx/kics@sha256:"
     "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
 )
-TREE_COUNTS = {"Terraform": (340, 48), "Ansible": (211, 46)}
+TREE_COUNTS = {"Terraform": (343, 49), "Ansible": (217, 48)}
 NDM_QUERY_EXPECTED = {
     "Terraform": {
         NDM_T_ID: NDM_EXPECTED["terraform"],

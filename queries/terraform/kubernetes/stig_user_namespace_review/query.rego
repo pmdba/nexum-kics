@@ -11,6 +11,15 @@ namespaced_kinds := {
 	"PersistentVolumeClaim", "Ingress",
 }
 
+typed_workload_kinds := {
+	"kubernetes_deployment": "Deployment",
+	"kubernetes_daemonset": "DaemonSet",
+	"kubernetes_stateful_set": "StatefulSet",
+	"kubernetes_job": "Job",
+	"kubernetes_cron_job": "CronJob",
+	"kubernetes_replication_controller": "ReplicationController",
+}
+
 CxPolicy[result] {
 	doc := input.document[i]
 	resource := doc.resource.kubernetes_manifest[name]
@@ -51,6 +60,26 @@ CxPolicy[result] {
 		"issueType": "IncorrectValue",
 		"keyExpectedValue": "Review declared Pods in the source-listed default namespaces; this is not a compliance determination",
 		"keyActualValue": sprintf("kind=Pod; namespace=%s. User ownership and live cluster contents are not established.", [namespace_status(namespace)]),
+	}
+}
+
+CxPolicy[result] {
+	doc := input.document[i]
+	resource_type := object.keys(typed_workload_kinds)[_]
+	resource := doc.resource[resource_type][name]
+	metadata := object.get(resource, "metadata", {})
+	namespace := object.get(metadata, "namespace", null)
+	namespace_needs_review(namespace)
+
+	result := {
+		"documentId": doc.id,
+		"resourceType": resource_type,
+		"resourceName": name,
+		"searchKey": sprintf("%s[%s].metadata.namespace", [resource_type, name]),
+		"searchLine": common_lib.build_search_line(["resource", resource_type, name, "metadata", "namespace"], []),
+		"issueType": "IncorrectValue",
+		"keyExpectedValue": "Review declared resources in the source-listed default namespaces; this is not a compliance determination",
+		"keyActualValue": sprintf("kind=%s; namespace=%s. User ownership and live cluster contents are not established.", [typed_workload_kinds[resource_type], namespace_status(namespace)]),
 	}
 }
 

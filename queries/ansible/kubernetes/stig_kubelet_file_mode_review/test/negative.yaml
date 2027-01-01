@@ -1,0 +1,9 @@
+- name: unrelated file mode
+  ansible.builtin.file:
+    path: /etc/other-service/settings.yaml
+    mode: '0600'
+
+- name: unresolved destination is not selected
+  ansible.builtin.file:
+    path: "{{ kubelet_config_path }}"
+    mode: '0644'

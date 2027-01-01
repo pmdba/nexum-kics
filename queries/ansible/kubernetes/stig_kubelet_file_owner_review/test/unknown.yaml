@@ -1,0 +1,8 @@
+- name: kubelet.conf ownership has an explicit null owner
+  file:
+    path: /etc/kubernetes/kubelet.conf
+    owner: null
+
+- name: kubelet config ownership fields are omitted
+  ansible.builtin.file:
+    path: /var/lib/kubelet/config.yaml

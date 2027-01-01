@@ -1,8 +1,17 @@
 package Cx
 
 import data.generic.common as common_lib
+import data.generic.terraform as tf_lib
 
 system_namespaces := {"kube-system", "kube-node-lease", "kube-public"}
+typed_workload_resource_types := {
+	"kubernetes_deployment",
+	"kubernetes_daemonset",
+	"kubernetes_stateful_set",
+	"kubernetes_job",
+	"kubernetes_cron_job",
+	"kubernetes_replication_controller",
+}
 
 CxPolicy[result] {
 	doc := input.document[i]
@@ -139,6 +148,82 @@ CxPolicy[result] {
 		"keyExpectedValue": "Review the dynamic hostPort declaration; its evaluated port is unknown",
 		"keyActualValue": sprintf("hostPort=unknown (dynamic port block); namespace=%s. User-Pod scope and runtime binding are not established.", [namespace_status(namespace)]),
 	}
+}
+
+CxPolicy[result] {
+	doc := input.document[i]
+	resource_type := typed_workload_resource_types[_]
+	resource := doc.resource[resource_type][name]
+	spec_info := tf_lib.getSpecInfo(resource)
+	namespace := object.get(object.get(resource, "metadata", {}), "namespace", null)
+	not is_system_namespace(namespace)
+	container_type := {"container", "init_container"}[_]
+	container_info := typed_container_info(spec_info.spec, container_type)
+	container := container_info.container
+	port_info := typed_port_info(container)
+	port := port_info.port
+	has_key(port, "host_port")
+	host_port := object.get(port, "host_port", null)
+	host_port_needs_review(host_port)
+
+	result := {
+		"documentId": doc.id,
+		"resourceType": resource_type,
+		"resourceName": name,
+		"searchKey": sprintf("%s[%s].%s.%s.%s.host_port", [resource_type, name, spec_info.path, container_info.key, port_info.key]),
+		"searchLine": typed_search_line(resource_type, name, spec_info.path, array.concat(container_info.path, array.concat(port_info.path, ["host_port"]))),
+		"issueType": "IncorrectValue",
+		"keyExpectedValue": "Review declared hostPort values below 1024 under V-242414; this INFO signal is not a compliance determination",
+		"keyActualValue": sprintf("hostPort=%s; namespace=%s. The source defines privileged ports as below 1024; user-Pod scope and runtime binding are not established.", [host_port_status(host_port), namespace_status(namespace)]),
+	}
+}
+
+CxPolicy[result] {
+	doc := input.document[i]
+	resource_type := typed_workload_resource_types[_]
+	resource := doc.resource[resource_type][name]
+	spec_info := tf_lib.getSpecInfo(resource)
+	namespace := object.get(object.get(resource, "metadata", {}), "namespace", null)
+	not is_system_namespace(namespace)
+	container_type := {"container", "init_container"}[_]
+	container_info := typed_container_info(spec_info.spec, container_type)
+	container := container_info.container
+	dynamic := object.get(container, "dynamic", {})
+	is_object(dynamic)
+	dynamic.port
+
+	result := {
+		"documentId": doc.id,
+		"resourceType": resource_type,
+		"resourceName": name,
+		"searchKey": sprintf("%s[%s].%s.%s.dynamic.port", [resource_type, name, spec_info.path, container_info.key]),
+		"searchLine": typed_search_line(resource_type, name, spec_info.path, array.concat(container_info.path, ["dynamic", "port"])),
+		"issueType": "IncorrectValue",
+		"keyExpectedValue": "Review dynamic hostPort declarations; their evaluated values are unknown",
+		"keyActualValue": sprintf("hostPort=unknown (dynamic port block); namespace=%s. User-Pod scope and runtime binding are not established.", [namespace_status(namespace)]),
+	}
+}
+
+typed_search_line(resource_type, name, spec_path, tail) = common_lib.build_search_line(array.concat(["resource", resource_type, name], array.concat(split(spec_path, "."), tail)), [])
+
+typed_container_info(spec, container_type) = {"container": container, "path": [container_type], "key": container_type} {
+	container := object.get(spec, container_type, null)
+	is_object(container)
+} else = {"container": container, "path": [container_type, index], "key": sprintf("%s[%d]", [container_type, index])} {
+	containers := object.get(spec, container_type, [])
+	is_array(containers)
+	container := containers[index]
+	is_object(container)
+}
+
+typed_port_info(container) = {"port": port, "path": ["port"], "key": "port"} {
+	port := object.get(container, "port", null)
+	is_object(port)
+} else = {"port": port, "path": ["port", index], "key": sprintf("port[%d]", [index])} {
+	ports := object.get(container, "port", [])
+	is_array(ports)
+	port := ports[index]
+	is_object(port)
 }
 
 manifest_pod_info(manifest) = {"spec": spec, "path": ["spec"]} {
