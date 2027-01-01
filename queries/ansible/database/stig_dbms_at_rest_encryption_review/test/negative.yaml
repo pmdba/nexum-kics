@@ -1,0 +1,8 @@
+- name: Delete an RDS instance
+  amazon.aws.rds_instance:
+    state: absent
+    storage_encrypted: true
+
+- name: Unrelated storage
+  amazon.aws.s3_bucket:
+    name: database-test-unrelated

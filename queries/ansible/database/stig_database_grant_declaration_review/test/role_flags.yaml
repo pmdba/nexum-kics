@@ -1,0 +1,25 @@
+- name: PostgreSQL role flags explicitly set
+  community.postgresql.postgresql_user:
+    name: db_admin
+    role_attr_flags: CREATEDB,CREATEROLE,NOSUPERUSER
+
+- name: PostgreSQL role flags use a template
+  postgresql_user:
+    name: templated_role
+    role_attr_flags: "{{ role_flags }}"
+
+- name: PostgreSQL role flags are null
+  community.postgresql.postgresql_user:
+    name: unknown_role
+    role_attr_flags: null
+
+- name: PostgreSQL role flags use the documented empty default
+  postgresql_user:
+    name: no_extra_flags
+    role_attr_flags: ""
+
+- name: Removed PostgreSQL user role flags are not a desired assignment
+  postgresql_user:
+    name: retired_role
+    state: absent
+    role_attr_flags: SUPERUSER

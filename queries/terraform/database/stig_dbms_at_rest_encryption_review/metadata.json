@@ -1,0 +1,13 @@
+{
+  "id": "1b0157e9-a7cb-58bd-a751-33309801f89f",
+  "queryName": "Database At-Rest Encryption Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review declared at-rest encryption settings on AWS RDS, Azure SQL, and Google Cloud SQL Terraform resources. AWS hashicorp/aws 6.75.0 aws_db_instance/aws_rds_cluster.storage_encrypted, AzureRM 5.16.0 azurerm_mssql_database.transparent_data_encryption_enabled, and Google provider 8.12.0 google_sql_database_instance.encryption_key_name are separate product-specific observations. Documented defaults and unknown values are described in findings; none establishes effective service state, DBMS-level protection, defined data scope, integrity, approved keys, physical safeguards, or compliance. Mapped separately to Database SRG V-206570, V-206604, and V-206605.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Terraform",
+  "descriptionID": "1b0157e9",
+  "cloudProvider": "database",
+  "cwe": "311",
+  "riskScore": "0.0"
+}

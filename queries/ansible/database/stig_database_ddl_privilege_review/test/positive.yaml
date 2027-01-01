@@ -1,0 +1,53 @@
+- name: PostgreSQL schema creation privilege
+  community.postgresql.postgresql_privs:
+    type: schema
+    objs: public
+    roles: developer
+    privs: CREATE
+
+- name: PostgreSQL read-only privilege
+  postgresql_privs:
+    type: table
+    objs: reports
+    roles: analyst
+    priv: SELECT
+
+- name: PostgreSQL privilege expression is unknown
+  community.postgresql.postgresql_privs:
+    type: table
+    objs: dynamic
+    roles: dynamic_role
+    privs: "{{ privileges }}"
+
+- name: MySQL user receives table-alter privileges
+  ansible.mysql.mysql_user:
+    name: schema_editor
+    priv: "app.*:ALTER,CREATE VIEW"
+
+- name: MySQL user receives select only
+  mysql_user:
+    name: reader
+    priv: "app.*:SELECT"
+
+- name: MySQL user privilege is null
+  ansible.mysql.mysql_user:
+    name: unknown_user
+    priv: null
+
+- name: MySQL role receives routine-creation privilege
+  ansible.mysql.mysql_role:
+    name: routine_role
+    priv:
+      "app.*": CREATE ROUTINE
+    members: [routine_user]
+
+- name: MySQL role has a templated privilege map
+  mysql_role:
+    name: dynamic_role
+    priv:
+      "app.*": "{{ dynamic_privilege }}"
+
+- name: MySQL role membership without declared privileges
+  mysql_role:
+    name: inherited_role
+    members: [application]

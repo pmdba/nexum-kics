@@ -126,7 +126,29 @@ IMAGE = (
     "checkmarx/kics@sha256:"
     "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
 )
-TREE_COUNTS = {"Terraform": (343, 49), "Ansible": (217, 48)}
+TREE_COUNTS = {"Terraform": (362, 57), "Ansible": (235, 56)}
+DATABASE_QUERY_IDS = {
+    "Terraform": {
+        "fdcb75d6-2f10-5d28-b4b3-1f3afb21f954",
+        "04374635-57ce-50e6-8de3-ffcd0dfe52c2",
+        "1b0157e9-a7cb-58bd-a751-33309801f89f",
+        "d9e848b3-a5cc-5b9f-b927-da162192ceee",
+        "8b060588-e2da-57fb-bce1-89d330f848d6",
+        "b07cd136-6b36-555c-881b-92f9626c5bbe",
+        "52d542b3-2a60-5607-821a-00159a0d2396",
+        "52932f76-4828-55b7-9d40-0dfa96811825",
+    },
+    "Ansible": {
+        "0f6a234c-d5f9-531e-9fe0-92b881bf3a08",
+        "1a1820aa-c5f6-5f38-b0ad-2da19e3e9600",
+        "1634ca5b-488a-5bb0-9eac-681eef650c2f",
+        "61a104a8-33f9-540d-ba73-8f64bda884e1",
+        "93d03b61-b14a-5c89-8099-27b3d5459223",
+        "b36d8e0b-d31b-591e-9b54-06266753a33e",
+        "6ddb3978-4c76-5d41-8a5c-2d63a87db81f",
+        "92991306-9113-5d0f-97e4-dc729797f0e4",
+    },
+}
 NDM_QUERY_EXPECTED = {
     "Terraform": {
         NDM_T_ID: NDM_EXPECTED["terraform"],
@@ -278,6 +300,10 @@ def scan(platform, output_dir):
     ), report
     query_ids = [query["query_id"] for query in report["queries"]]
     assert len(query_ids) == len(set(query_ids)), query_ids
+    assert DATABASE_QUERY_IDS[platform].issubset(query_ids), (
+        platform,
+        DATABASE_QUERY_IDS[platform] - set(query_ids),
+    )
     expected_kubernetes_ids = set(KUBERNETES_STIG_EXPECTED[platform])
     assert expected_kubernetes_ids.issubset(query_ids), (
         platform,

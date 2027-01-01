@@ -1,0 +1,13 @@
+{
+  "id": "61a104a8-33f9-540d-ba73-8f64bda884e1",
+  "queryName": "RDS Audit Log Export Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review only the enable_cloudwatch_logs_exports (alias cloudwatch_log_exports) list on amazon.aws 12.1.0 rds_instance and rds_cluster tasks. Supported export types depend on engine. Mapped to Database SRG V-206642. A log export declaration does not establish that audit events are included, execution, a separate log-management facility, required delivery timing, operational health, or compliance.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "61a104a8",
+  "cloudProvider": "database",
+  "cwe": "778",
+  "riskScore": "0.0"
+}

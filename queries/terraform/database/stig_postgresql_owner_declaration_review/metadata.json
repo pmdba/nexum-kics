@@ -1,0 +1,13 @@
+{
+  "id": "52d542b3-2a60-5607-821a-00159a0d2396",
+  "queryName": "PostgreSQL Owner Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review only the declared owner value on cyrilgdn/postgresql 1.27.0 postgresql_database and postgresql_schema resources for V-206547. Missing, null, and expression values remain unknown; no authorized-owner list or effective object ownership is inferred.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Terraform",
+  "descriptionID": "52d542b3",
+  "cloudProvider": "database",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

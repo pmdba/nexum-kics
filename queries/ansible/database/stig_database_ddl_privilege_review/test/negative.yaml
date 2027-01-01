@@ -1,0 +1,3 @@
+- name: Unrelated PostgreSQL user module
+  community.postgresql.postgresql_user:
+    name: ordinary_account

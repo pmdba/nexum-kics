@@ -1,0 +1,13 @@
+{
+  "id": "93d03b61-b14a-5c89-8099-27b3d5459223",
+  "queryName": "Database Authentication Integration Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review only enable_iam_database_authentication on amazon.aws 12.1.0 rds_instance and rds_cluster tasks for V-206520. This setting identifies an AWS IAM database-authentication option, not organization-wide authentication for all users or proof that DBMS-managed accounts/password authentication are disabled. The Ansible module documents IAM authentication disabled by default on creation; omitted configuration and effective state are not treated as an assessment of deployed behavior. Tasks explicitly setting state=absent are excluded.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Ansible",
+  "descriptionID": "93d03b61",
+  "cloudProvider": "database",
+  "cwe": "287",
+  "riskScore": "0.0"
+}

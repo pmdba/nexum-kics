@@ -22,6 +22,11 @@ Terraform/Ansible coverage assessment are documented in
 [Kubernetes coverage](docs/kubernetes-stig-coverage.md), with the
 [complete inventory](docs/kubernetes-stig-inventory.csv) and
 [representation matrix](docs/kubernetes-stig-mapping.csv).
+The Database Security Requirements Guide V4R6 official-source reconciliation
+and per-control provider/module assessment are documented in
+[Database SRG coverage](docs/database-stig-coverage.md), with the
+[complete inventory](docs/database-stig-inventory.csv) and
+[control mapping](docs/database-stig-mapping.csv).
 
 Validate the Network Infrastructure Policy inventory with
 `python3 tests/test_network_policy_inventory.py`.
@@ -38,6 +43,11 @@ Validate the Kubernetes STIG V2R6 inventory and mapping with
 `--official-archive <zip>` to reconcile all 92 rules against the official XCCDF.
 Run its isolated Terraform and Ansible KICS fixtures with
 `python3 tests/test_kubernetes_stig.py`.
+Validate the Database SRG V4R6 inventory and mapping with
+`python3 tests/test_database_stig_inventory.py`; optionally pass
+`--official-archive <zip>` to reconcile all 142 controls against the official
+archive. Run the isolated Terraform and Ansible Database query fixtures with
+`python3 tests/test_database_stig.py`.
 Run complete Terraform and Ansible custom-query-tree scans with
 `python3 tests/test_custom_query_tree.py`; pass `--output-dir reports` to retain
 JSON reports for publication.

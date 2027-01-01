@@ -1,0 +1,22 @@
+- name: AWS default selected version
+  rds_instance:
+    engine: mysql
+
+- name: PostgreSQL version uses an Ansible expression
+  azure_rm_postgresqlflexibleserver:
+    state: present
+    version: "{{ database_version }}"
+
+- name: OCI version is explicitly null
+  oci_database_autonomous_database:
+    state: present
+    db_version: null
+
+- name: GCP module default is visible but not a deployed version
+  gcp_sql_instance:
+    state: present
+
+- name: Aurora cluster version omitted
+  rds_cluster:
+    state: present
+    engine: aurora-mysql

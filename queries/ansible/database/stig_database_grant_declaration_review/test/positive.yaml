@@ -1,0 +1,92 @@
+- name: PostgreSQL privileges by collection FQCN
+  community.postgresql.postgresql_privs:
+    type: table
+    objs: orders
+    roles: reporting
+    privs: SELECT,UPDATE
+
+- name: PostgreSQL privileges through alias
+  postgresql_privs:
+    type: schema
+    objs: public
+    roles: app_role
+    priv: USAGE,CREATE
+
+- name: MySQL privileges with string form
+  ansible.mysql.mysql_user:
+    name: app_user
+    host: "%"
+    priv: "app.*:SELECT,INSERT"
+
+- name: MySQL privileges with supported dictionary form
+  mysql_user:
+    name: analyst
+    priv:
+      "reporting.*": "SELECT"
+
+- name: PostgreSQL privileges are unknown when omitted
+  community.postgresql.postgresql_privs:
+    type: database
+    roles: unknown_grant
+
+- name: MySQL privileges are explicitly null
+  ansible.mysql.mysql_user:
+    name: null_grant
+    priv: null
+
+- name: MySQL privileges use a template
+  mysql_user:
+    name: templated_grant
+    priv: "{{ privilege_map }}"
+
+- name: MySQL role declaration includes privileges and members
+  ansible.mysql.mysql_role:
+    name: reporting
+    priv:
+      "app.*": SELECT
+    members: [reporting_user]
+
+- name: MySQL role membership values are templated
+  mysql_role:
+    name: application
+    members: "{{ role_members }}"
+
+- name: Removed MySQL role is not a grant declaration
+  mysql_role:
+    name: retired_role
+    state: absent
+    priv: "app.*:ALL"
+
+- name: Revoked PostgreSQL privileges are not a grant declaration
+  community.postgresql.postgresql_privs:
+    state: absent
+    type: table
+    objs: old_table
+    roles: old_role
+    privs: SELECT
+
+- name: PostgreSQL role membership by collection FQCN
+  community.postgresql.postgresql_membership:
+    groups: [read_only]
+    target_roles: [app_user]
+
+- name: PostgreSQL membership through aliases
+  postgresql_membership:
+    group: operators
+    target_role: administrator
+
+- name: PostgreSQL membership groups are templated
+  community.postgresql.postgresql_membership:
+    groups: "{{ access_groups }}"
+    target_roles: [app_user]
+
+- name: Revoked PostgreSQL membership is not a grant declaration
+  community.postgresql.postgresql_membership:
+    state: absent
+    groups: [retired_group]
+    target_roles: [old_user]
+
+- name: Unrelated PostgreSQL user module
+  community.postgresql.postgresql_user:
+    name: ordinary_account
+    state: present

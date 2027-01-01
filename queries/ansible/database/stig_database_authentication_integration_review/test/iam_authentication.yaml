@@ -1,0 +1,35 @@
+- name: RDS instance explicitly allows IAM database authentication
+  amazon.aws.rds_instance:
+    db_instance_identifier: app
+    enable_iam_database_authentication: true
+
+- name: RDS cluster explicitly disables IAM database authentication
+  rds_cluster:
+    db_cluster_identifier: app-cluster
+    enable_iam_database_authentication: false
+
+- name: RDS instance leaves IAM authentication unspecified
+  rds_instance:
+    db_instance_identifier: omitted
+
+- name: RDS cluster IAM authentication is templated
+  amazon.aws.rds_cluster:
+    db_cluster_identifier: templated
+    enable_iam_database_authentication: "{{ iam_auth_enabled }}"
+
+- name: RDS instance IAM authentication is null
+  amazon.aws.rds_instance:
+    db_instance_identifier: null-value
+    enable_iam_database_authentication: null
+
+- name: Removed RDS cluster is not a desired authentication declaration
+  amazon.aws.rds_cluster:
+    db_cluster_identifier: retired
+    state: absent
+    enable_iam_database_authentication: true
+
+- name: Unrelated SQL database task
+  azure.azcollection.azure_rm_sqldatabase:
+    resource_group: example
+    server_name: sql-server
+    name: app

@@ -1,0 +1,28 @@
+- name: Encrypted RDS PostgreSQL
+  amazon.aws.rds_instance:
+    state: present
+    engine: postgres
+    storage_encrypted: true
+
+- name: Aurora encryption omitted
+  amazon.aws.rds_cluster:
+    state: present
+    engine: aurora-postgresql
+
+- name: Aurora encryption uses a variable
+  rds_cluster:
+    state: present
+    engine: aurora-mysql
+    storage_encrypted: "{{ rds_storage_encrypted }}"
+
+- name: Explicit false encryption
+  rds_instance:
+    state: present
+    engine: mysql
+    storage_encrypted: false
+
+- name: Null encryption declaration
+  amazon.aws.rds_instance:
+    state: present
+    engine: mysql
+    storage_encrypted: null

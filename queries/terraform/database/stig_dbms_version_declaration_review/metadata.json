@@ -1,0 +1,13 @@
+{
+  "id": "fdcb75d6-2f10-5d28-b4b3-1f3afb21f954",
+  "queryName": "Database DBMS Version Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review only declared version properties on AWS RDS instances/clusters, Azure PostgreSQL Flexible Servers, Google Cloud SQL instances, and OCI Autonomous Databases for V-278969. Missing, null, dynamic and expression values remain unknown; provider defaults do not prove the running version. No version lifecycle or compliance decision is made.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Terraform",
+  "descriptionID": "fdcb75d6",
+  "cloudProvider": "cloud",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

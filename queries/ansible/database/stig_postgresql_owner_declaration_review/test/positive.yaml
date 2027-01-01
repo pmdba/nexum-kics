@@ -1,0 +1,44 @@
+- name: PostgreSQL database with an explicit owner
+  community.postgresql.postgresql_db:
+    name: app
+    owner: db_owner
+
+- name: PostgreSQL schema with an explicit owner by alias
+  postgresql_schema:
+    name: reporting
+    owner: schema_owner
+
+- name: PostgreSQL owner module changes a table owner
+  community.postgresql.postgresql_owner:
+    new_owner: table_owner
+    obj_type: table
+    obj_name: app_data
+
+- name: PostgreSQL owner module reassigns objects
+  postgresql_owner:
+    new_owner: successor
+    reassign_owned_by: [departing_role]
+
+- name: PostgreSQL database owner is omitted
+  postgresql_db:
+    name: unknown_owner
+
+- name: PostgreSQL database owner is templated
+  community.postgresql.postgresql_db:
+    name: templated_owner
+    owner: "{{ database_owner }}"
+
+- name: PostgreSQL schema owner is null
+  community.postgresql.postgresql_schema:
+    name: null_owner
+    owner: null
+
+- name: Absent PostgreSQL database is not an owner declaration
+  community.postgresql.postgresql_db:
+    name: removed_db
+    owner: retired_owner
+    state: absent
+
+- name: Unrelated PostgreSQL user module
+  community.postgresql.postgresql_user:
+    name: ordinary_account

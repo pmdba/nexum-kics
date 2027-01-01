@@ -1,0 +1,3 @@
+- name: Unrelated database module
+  community.postgresql.postgresql_db:
+    name: app

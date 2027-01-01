@@ -1,0 +1,13 @@
+{
+  "id": "52932f76-4828-55b7-9d40-0dfa96811825",
+  "queryName": "Database DDL Privilege Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review explicit DDL-capable or broad privilege tokens in PostgreSQL 19 and MySQL/MariaDB grant declarations, plus PostgreSQL schema policy create/create_with_grant declarations, for V-206548. Token identification is only a declaration-level review and does not determine object scope, effective privileges, inherited role access, authorization, deployment, or all possible DDL paths. Unknown inputs remain unknown; known static values without a listed token are not reported.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
+  "platform": "Terraform",
+  "descriptionID": "52932f76",
+  "cloudProvider": "database",
+  "cwe": "284",
+  "riskScore": "0.0"
+}

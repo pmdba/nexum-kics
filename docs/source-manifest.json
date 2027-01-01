@@ -76,8 +76,13 @@
     "version": "V4R6",
     "release_date": "Release: 6 Benchmark Date: 30 Sep 2026",
     "control_count": 142,
+    "source_catalog_url": "https://www.cyber.mil/stigs/downloads",
     "source_archive_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Database_V4R6_SRG.zip",
     "source_xccdf_filename": "U_Database_SRG_V4R6_Manual-xccdf.xml",
-    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Database_SRG_V4R6_Manual-xccdf.xml"
+    "source_archive_sha256": "bdf25263c41554ff276b7aa0704850ec442bdefd6283ddc5ab2c9ad7b3330bb0",
+    "official_xccdf_sha256": "e10f071573d6a9259e5467d8cea8945d79a43e5fc3a88372027aa5b4d3fda545",
+    "official_archive_retrieved_date": "2026-12-31",
+    "xccdf_status": "accepted",
+    "official_archive_status": "Retrieved directly from the Cyber Exchange catalog archive URL on 2026-12-31. The embedded XCCDF hash and all 142 rule IDs, versions, severities, titles, checks, and fixes were reconciled against the source-backed inventory."
   }
 }
