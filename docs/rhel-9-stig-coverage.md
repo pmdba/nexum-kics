@@ -20,12 +20,71 @@ check text, fix text and `Rule` XPath are retained in the
 [source inventory](rhel-9-stig-inventory.csv). There is no provisional-source
 qualification: the official archive was obtained and used.
 
-The general inventory's 322 partially checkable and 123 manual/runtime labels
+The general inventory's 346 partially checkable and 99 manual/runtime labels
 are source-level candidate classifications, not verified IaC mappings. No
 control is classified as fully statically checkable. Representation coverage
 remains incomplete until each applicable Terraform provider/resource and
 Ansible module/property candidate is assessed; status by control is tracked
 separately in the [mapping ledger](rhel-9-stig-mapping.csv).
+Twenty-four controls previously labeled manual/runtime already had
+declaration-review queries; their source and mapping classifications were
+reconciled to partially checkable. Runtime evidence remains necessary.
+
+### V-258152 audit service review
+
+The official `SV-258152r1268225_rule` (`RHEL-09-653015`) requires the RHEL 9
+audit service to be enabled; its check requires `auditd.service` to be active
+and running and its fix specifies `systemctl enable --now auditd`. The
+ansible-core 2.20 [`service`](https://docs.ansible.com/projects/ansible-core/2.20/collections/ansible/builtin/service_module.html)
+and [`systemd_service`](https://docs.ansible.com/projects/ansible-core/2.20/collections/ansible/builtin/systemd_service_module.html)
+schemas (retrieved 2026-12-31) expose `name`, `enabled`, and `state`;
+`systemd_service` also exposes `masked`, `service`/`unit` name aliases,
+and accepts an implied `.service` suffix. No `enabled` or `state` default is
+documented. Implemented: the existing literal-RHEL-9-guarded service
+review selects both `auditd` and `auditd.service`, reporting declarations and
+unknowns rather than judging active state. Fixtures exercise both names,
+module and unit-name aliases, missing/null/templates, unrelated services and
+guards; existing shared service fixtures cover loops. The service
+manager scope, task execution, actual RHEL identity, effective running state,
+audit record generation and Terraform guest identity remain external.
+
+### V-257849 automounter service review
+
+The official `SV-257849r1262109_rule` (`RHEL-09-231040`) requires the RHEL 9
+file system automounter to be disabled. Its check accepts `masked`, `disabled`
+or `not-found` for `autofs`; its fix specifies masking `autofs.service`.
+The same ansible-core 2.20 service schemas above support a guarded `autofs`
+or `autofs.service` declaration. The implemented review reports declared state, enabled
+and masked values or unknowns without inferring actual unit status or whether
+the automounter package exists. Fixtures must cover both unit names, absent,
+null and template values, aliases, unrelated units and RHEL 9 guards. The
+isolated KICS fixture verifies exact results.
+
+### Next candidate: guarded mount declarations
+
+The official inventory has separate filesystem controls V-257844–V-257846
+and V-257848, fixed-path mount-option controls V-257860–V-257878, and
+additional context-dependent home, NFS and removable-media controls. The
+V-257847 audit-data path is not necessarily `/var/log/audit`; the source
+check uses that path only as an example. Do not select it without evidence
+of the configured audit path.
+
+[`ansible.posix.mount` 2.2.2](https://github.com/ansible-collections/ansible.posix/blob/2.2.2/plugins/modules/mount.py)
+was the latest stable release checked 2026-12-31. It exposes `path` (`name`
+alias), `opts`, `src`, `fstype`, required `state`, optional alternate `fstab`
+and `boot`; `present`, `mounted`, `ephemeral`, `remounted`, `unmounted`,
+`absent`, and `absent_from_fstab` have different effects. `opts` has no
+documented default and can contain credentials. Proposed INFO signals must
+not output raw `opts` or `src`; report only relevant option tokens or unknown,
+task state and target identity. A literal RHEL 9 task guard and exact known
+mount path are candidates, not evidence that the task executes or the mount
+is effective. Do not treat an omitted option as a violation, a declared
+mount as a separate filesystem, or a bind mount as proof of separation.
+Unidentified audit paths, home directories, removable media, templated
+paths, inherited conditions, alternate fstab scope, loops and effective
+mount state need explicit treatment. Verify every source check, collection
+alias and actual KICS parser shape before mapping; add negative, unknown,
+state, and exact-location fixtures. No mount query is implemented yet.
 
 ## Tooling and target identity
 
@@ -330,8 +389,8 @@ identity or destination/source metadata cannot be safely established.
 * Terraform representation coverage is incomplete. No provider/resource
   identity that proves RHEL 9 was verified. Opaque image IDs, names, userdata
   and guest commands remain excluded absent a defensible explicit target.
-* Ansible representation coverage is incomplete. Twelve INFO queries map 123
-  distinct controls (11 service/file/configuration, 5 boot-argument, 30
+* Ansible representation coverage is incomplete. Twelve INFO queries map 125
+  distinct controls (13 service/file/configuration, 5 boot-argument, 30
   package declarations, 1 package-update intent, 33 sysctl, 19 SSH
   directives, 14 account-policy settings, 4 SSH file-metadata surfaces, 1
   systemd directive, 5 kernel-module controls)
@@ -381,11 +440,11 @@ lineinfile/blockinfile representations, module-specific defaults,
 missing/null/template metadata, loops,
 dynamic/unrelated/wildcard paths and exact line attribution.
 
-The expanded service review parsed two fixtures and produced 19 exact INFO
+The expanded service review parsed two fixtures and produced 25 exact INFO
 findings for query `dc793bb3-8578-4c01-9d9a-94d921238cc0`, including guarded
-positive and missing-property review signals for `rngd` under V-257782. It
-does not determine the source's FIPS-mode exception or effective service
-state.
+positive and missing-property review signals for `rngd` under V-257782 and
+the new auditd and autofs controls. It does not determine the source's
+FIPS-mode exception or effective service state.
 
 The isolated V-257781 symlink review parsed two fixtures and produced 7 exact
 INFO findings for query `145c6768-62a7-4fd8-9d60-08661cca7dda`. It exercises

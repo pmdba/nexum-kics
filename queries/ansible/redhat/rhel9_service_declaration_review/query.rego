@@ -12,6 +12,10 @@ service_controls := {
 	"firewalld": {"control": "V-257936", "version": "RHEL-09-251015"},
 	"chronyd": {"control": "V-257944", "version": "RHEL-09-252015"},
 	"usbguard": {"control": "V-258036", "version": "RHEL-09-291020"},
+	"auditd": {"control": "V-258152", "version": "RHEL-09-653015"},
+	"auditd.service": {"control": "V-258152", "version": "RHEL-09-653015"},
+	"autofs": {"control": "V-257849", "version": "RHEL-09-231040"},
+	"autofs.service": {"control": "V-257849", "version": "RHEL-09-231040"},
 }
 
 service_modules := {

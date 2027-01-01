@@ -144,6 +144,9 @@ def main():
         assert mapped["rule_id"] == row["rule_id"]
         assert mapped["rule_version"] == row["rule_version"]
         assert mapped["full_requirement"] == row["full_requirement"]
+        assert mapped["classification"] == row["classification"] == general["classification"]
+        if mapped["terraform_query_id"] or mapped["ansible_query_id"]:
+            assert mapped["classification"] == "partially checkable", control_id
         assert general["rule_id"] == row["rule_id"]
         assert general["rule_version"] == row["rule_version"]
         assert general["title"] == row["title"]
@@ -152,7 +155,7 @@ def main():
 
     expected_queries = {
         "V-257782", "V-257783", "V-257785", "V-257786", "V-257818", "V-257936",
-        "V-257944", "V-258036", "V-258039",
+        "V-257849", "V-257944", "V-258036", "V-258039", "V-258152",
     }
     query_id = "dc793bb3-8578-4c01-9d9a-94d921238cc0"
     for control_id in expected_queries:

@@ -116,3 +116,35 @@
       when:
         - ansible_distribution == "RedHat"
         - ansible_distribution_major_version == "9"
+
+    - name: Audit daemon properties are not declared
+      ansible.builtin.systemd_service:
+        name: auditd
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Audit daemon properties are unresolved
+      systemd:
+        unit: auditd.service
+        state: null
+        enabled: "{{ audit_enabled }}"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Automounter properties are not declared
+      ansible.builtin.systemd_service:
+        name: autofs
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"
+
+    - name: Automounter properties are unresolved
+      systemd:
+        service: autofs.service
+        state: null
+        enabled: "{{ automounter_enabled }}"
+      when:
+        - ansible_distribution == "RedHat"
+        - ansible_distribution_major_version == "9"

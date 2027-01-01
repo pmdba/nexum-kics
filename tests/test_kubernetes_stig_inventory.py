@@ -132,6 +132,7 @@ def main():
         assert mapped["rule_id"] == row["rule_id"]
         assert mapped["rule_version"] == row["rule_version"]
         assert mapped["title"] == row["title"]
+        assert mapped["classification"] == row["classification"] == shared[control_id]["classification"]
         assert mapped["source_location"].endswith(
             f"Rule[@id='{row['rule_id']}']"
         )

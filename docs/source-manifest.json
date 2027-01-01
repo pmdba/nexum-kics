@@ -6,7 +6,9 @@
     "control_count": 9,
     "source_archive_url": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2.zip",
     "source_xccdf_filename": "U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml",
-    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/master/cyber.trackr.live/resources/data/stig/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml"
+    "source_xccdf_mirror": "https://github.com/CyberSecDef/Cyber.Trackr.Live/blob/48113e8742138b4e6f0ac6d0c2e4919a535a97ad/cyber.trackr.live/resources/data/stig/U_Cloud_Computing_Mission_Owner_NET_SRG_V1R2_Manual-xccdf.xml",
+    "source_xccdf_commit": "48113e8742138b4e6f0ac6d0c2e4919a535a97ad",
+    "official_archive_status": "The recorded archive URL returned HTTP 404 to a HEAD request on 2026-12-31. Official archive reconciliation remains incomplete; the pinned mirror and all mappings are provisional."
   },
   "network_policy": {
     "guide": "Network Infrastructure Policy STIG",

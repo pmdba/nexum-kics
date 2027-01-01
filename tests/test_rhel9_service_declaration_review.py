@@ -62,6 +62,18 @@ EXPECTED = [
      "path=/etc/modprobe.d/bluetooth.conf; declared configuration=unknown"),
     ("unknown.yaml", 82, "V-258039 RHEL-09-291035 Bluetooth module configuration review",
      "path=/etc/modprobe.d/bluetooth.conf; declared configuration=unknown"),
+    ("positive.yaml", 122, "V-258152 RHEL-09-653015 service declaration review",
+     "service=auditd.service; state=declared started; enabled=declared true; masked=not declared; task loop=not declared"),
+    ("unknown.yaml", 121, "V-258152 RHEL-09-653015 service declaration review",
+     "service=auditd; state=not declared; enabled=not declared; masked=not declared; task loop=not declared"),
+    ("unknown.yaml", 128, "V-258152 RHEL-09-653015 service declaration review",
+     "service=auditd.service; state=unknown; enabled=unknown; masked=not declared; task loop=not declared"),
+    ("positive.yaml", 131, "V-257849 RHEL-09-231040 service declaration review",
+     "service=autofs.service; state=declared stopped; enabled=declared false; masked=declared true; task loop=not declared"),
+    ("unknown.yaml", 137, "V-257849 RHEL-09-231040 service declaration review",
+     "service=autofs; state=not declared; enabled=not declared; masked=not declared; task loop=not declared"),
+    ("unknown.yaml", 144, "V-257849 RHEL-09-231040 service declaration review",
+     "service=autofs.service; state=unknown; enabled=unknown; masked=not declared; task loop=not declared"),
 ]
 
 
@@ -130,6 +142,13 @@ def scan():
         for name, line, key, value in EXPECTED
     ]
     assert sorted(actual) == sorted(expected), actual
+    for finding in result["files"]:
+        if finding["search_key"].startswith(("V-258152 ", "V-257849 ")):
+            assert finding["search_line"] == finding["line"]
+            assert finding["expected_value"] == (
+                "Review the RHEL 9 service declaration for "
+                + finding["search_key"].split()[0]
+            )
     positive = json.loads(
         (query / "test" / "positive_expected_result.json").read_text()
     )

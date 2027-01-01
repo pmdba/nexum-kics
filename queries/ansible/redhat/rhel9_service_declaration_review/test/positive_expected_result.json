@@ -64,5 +64,17 @@
     "severity": "INFO",
     "line": 113,
     "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 122,
+    "fileName": "positive.yaml"
+  },
+  {
+    "queryName": "RHEL 9 Guarded Service and Bluetooth Declaration Review",
+    "severity": "INFO",
+    "line": 131,
+    "fileName": "positive.yaml"
   }
 ]
