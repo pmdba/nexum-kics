@@ -20,7 +20,7 @@ check text, fix text and `Rule` XPath are retained in the
 [source inventory](rhel-9-stig-inventory.csv). There is no provisional-source
 qualification: the official archive was obtained and used.
 
-The general inventory's 346 partially checkable and 99 manual/runtime labels
+The general inventory's 369 partially checkable and 76 manual/runtime labels
 are source-level candidate classifications, not verified IaC mappings. No
 control is classified as fully statically checkable. Representation coverage
 remains incomplete until each applicable Terraform provider/resource and
@@ -60,7 +60,7 @@ the automounter package exists. Fixtures must cover both unit names, absent,
 null and template values, aliases, unrelated units and RHEL 9 guards. The
 isolated KICS fixture verifies exact results.
 
-### Next candidate: guarded mount declarations
+### Guarded mount declaration review
 
 The official inventory has separate filesystem controls V-257844–V-257846
 and V-257848, fixed-path mount-option controls V-257860–V-257878, and
@@ -82,9 +82,30 @@ is effective. Do not treat an omitted option as a violation, a declared
 mount as a separate filesystem, or a bind mount as proof of separation.
 Unidentified audit paths, home directories, removable media, templated
 paths, inherited conditions, alternate fstab scope, loops and effective
-mount state need explicit treatment. Verify every source check, collection
-alias and actual KICS parser shape before mapping; add negative, unknown,
-state, and exact-location fixtures. No mount query is implemented yet.
+mount state need explicit treatment.
+
+Implemented INFO query `008a69bb-6547-4300-a40c-b09c0b454296` separately maps
+V-257844–V-257846 and V-257848 (declared
+mounts at the specified paths, not proof of separate filesystems);
+V-257850–V-257852 (`/home` declarations, without claiming all home
+directories use that path); V-257854–V-257856 (literal `nfs`/`nfs4`
+`fstype` only); and V-257860–V-257878 (exact source-named paths and option
+declarations). V-257862 retains BIOS and vfat applicability limitations.
+Select only the fully qualified `ansible.posix.mount` module with an exact
+literal RHEL 9 task guard; short module names are not safe to attribute
+without collection resolution. selects a literal fixed path or a literal
+NFS filesystem type. Unknown NFS type with no fixed-path match is unselected.
+Explicit removal/unmount tasks are reported as such, not as security-option
+assertions. Missing/null/template `opts` are unknown, and contradictory
+positive and negative options require review. The query does not output raw
+`opts`, `src`, task name or arbitrary path. Fixtures test each source mapping,
+missing/null, templates, aliases, loops, task states, conflicting options,
+unrelated resources and exact task-level attribution. The pinned KICS parser
+exposes `ansible.posix.mount` as a task dictionary and preserves its fields,
+nulls, and literal guards; its report attributes findings to the module line.
+The isolated scan reports 57 exact informational findings with zero parse or
+query-execution failures. This leaves removable media identity, alternative
+home paths, other modules and unsupported representations unassessed.
 
 ## Tooling and target identity
 
@@ -389,8 +410,8 @@ identity or destination/source metadata cannot be safely established.
 * Terraform representation coverage is incomplete. No provider/resource
   identity that proves RHEL 9 was verified. Opaque image IDs, names, userdata
   and guest commands remain excluded absent a defensible explicit target.
-* Ansible representation coverage is incomplete. Twelve INFO queries map 125
-  distinct controls (13 service/file/configuration, 5 boot-argument, 30
+* Ansible representation coverage is incomplete. Thirteen INFO queries map 154
+  distinct controls (29 mount declarations, 13 service/file/configuration, 5 boot-argument, 30
   package declarations, 1 package-update intent, 33 sysctl, 19 SSH
   directives, 14 account-policy settings, 4 SSH file-metadata surfaces, 1
   systemd directive, 5 kernel-module controls)

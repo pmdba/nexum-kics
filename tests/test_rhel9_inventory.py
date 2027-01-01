@@ -20,6 +20,10 @@ from test_rhel9_sysctl_declaration_review import (
     QUERY_ID as SYSCTL_QUERY_ID,
     SYSCTL_CASES,
 )
+from test_rhel9_mount_declaration_review import (
+    MOUNT_CASES,
+    QUERY_ID as MOUNT_QUERY_ID,
+)
 from test_rhel9_ssh_declaration_review import (
     QUERY_ID as SSH_QUERY_ID,
     SSH_CASES,
@@ -152,6 +156,22 @@ def main():
         assert general["title"] == row["title"]
         assert general["source_xccdf_mirror"] == ""
         assert general["enumeration_status"].startswith("Verified against official archive")
+
+    for target, control_id, version, option in MOUNT_CASES:
+        row = mapping_by_control[control_id]
+        source_row = source_by_control[control_id]
+        assert source_row["rule_version"] == version
+        assert row["ansible_query_id"] == MOUNT_QUERY_ID
+        assert row["ansible_assessment"].startswith("IMPLEMENTED INFO:")
+        assert "ansible.posix.mount" in row["ansible_collection_module_property"]
+        assert "2.2.2" in row["ansible_schema_version_source"]
+        assert target in row["ansible_collection_module_property"]
+        if option:
+            assert option in source_row["check_text"]
+        assert row["ansible_expected_behavior"]
+        assert row["ansible_documented_defaults"]
+        assert row["ansible_missing_null_unknown_expression"]
+        assert row["ansible_predicate_and_fixtures"]
 
     expected_queries = {
         "V-257782", "V-257783", "V-257785", "V-257786", "V-257818", "V-257936",

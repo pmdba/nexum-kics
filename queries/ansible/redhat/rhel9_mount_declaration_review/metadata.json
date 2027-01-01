@@ -1,0 +1,13 @@
+{
+  "id": "008a69bb-6547-4300-a40c-b09c0b454296",
+  "queryName": "RHEL 9 Guarded Mount Declaration Review",
+  "severity": "INFO",
+  "category": "Observability",
+  "descriptionText": "Review selected RHEL 9 STIG mount and mount-option declarations in ansible.posix.mount tasks with literal task-level RHEL 9 guards. These informational signals do not establish host identity, task execution, effective mount options, separate filesystems, applicability or compliance. Mount sources and raw option strings are not reported.",
+  "descriptionUrl": "https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RHEL_9_V2R10_STIG.zip",
+  "platform": "Ansible",
+  "descriptionID": "4a0ed751",
+  "cloudProvider": "redhat",
+  "cwe": "693",
+  "riskScore": "0.0"
+}

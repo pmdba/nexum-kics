@@ -3,8 +3,8 @@
 Assessment date: 2026-12-30.
 
 The machine-readable inventory is [`control-inventory.csv`](control-inventory.csv).
-It contains 854 enumerated controls from all six XCCDF documents: 626 classified
-as partially checkable and 228 as manual/runtime. The CSV does not contain
+It contains 854 enumerated controls from all six XCCDF documents: 649 classified
+as partially checkable and 205 as manual/runtime. The CSV does not contain
 statically checkable entries: no Terraform resource/provider or Ansible
 module/property was verified from the source text for a complete static
 finding.
@@ -74,34 +74,43 @@ source manifest and guide coverage documents.
 
 ## Continuation status
 
-At this checkpoint, 175 distinct controls have partial INFO mappings, none has
-full static coverage, and 679 have no query mapping. The 679 comprise 451
-currently classified partially checkable and 228 classified manual/runtime;
+At this checkpoint, 204 distinct controls have partial INFO mappings, none has
+full static coverage, and 650 have no query mapping. The 650 comprise 445
+currently classified partially checkable and 205 classified manual/runtime;
 the latter classification does not exclude undiscovered static portions.
 Counts by guide are Cloud 9 mapped / 0 unmapped, Network Infrastructure
-Policy 5 / 62, Network Device Management 10 / 89, RHEL 9 125 / 320,
+Policy 5 / 62, Network Device Management 10 / 89, RHEL 9 154 / 291,
 Kubernetes 11 / 81, and Database 15 / 127. All mapped controls have
 additional unobservable or unassessed portions.
 
-Next, assess the mount candidate documented in
-[`rhel-9-stig-coverage.md`](rhel-9-stig-coverage.md), and continue through
+The guarded mount candidate documented in
+[`rhel-9-stig-coverage.md`](rhel-9-stig-coverage.md) now has 29 partial INFO
+mappings; its remaining representations are not exhausted. Continue through
 the unmapped controls in each guide's mapping register, including those
 currently classified manual/runtime. For RHEL and Kubernetes select rows
 with empty Terraform and Ansible query IDs; for Database select empty
 `query_ids`; for Network Infrastructure Policy use both mapping-status
-columns. Network Device Management has six assessed-but-unmapped controls
-and 82 controls without a control-specific provider/module assessment, plus
-one manual/runtime control. The Cloud guide still needs official archive
+columns. Network Device Management has seven assessed-but-unmapped controls
+and 81 controls without a control-specific provider/module assessment, plus
+one manual/runtime control. V-202051's account-declaration candidate and
+specific parser/fixture next steps are recorded in
+[`network-device-management-coverage.md`](network-device-management-coverage.md).
+The Cloud guide still needs official archive
 reconciliation; its recorded archive URL returned HTTP 404 on 2026-12-31.
 Do not treat these queues as proof that all representations have been found.
 
-Latest validation: `python tests\test_rhel9_service_declaration_review.py`
-passed 25 exact isolated findings; `python tests\test_rhel9_inventory.py`
+Latest validation: `python tests\test_rhel9_mount_declaration_review.py`
+passed 57 exact isolated findings and checked query/description IDs against
+repository and bundled metadata; `python tests\test_rhel9_inventory.py`
 and `python tests\test_kubernetes_stig_inventory.py` passed. The full
 `python tests\test_custom_query_tree.py` run reported Terraform 366 files /
-59 queries / 798 findings and Ansible 244 files / 59 queries / 1060 findings,
+59 queries / 798 findings and Ansible 246 files / 60 queries / 1117 findings,
 with zero parse or query-execution failures. Pylance syntax-check requests
 timed out; the modified Python tests themselves executed successfully.
+`python tests\test_network_policy_inventory.py` also verifies that all
+aggregate inventory records have the correct CSV field count, and
+`python tests\test_ndm_user_authorization.py` passed its existing isolated
+Terraform and Ansible fixtures.
 Re-run these commands after the next batch; findings are informational.
 
 The Kubernetes V2R6 archive was retrieved and reconciled on 2026-12-31.

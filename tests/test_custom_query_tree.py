@@ -70,6 +70,11 @@ from test_rhel9_sysctl_declaration_review import (
     QUERY_ID as RHEL9_SYSCTL_QUERY_ID,
     SUFFIX as RHEL9_SYSCTL_SUFFIX,
 )
+from test_rhel9_mount_declaration_review import (
+    EXPECTED as RHEL9_MOUNT_EXPECTED,
+    QUERY_ID as RHEL9_MOUNT_QUERY_ID,
+    SUFFIX as RHEL9_MOUNT_SUFFIX,
+)
 from test_rhel9_ssh_declaration_review import (
     EXPECTED as RHEL9_SSH_EXPECTED,
     QUERY_ID as RHEL9_SSH_QUERY_ID,
@@ -126,7 +131,7 @@ IMAGE = (
     "checkmarx/kics@sha256:"
     "8ddc9955bfb219bd23f9400f745d9c4e55e611375a8fa115953b7796e020f816"
 )
-TREE_COUNTS = {"Terraform": (366, 59), "Ansible": (244, 59)}
+TREE_COUNTS = {"Terraform": (366, 59), "Ansible": (246, 60)}
 DATABASE_QUERY_IDS = {
     "Terraform": {
         "cb27a23b-c1d9-4288-9952-e8849fd91936",
@@ -184,6 +189,10 @@ RHEL9_PACKAGE_QUERY_EXPECTED = {
 RHEL9_SYSCTL_QUERY_EXPECTED = {
     "Terraform": {},
     "Ansible": {RHEL9_SYSCTL_QUERY_ID: RHEL9_SYSCTL_EXPECTED},
+}
+RHEL9_MOUNT_QUERY_EXPECTED = {
+    "Terraform": {},
+    "Ansible": {RHEL9_MOUNT_QUERY_ID: RHEL9_MOUNT_EXPECTED},
 }
 RHEL9_SSH_QUERY_EXPECTED = {
     "Terraform": {},
@@ -333,6 +342,10 @@ def scan(platform, output_dir):
     assert set(RHEL9_SYSCTL_QUERY_EXPECTED[platform]).issubset(query_ids), (
         platform,
         set(RHEL9_SYSCTL_QUERY_EXPECTED[platform]) - set(query_ids),
+    )
+    assert set(RHEL9_MOUNT_QUERY_EXPECTED[platform]).issubset(query_ids), (
+        platform,
+        set(RHEL9_MOUNT_QUERY_EXPECTED[platform]) - set(query_ids),
     )
     assert set(RHEL9_SSH_QUERY_EXPECTED[platform]).issubset(query_ids), (
         platform,
@@ -514,6 +527,20 @@ def scan(platform, output_dir):
         ]
         assert sysctl_query["severity"] == "INFO"
         assert sorted(sysctl_actual) == sorted(sysctl_expected_full), sysctl_actual
+    for mount_id, mount_expected in RHEL9_MOUNT_QUERY_EXPECTED[platform].items():
+        mount_query = next(query for query in report["queries"] if query["query_id"] == mount_id)
+        mount_actual = [
+            (Path(item["file_name"]).name, item["line"], item["search_key"], item["actual_value"])
+            for item in mount_query["files"]
+            if "/redhat/rhel9_mount_declaration_review/test/"
+            in item["file_name"].replace("\\", "/")
+        ]
+        mount_expected_full = [
+            (filename, line, key, f"{value}. {RHEL9_MOUNT_SUFFIX}")
+            for filename, line, key, value in mount_expected
+        ]
+        assert mount_query["severity"] == "INFO"
+        assert sorted(mount_actual) == sorted(mount_expected_full), mount_actual
     for ssh_id, ssh_expected in RHEL9_SSH_QUERY_EXPECTED[platform].items():
         ssh_query = next(
             query for query in report["queries"] if query["query_id"] == ssh_id
